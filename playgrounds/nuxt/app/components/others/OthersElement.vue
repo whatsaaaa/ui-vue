@@ -122,17 +122,6 @@ const reminders = ref(true)
     <UKbd value="shift" variant="soft" size="lg" />
   </OthersSample>
 
-  <OthersSample name="UProgress">
-    <div class="flex w-64 flex-col gap-4">
-      <UProgress :model-value="60" aria-label="Seats taken" />
-      <UProgress
-        :model-value="2"
-        :max="['Sent', 'Paid', 'Confirmed', 'Checked in']"
-        aria-label="Registration"
-      />
-    </div>
-  </OthersSample>
-
   <OthersSample name="UProgressGroup">
     <UProgressGroup :items="seats" :max="40" class="w-64" aria-label="Seats" />
   </OthersSample>

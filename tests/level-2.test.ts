@@ -175,3 +175,20 @@ describe('a component at level 2', () => {
     })
   })
 })
+
+// The system has five sizes where Nuxt UI's progress bar has seven: its 2xs draws as xs and its
+// 2xl as xl, every part alike, along the line and up the page.
+describe.skipIf(!levelTwo.includes('UProgress'))('the progress bar', () => {
+  test.each([
+    ['2xs', 'xs'],
+    ['2xl', 'xl'],
+  ])('draws %s exactly as %s', async (size, as) => {
+    const { nuxtUi, ours } = await themesOf('UProgress')
+    for (const orientation of ['horizontal', 'vertical'])
+      for (const color of ['primary', 'neutral'])
+        expect(
+          classesOf(nuxtUi, ours, { size, orientation, color }),
+          `${orientation} ${color}`,
+        ).toEqual(classesOf(nuxtUi, ours, { size: as, orientation, color }))
+  })
+})

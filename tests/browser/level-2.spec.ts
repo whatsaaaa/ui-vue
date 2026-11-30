@@ -195,10 +195,12 @@ function statePairs(page: Page, sections: string[]) {
 
 /**
  * The keys of each component at level 2, tested on its first example in the gallery, or none:
- * a component that only lays out others has no keys of its own.
+ * a component that only lays out others, or only shows a value and takes no focus, has no keys
+ * of its own.
  */
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
   UFieldGroup: 'none',
+  UProgress: 'none',
 
   async UPinInput(page) {
     const cells = page.getByTestId('pin-input').locator('input')

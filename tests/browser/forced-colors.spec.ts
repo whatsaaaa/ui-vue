@@ -400,6 +400,31 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect.soft(await sliders(page)).toEqual([])
     })
 
+    test("a progress bar's track is in the text color and its fill in the selection color", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
+      await openWithSystemColors(page)
+      // every bar of the section, of every kind, color, size and orientation: as the slider's
+      // spec draws the range, without which the track is the page and the fill is gone
+      const findings = await page.locator('section#progress').evaluate((section) => {
+        const findings: string[] = []
+        const bars = [...section.querySelectorAll<HTMLElement>('[role=progressbar]')]
+        if (bars.length < 20) findings.push(`${bars.length} bars`)
+        for (const [index, bar] of bars.entries()) {
+          const fill = bar.querySelector<HTMLElement>('[data-slot=indicator]')!
+          const track = getComputedStyle(bar).backgroundColor
+          const filled = getComputedStyle(fill).backgroundColor
+          if (track !== window.systemColor(bar, 'CanvasText'))
+            findings.push(`bar ${index}: the track is ${track}`)
+          if (filled !== window.systemColor(fill, 'Highlight'))
+            findings.push(`bar ${index}: the fill is ${filled}`)
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({
       page,
     }, testInfo) => {

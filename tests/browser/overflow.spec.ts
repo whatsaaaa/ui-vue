@@ -3,7 +3,9 @@ import { open, playground } from './pages.ts'
 
 /**
  * How far the page scrolls sideways, and the elements that stick out of it without a scrolling
- * container around them, as the design system measures it. Both have to be nothing.
+ * container around them, as the design system measures it. Both have to be nothing. An element
+ * cut off by a container that ends inside the page does not stick out either: the fill of an
+ * indeterminate progress bar slides across its track and past it, and the track hides it there.
  */
 const measure = () => {
   const width = document.documentElement.clientWidth
@@ -16,6 +18,13 @@ const measure = () => {
     while (parent) {
       const style = getComputedStyle(parent)
       if (['auto', 'scroll'].includes(style.overflowX) || style.position === 'fixed') {
+        contained = true
+        break
+      }
+      if (
+        ['hidden', 'clip'].includes(style.overflowX) &&
+        parent.getBoundingClientRect().right <= width + 0.5
+      ) {
         contained = true
         break
       }

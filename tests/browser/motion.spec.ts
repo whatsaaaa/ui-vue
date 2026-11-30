@@ -31,6 +31,42 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       }
     })
 
+    test("a progress bar's fill moves to its value at the base duration, or at once, and an indeterminate one slides, or only fades", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
+      await open(page)
+      const fills = page.locator('section#progress [role=progressbar] [data-slot=indicator]')
+      const motion = (fill: typeof fills) =>
+        fill.evaluate((element) => {
+          const style = getComputedStyle(element)
+          return {
+            property: style.transitionProperty,
+            duration: style.transitionDuration,
+            animation: style.animationName,
+          }
+        })
+      const base = await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--ws-motion-duration-base'),
+      )
+      const value = await motion(fills.first())
+      const indeterminate = await motion(
+        page
+          .locator(
+            'section#progress [role=progressbar][data-state=indeterminate] [data-slot=indicator]',
+          )
+          .first(),
+      )
+      if (reducedMotion === 'reduce') {
+        expect(value.property).toBe('none')
+        expect(indeterminate.animation).toBe('pulse')
+      } else {
+        expect(value.property).toContain('transform')
+        expect(milliseconds(value.duration)).toBe(milliseconds(base))
+        expect(indeterminate.animation).toBe('carousel')
+      }
+    })
+
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)

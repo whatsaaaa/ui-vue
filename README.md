@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and seven more (pin input, input tags, input menu, input date, input time, file upload, field group) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and eight more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -118,7 +118,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 4             | 1             | 14            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
+| Element        | 19         | 4             | 2             | 13            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 0             | 9             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 1             | 0             | 7             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
@@ -133,7 +133,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 18            | 7             | 161           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 18            | 8             | 160           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -173,7 +173,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                               |
 | `UKbd`                      | Element        | 1     | 3         | Others               | Yes                                               |
-| `UProgress`                 | Element        | 1     | 2         | Others               | Yes                                               |
+| `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                               |
 | `USeparator`                | Element        | 1     | 2         | Others               | Yes                                               |
 | `USkeleton`                 | Element        | 1     | 2         | Others               | Yes                                               |

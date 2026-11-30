@@ -23,13 +23,14 @@ const sections = [
   { id: 'modal', label: 'UModal' },
   { id: 'table', label: 'UTable' },
   { id: 'tabs', label: 'UTabs' },
+  { id: 'progress', label: 'UProgress' },
 ]
 </script>
 
 <template>
   <GalleryFrame
     title="Nuxt UI on the design system"
-    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields restyled on its tiers."
+    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields and the progress bar restyled on its tiers."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -66,6 +67,7 @@ const sections = [
     <SectionsModalSection />
     <SectionsTableSection />
     <SectionsTabsSection />
+    <SectionsProgressSection />
     <SectionsThemePartSection />
   </GalleryFrame>
 </template>
