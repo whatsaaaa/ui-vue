@@ -85,6 +85,9 @@ describe('the components config', () => {
     expect(names.size).toBeGreaterThan(300)
     const unknown: string[] = []
     for (const name of names) {
+      // a group's or a peer's name, which the classes of its group-* or peer-* variants read,
+      // marks the part and builds nothing of its own
+      if (/^(group|peer)(\/[\w-]+)?$/.test(name)) continue
       const next = compiler.build([name])
       if (next.length === built.length) unknown.push(name)
       built = next

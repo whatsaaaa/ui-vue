@@ -13,14 +13,14 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-11-27, against `@whatsaaaa/design-system` 1.1.0 and `@nuxt/ui` 4.13.0:
+Last checked on 2026-11-30, against `@whatsaaaa/design-system` 1.2.0 and `@nuxt/ui` 4.13.1:
 
 | Spec                          | Nuxt UI component            | Parity | Deviations |
 | ----------------------------- | ---------------------------- | ------ | ---------- |
 | [button](#button)             | `UButton`                    | Passes | None       |
 | [input](#input)               | `UInput`, `UFormField`       | Passes | 1          |
 | [textarea](#textarea)         | `UTextarea`, `UFormField`    | Passes | 1          |
-| [number-field](#number-field) | `UInputNumber`, `UFormField` | Passes | 3          |
+| [number-field](#number-field) | `UInputNumber`, `UFormField` | Passes | 4          |
 | [select](#select)             | `USelect`                    | Passes | None       |
 | [select-menu](#select-menu)   | `USelectMenu`                | Passes | None       |
 | [checkbox](#checkbox)         | `UCheckbox`                  | Passes | 1          |
@@ -118,7 +118,8 @@ Sizes: `size` on the `UFormField`, or on the `UInputNumber`. The range is `min`,
 **Deviations:**
 
 - The step buttons' names do not say which field they step unless the app names them. Nuxt UI names them Decrement and Increment, where the spec's names say what each does to which field, such as Decrease Tickets and Increase Tickets. An app passes the names, `:decrement="{ 'aria-label': 'Decrease Tickets' }"` and `:increment="{ 'aria-label': 'Increase Tickets' }"`, as the gallery does; Nuxt UI's type of those props leaves out a button's attributes, so TypeScript takes them only with a cast. Shows in the README, under the five things Nuxt UI leaves to the app.
-- The field's edge does not take its hover color while the pointer is on a step button. The hover is the input's, and the buttons lie over it, inside the edge, where the spec's hover is the pointer anywhere on the field. Not recorded elsewhere in this repository yet.
+- A step button at its limit is disabled natively, `disabled`, not by `aria-disabled="true"`. Reka UI, which Nuxt UI's number field is built on, sets `disabled` on it, where the spec's is `aria-disabled`, so that a press keeps the focus in the field. The theme lets a press on a disabled step button through to the input under it, so a click there does nothing and puts the focus in the field, or keeps it there, as the spec asks; the button is still announced as disabled, and in forced colors it is gray, as the system draws a native disabled button. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
+- A touch on a step button puts the focus in the field, where the spec's leaves it where it is, so that the system's keyboard does not open. On a step, Reka UI's number field focuses its input, by its `focusOnChange`, whatever the pointer; a click needs it, to put the focus in the field. At a limit, where there is no step, the theme lets the touch through the disabled button to the input under it, as it does a click, and the input takes the focus. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
 - The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
 
 **Parity:** passes.
