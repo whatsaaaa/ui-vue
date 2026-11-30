@@ -1,6 +1,7 @@
 import badge from './badge.ts'
 import button from './button.ts'
 import card from './card.ts'
+import checkboxGroup from './checkbox-group.ts'
 import checkbox from './checkbox.ts'
 import fieldGroup from './field-group.ts'
 import fileUpload from './file-upload.ts'
@@ -17,9 +18,12 @@ import radioGroup from './radio-group.ts'
 import selectMenu from './select-menu.ts'
 import select from './select.ts'
 import { colors } from './shared.ts'
+import slider from './slider.ts'
+import switchTheme from './switch.ts'
 import table from './table.ts'
 import tabs from './tabs.ts'
 import textarea from './textarea.ts'
+import toggleGroup from './toggle-group.ts'
 
 /*
  * The names the design system's Tailwind entry adds to Tailwind's. tailwind-merge, which Nuxt UI
@@ -118,6 +122,7 @@ export const ui = {
   button,
   card,
   checkbox,
+  checkboxGroup,
   fieldGroup,
   fileUpload,
   formField,
@@ -132,7 +137,10 @@ export const ui = {
   radioGroup,
   select,
   selectMenu,
+  slider,
+  switch: switchTheme,
   table,
   tabs,
   textarea,
+  toggleGroup,
 }

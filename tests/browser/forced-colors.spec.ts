@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { edges, icons, openWithSystemColors } from './forced.ts'
+import { edges, icons, openWithSystemColors, settle } from './forced.ts'
 import { expectDrawn, playground, waitForNoFindings } from './pages.ts'
 
 /*
@@ -182,6 +182,193 @@ async function paintedContrast(page: Page, text: Locator): Promise<number> {
   }, png.toString('base64'))
 }
 
+/**
+ * The colors the browser paints at points of a part of the page, each from the part's top left
+ * corner: the pixels of its screenshot, as rgb(r, g, b).
+ */
+async function paintedAt(part: Locator, points: { x: number; y: number }[]): Promise<string[]> {
+  const png = await part.screenshot({ animations: 'disabled', scale: 'css' })
+  return part.page().evaluate(
+    async ({ png, points }) => {
+      const bytes = Uint8Array.from(atob(png), (character) => character.charCodeAt(0))
+      const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }))
+      const canvas = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+      canvas.drawImage(image, 0, 0)
+      const { data, width } = canvas.getImageData(0, 0, image.width, image.height)
+      return points.map(({ x, y }) => {
+        const at = (Math.floor(y) * width + Math.floor(x)) * 4
+        return `rgb(${data[at]}, ${data[at + 1]}, ${data[at + 2]})`
+      })
+    },
+    { png: png.toString('base64'), points },
+  )
+}
+
+/** A point of a part where the spec names the system color it is painted in. */
+interface Spot {
+  what: string
+  x: number
+  y: number
+  /** The system color, or, with a !, one it is not painted in: !Canvas is a color not the page's. */
+  color: string
+  /** The system color under it, where that is not the page's: a fill lies on its track. */
+  on?: string
+}
+
+/**
+ * Whether a part is painted in the system color each spot names, near it on the page: within a
+ * few levels of each channel, as a color can be smoothed at a pixel. A system color can be partly
+ * transparent, as Chromium's Highlight is, and is then painted over what is under it. What is wrong, one
+ * line for each spot.
+ */
+async function paintedIn(part: Locator, label: string, spots: Spot[]): Promise<Findings> {
+  const painted = await paintedAt(part, spots)
+  const named = await part.evaluate(
+    (part, spots) => {
+      const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number)
+      return spots.map(({ color, on }) => {
+        const under = channels(window.systemColor(part, on))
+        const [r, g, b, alpha = 1] = channels(window.systemColor(part, color.replace('!', '')))
+        const over = [r!, g!, b!].map((channel, index) =>
+          Math.round(channel * alpha + under[index]! * (1 - alpha)),
+        )
+        return `rgb(${over.join(', ')})`
+      })
+    },
+    spots.map(({ color, on = 'Canvas' }) => ({ color, on })),
+  )
+  const channels = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+  const near = (one: string, other: string) =>
+    channels(one).every((channel, index) => Math.abs(channel - channels(other)[index]!) <= 8)
+  return spots.flatMap(({ what, color }, index) =>
+    near(painted[index]!, named[index]!) === !color.startsWith('!')
+      ? []
+      : [
+          `${label}: ${what} is ${painted[index]}, ${color.startsWith('!') ? 'in' : 'not in'} ${color.replace('!', '')}`,
+        ],
+  )
+}
+
+/**
+ * Every switch is painted in the system colors its spec names: a switch that is on keeps its fill
+ * in the selection color, under a thumb in the selection's text color, and one that is off keeps
+ * its thumb in the text color, on a track of the page color. Disabled, the fill and the thumb that
+ * is off are gray, and a thumb that is on is the page color on its gray fill. The thumb is read
+ * at its middle, the track at the end the thumb is not at.
+ */
+async function switches(page: Page): Promise<Findings> {
+  const findings: Findings = []
+  for (const track of await page.locator('#switch [role=switch]').all()) {
+    await track.scrollIntoViewIfNeeded()
+    await settle(page)
+    const { on, disabled, name, height, width, thumb } = await track.evaluate((track) => {
+      const box = track.getBoundingClientRect()
+      const thumb = track.querySelector('[data-slot=thumb]')!.getBoundingClientRect()
+      return {
+        on: track.getAttribute('aria-checked') === 'true',
+        disabled: track.hasAttribute('disabled'),
+        name: track.closest('[data-spec]')?.getAttribute('data-spec') ?? track.id,
+        height: box.height,
+        width: box.width,
+        thumb: {
+          x: thumb.left - box.left + thumb.width / 2,
+          y: thumb.top - box.top + thumb.height / 2,
+        },
+      }
+    })
+    const label = `${name}, ${on ? 'on' : 'off'}${disabled ? ', disabled' : ''}`
+    // the end of the track the thumb is not at, as far in from its end as the thumb is
+    const away = { x: on ? height / 2 : width - height / 2, y: height / 2 }
+    findings.push(
+      ...(await paintedIn(track, label, [
+        {
+          what: 'the thumb',
+          ...thumb,
+          color: on
+            ? disabled
+              ? 'Canvas'
+              : 'HighlightText'
+            : disabled
+              ? 'GrayText'
+              : 'CanvasText',
+        },
+        {
+          what: 'the track beside the thumb',
+          ...away,
+          color: on ? (disabled ? 'GrayText' : 'Highlight') : 'Canvas',
+        },
+      ])),
+    )
+    // the edge of a switch that is off: a border, gray when it is disabled
+    const edge = await track.evaluate(
+      (track, disabled) =>
+        window.hasBorder(track) &&
+        (!disabled ||
+          getComputedStyle(track).borderTopColor === window.systemColor(track, 'GrayText')),
+      disabled,
+    )
+    if (!on && !edge) findings.push(`${label}: the track has no edge in its system color`)
+  }
+  return findings
+}
+
+/**
+ * Every slider is painted in the system colors its spec names: its track in the text color past
+ * the thumb, its fill in the selection color before it, both gray when it is disabled, and the
+ * thumb on the page color with an edge that is not, gray when it is disabled.
+ */
+async function sliders(page: Page): Promise<Findings> {
+  const findings: Findings = []
+  for (const thumb of await page.locator('#slider [role=slider]').all()) {
+    const root = thumb.locator('xpath=ancestor::*[@data-slot="root"][1]')
+    await root.scrollIntoViewIfNeeded()
+    await settle(page)
+    const { disabled, name, track, at } = await root.evaluate((root) => {
+      const box = root.getBoundingClientRect()
+      const relative = (element: Element) => {
+        const { left, right, top, bottom } = element.getBoundingClientRect()
+        return {
+          left: left - box.left,
+          right: right - box.left,
+          middle: (top + bottom) / 2 - box.top,
+        }
+      }
+      return {
+        disabled: root.hasAttribute('data-disabled'),
+        name: root.getAttribute('data-spec') ?? root.id,
+        track: relative(root.querySelector('[data-slot=track]')!),
+        at: relative(root.querySelector('[role=slider]')!),
+      }
+    })
+    const label = `${name}${disabled ? ', disabled' : ''}`
+    findings.push(
+      ...(await paintedIn(root, label, [
+        {
+          what: 'the track past the thumb',
+          x: (at.right + track.right) / 2,
+          y: track.middle,
+          color: disabled ? 'GrayText' : 'CanvasText',
+        },
+        {
+          what: 'the fill before the thumb',
+          x: (track.left + at.left) / 2,
+          y: track.middle,
+          color: disabled ? 'GrayText' : 'Highlight',
+          on: disabled ? 'GrayText' : 'CanvasText',
+        },
+        { what: "the thumb's middle", x: (at.left + at.right) / 2, y: at.middle, color: 'Canvas' },
+        {
+          what: "the thumb's edge",
+          x: at.left + 1,
+          y: at.middle,
+          color: disabled ? 'GrayText' : '!Canvas',
+        },
+      ])),
+    )
+  }
+  return findings
+}
+
 for (const colorScheme of ['dark', 'light'] as const) {
   test.describe(`in forced colors, on a ${colorScheme} system`, () => {
     test.use({ colorScheme, forcedColors: 'active' })
@@ -200,6 +387,17 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await openWithSystemColors(page)
       expect(await checked(page)).toEqual([])
       expect(await currentTabs(page)).toEqual([])
+    })
+
+    // The parity test reads no fill in forced colors: a slider whose track and fill are painted
+    // as the page, or a switch whose thumb is, would pass it.
+    test('a switch and a slider are painted in the system colors their specs name', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The switches and the sliders are in the gallery')
+      await openWithSystemColors(page)
+      expect.soft(await switches(page)).toEqual([])
+      expect.soft(await sliders(page)).toEqual([])
     })
 
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({

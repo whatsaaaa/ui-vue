@@ -10,12 +10,6 @@ const seats = [
 ]
 
 const reminders = ref(true)
-const view = ref('list')
-const views = [
-  { label: 'List', value: 'list', icon: 'i-lucide-list' },
-  { label: 'Board', value: 'board', icon: 'i-lucide-columns-3' },
-  { label: 'Calendar', value: 'calendar', icon: 'i-lucide-calendar' },
-]
 </script>
 
 <template>
@@ -166,11 +160,5 @@ const views = [
     <UToggle :default-value="false" label="Newsletter" icon="i-lucide-mail" />
     <UToggle :default-value="true" icon="i-lucide-star" aria-label="Favorite, on" />
     <UToggle :default-value="false" icon="i-lucide-star" aria-label="Favorite, off" />
-  </OthersSample>
-
-  <OthersSample name="UToggleGroup">
-    <UToggleGroup v-model="view" :items="views" aria-label="View" />
-    <UToggleGroup default-value="board" :items="views" aria-label="View, another chosen" />
-    <UToggleGroup default-value="calendar" :items="views" attached aria-label="View, attached" />
   </OthersSample>
 </template>

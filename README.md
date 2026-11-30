@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twelve core components (button, badge, input, text area, number field, select and select menu, checkbox, radio group, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and seven more (pin input, input tags, input menu, input date, input time, file upload, field group) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and seven more (pin input, input tags, input menu, input date, input time, file upload, field group) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@
 An app adds the package next to Nuxt UI, and with it the design system and Tailwind, which the package reads:
 
 ```sh
-pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.2.0' '@nuxt/ui@~4.13.0' tailwindcss
+pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.3.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
 The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. Until the design system's 1.0.0, a release works with one minor of it too.
@@ -67,12 +67,15 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
-Five things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
+Eight things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
 - **An amount in a table is set by its column.** Nuxt UI has no slot for an amount, so the theme cannot find one: give the column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`, which puts the amounts and their column's name at the end of the column, in figures of one width.
 - **A number field's step buttons are named for the field.** Nuxt UI names them Decrement and Increment, where a name says what each does to which field: pass each its name, `<UInputNumber :decrement="{ 'aria-label': 'Decrease Tickets' }" :increment="{ 'aria-label': 'Increase Tickets' }" />`. Nuxt UI's type of those props leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `InputNumberSection.vue`. The theme draws the buttons whatever props an app passes them.
 - **A file upload drawn as a button is named in its slot.** Nuxt UI draws the button with an icon alone, and gives an `aria-label` to the file input it hides, so name it with words for screen readers in its `#leading` slot, next to the icon: `<template #leading="{ ui }"><UIcon name="i-lucide-upload" :class="ui.icon()" /><span class="sr-only">Add your ticket</span></template>`.
+- **A checkbox group's boxes are each a stop of the Tab key.** Nuxt UI's checkbox group makes them one stop, with the arrow keys between them, unless it is passed `:roving-focus="false"`, a prop of Reka UI's that Nuxt UI passes on: `<UCheckboxGroup v-model="chosen" legend="Workshops" :items="workshops" :roving-focus="false" />`.
+- **A toggle group's toggles are each a stop of the Tab key.** Nuxt UI's toggle group makes them one stop too, unless it is passed `:roving-focus="false"`: `<UToggleGroup v-model="view" :items="views" attached :roving-focus="false" aria-label="View" />`.
+- **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
 - **The key hints need the design system's keys head script.** `colorModeInitScript` is the theme's head script only. An app with a status line whose keys work, by `enableShortcuts` from `@whatsaaaa/design-system/shortcuts`, also inlines `keysInitScript` from the same module in the `<head>`, after the color mode's script: on Nuxt `script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }]`, on Vue from the Vite plugin that inlines the other. The design system's usage guide has the markup of the hints and of the keys switch.
 
 On Nuxt, as in `playgrounds/nuxt`, the color mode switches the theme:
@@ -115,8 +118,8 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 3             | 1             | 15            | 15                       | 4                    | 0                  | 6                 | 10                | 3                 |
-| Form           | 21         | 8             | 6             | 7             | 19                       | 2                    | 0                  | 11                | 7                 | 3                 |
+| Element        | 19         | 4             | 1             | 14            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
+| Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 0             | 9             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 1             | 0             | 7             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 1             | 0             | 7             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
@@ -130,7 +133,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 14            | 7             | 165           | 168                      | 11                   | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 18            | 7             | 161           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -144,10 +147,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UAlert`             | 1     | 3         | contrast       | light       | title, description | The solid warning alert: the page color on the warning color, 2.05:1 and 1.9:1. The status kinds get a tint and an outline with the alert's spec, and no solid                                                     |
 | `UBanner`            | 1     | 2         | contrast       | dark, light | label              | An outline button on the banner: its label is drawn for the page and stands on the banner's fill, 1.29:1 in dark and 1.19:1 in light                                                                               |
 | `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed            | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
-| `UToggleGroup`       | 1     | 3         | forced-state   | dark, light | pressed            | Pressed is a fill alone, which forced colors take away: a pressed state comes with its spec                                                                                                                        |
-| `UToggleGroup`       | 1     | 3         | overflow       | dark, light | root               | A row of toggles does not wrap: its three views, apart or attached, are wider than the 332 px the frame has. Its spec can let the row wrap or scroll                                                               |
 | `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio              | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
-| `USwitch`            | 1     | 3         | forced-state   | dark, light | switch             | On and off are the same empty outline: the thumb and the fill of the track are fills alone, which forced colors take away. Its spec draws both                                                                     |
 | `UPagination`        | 1     | 2         | overflow       | dark, light | root               | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
 | `UContextMenu`       | 1     | 2         | forced-edge    | dark, light | content            | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its restyling draws the edge as a border                                                            |
 | `UDropdownMenu`      | 1     | 3         | forced-edge    | dark, light | content            | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its spec draws the edge as a border                                                                 |
@@ -178,9 +178,9 @@ The components that do not pass level 1 yet, with each check they fail:
 | `USeparator`                | Element        | 1     | 2         | Others               | Yes                                               |
 | `USkeleton`                 | Element        | 1     | 2         | Others               | Yes                                               |
 | `UToggle`                   | Element        | 1     | 2         | Others               | No: forced-state                                  |
-| `UToggleGroup`              | Element        | 1     | 3         | Others               | No: forced-state, overflow                        |
+| `UToggleGroup`              | Element        | 3     | 3         | Gallery              | Yes                                               |
 | `UCheckbox`                 | Form           | 3     | 3         | Gallery              | Yes                                               |
-| `UCheckboxGroup`            | Form           | 1     | 3         | Others               | Yes                                               |
+| `UCheckboxGroup`            | Form           | 3     | 3         | Gallery              | Yes                                               |
 | `UColorPicker`              | Form           | 1     | 1         | Others               | Yes                                               |
 | `UFileUpload`               | Form           | 2     | 2         | Gallery              | Yes                                               |
 | `UForm`                     | Form           | 1     | 1         | Others               | Yes                                               |
@@ -197,8 +197,8 @@ The components that do not pass level 1 yet, with each check they fail:
 | `URadioGroup`               | Form           | 3     | 3         | Gallery              | Yes                                               |
 | `USelect`                   | Form           | 3     | 3         | Gallery              | Yes                                               |
 | `USelectMenu`               | Form           | 3     | 3         | Gallery              | Yes                                               |
-| `USlider`                   | Form           | 1     | 3         | Others               | Yes                                               |
-| `USwitch`                   | Form           | 1     | 3         | Others               | No: forced-state                                  |
+| `USlider`                   | Form           | 3     | 3         | Gallery              | Yes                                               |
+| `USwitch`                   | Form           | 3     | 3         | Gallery              | Yes                                               |
 | `UTextarea`                 | Form           | 3     | 3         | Gallery              | Yes                                               |
 | `UAccordion`                | Data           | 1     | 3         | Others               | Yes                                               |
 | `UCarousel`                 | Data           | 1     | 1         | Others               | Yes                                               |

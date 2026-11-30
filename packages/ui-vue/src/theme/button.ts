@@ -126,29 +126,32 @@ export default {
     trailingIcon: forcedIcon,
   },
   variants: {
+    // Each size also gives a toggle of a toggle group its padding and its type, which differ
+    // from a button's at md and xl: the toggle group draws its toggles as buttons and passes its
+    // own theme no size, so only the button knows it. toggle-group.ts reads them.
     size: {
       xs: {
-        base: 'h-(--ws-control-height-xs) px-(--ws-space-10) py-0 gap-(--ws-control-gap-xs) text-label-sm',
+        base: 'h-(--ws-control-height-xs) px-(--ws-space-10) py-0 gap-(--ws-control-gap-xs) text-label-sm [--toggle-padding-inline:var(--ws-space-10)] [--toggle-font-size:var(--ws-text-label-sm-font-size)] [--toggle-line-height:var(--ws-text-label-sm-line-height)]',
         leadingIcon: 'size-(--ws-control-icon-size-xs)',
         trailingIcon: 'size-(--ws-control-icon-size-xs)',
       },
       sm: {
-        base: 'h-(--ws-control-height-sm) px-(--ws-space-12) py-0 gap-(--ws-control-gap-sm) text-label-sm',
+        base: 'h-(--ws-control-height-sm) px-(--ws-space-12) py-0 gap-(--ws-control-gap-sm) text-label-sm [--toggle-padding-inline:var(--ws-space-12)] [--toggle-font-size:var(--ws-text-label-sm-font-size)] [--toggle-line-height:var(--ws-text-label-sm-line-height)]',
         leadingIcon: 'size-(--ws-control-icon-size-sm)',
         trailingIcon: 'size-(--ws-control-icon-size-sm)',
       },
       md: {
-        base: 'h-(--ws-control-height-md) px-(--ws-space-20) py-0 gap-(--ws-control-gap-md) text-label',
+        base: 'h-(--ws-control-height-md) px-(--ws-space-20) py-0 gap-(--ws-control-gap-md) text-label [--toggle-padding-inline:var(--ws-space-16)] [--toggle-font-size:var(--ws-text-label-font-size)] [--toggle-line-height:var(--ws-text-label-line-height)]',
         leadingIcon: 'size-(--ws-control-icon-size-md)',
         trailingIcon: 'size-(--ws-control-icon-size-md)',
       },
       lg: {
-        base: 'h-(--ws-control-height-lg) px-(--ws-space-20) py-0 gap-(--ws-control-gap-lg) text-label',
+        base: 'h-(--ws-control-height-lg) px-(--ws-space-20) py-0 gap-(--ws-control-gap-lg) text-label [--toggle-padding-inline:var(--ws-space-20)] [--toggle-font-size:var(--ws-text-label-font-size)] [--toggle-line-height:var(--ws-text-label-line-height)]',
         leadingIcon: 'size-(--ws-control-icon-size-lg)',
         trailingIcon: 'size-(--ws-control-icon-size-lg)',
       },
       xl: {
-        base: 'h-(--ws-control-height-xl) px-(--ws-space-24) py-0 gap-(--ws-control-gap-xl) text-body',
+        base: 'h-(--ws-control-height-xl) px-(--ws-space-24) py-0 gap-(--ws-control-gap-xl) text-body [--toggle-padding-inline:var(--ws-space-24)] [--toggle-font-size:var(--ws-text-label-font-size)] [--toggle-line-height:var(--ws-text-label-line-height)]',
         leadingIcon: 'size-(--ws-control-icon-size-xl)',
         trailingIcon: 'size-(--ws-control-icon-size-xl)',
       },
@@ -203,12 +206,33 @@ export default {
     // In a field group the button with the focus comes over a field in a color or under the
     // pointer, which field.ts raises, so that its ring shows whole.
     { fieldGroup: ['horizontal', 'vertical'], class: 'focus-visible:z-[3]' },
-    // An icon button is as wide as it is tall.
-    { square: true, size: 'xs', class: 'w-(--ws-control-height-xs) px-0 justify-center' },
-    { square: true, size: 'sm', class: 'w-(--ws-control-height-sm) px-0 justify-center' },
-    { square: true, size: 'md', class: 'w-(--ws-control-height-md) px-0 justify-center' },
-    { square: true, size: 'lg', class: 'w-(--ws-control-height-lg) px-0 justify-center' },
-    { square: true, size: 'xl', class: 'w-(--ws-control-height-xl) px-0 justify-center' },
+    // An icon button is as wide as it is tall, and so is a toggle of a toggle group that has
+    // only an icon.
+    {
+      square: true,
+      size: 'xs',
+      class: 'w-(--ws-control-height-xs) px-0 justify-center [--toggle-padding-inline:0px]',
+    },
+    {
+      square: true,
+      size: 'sm',
+      class: 'w-(--ws-control-height-sm) px-0 justify-center [--toggle-padding-inline:0px]',
+    },
+    {
+      square: true,
+      size: 'md',
+      class: 'w-(--ws-control-height-md) px-0 justify-center [--toggle-padding-inline:0px]',
+    },
+    {
+      square: true,
+      size: 'lg',
+      class: 'w-(--ws-control-height-lg) px-0 justify-center [--toggle-padding-inline:0px]',
+    },
+    {
+      square: true,
+      size: 'xl',
+      class: 'w-(--ws-control-height-xl) px-0 justify-center [--toggle-padding-inline:0px]',
+    },
     // The loading icon turns only for a reader who has not asked for less motion.
     {
       loading: true,
