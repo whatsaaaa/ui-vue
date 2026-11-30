@@ -14,6 +14,7 @@ import inputTime from './input-time.ts'
 import input from './input.ts'
 import modal from './modal.ts'
 import pinInput from './pin-input.ts'
+import progress from './progress.ts'
 import radioGroup from './radio-group.ts'
 import selectMenu from './select-menu.ts'
 import select from './select.ts'
@@ -134,6 +135,7 @@ export const ui = {
   inputTime,
   modal,
   pinInput,
+  progress,
   radioGroup,
   select,
   selectMenu,

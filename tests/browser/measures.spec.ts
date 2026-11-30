@@ -349,6 +349,60 @@ test("a badge takes the tag's colors, room and radius from the tier as it change
     await expect(example(id), id).toHaveCSS('border-radius', '7px')
 })
 
+test("a progress bar's track and fill are the range's track at each size, 2xs as xs and 2xl as xl, along the line and up the page, as the tier changes", async ({
+  page,
+}, testInfo) => {
+  test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
+  await open(page)
+  // Nuxt UI's seven, each as the system size it draws as
+  const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
+  const drawnAs = ['xs', 'xs', 'sm', 'md', 'lg', 'xl', 'xl'] as const
+  const row = (label: string) =>
+    page
+      .locator('section#progress div')
+      .filter({ has: page.locator(':scope > h3', { hasText: new RegExp(`^${label}$`) }) })
+  /** The thickness of each bar of a row and of its fill: the height along, the width up. */
+  const thickness = (label: string, side: 'height' | 'width') =>
+    Promise.all(
+      sizes.map((size) =>
+        row(label)
+          .locator('figure', { hasText: `size ${size}` })
+          .getByRole('progressbar')
+          .evaluate(
+            (bar, side) =>
+              [bar, bar.querySelector('[data-slot=indicator]')!].map(
+                (part) => part.getBoundingClientRect()[side],
+              ),
+            side,
+          ),
+      ),
+    )
+  const check = async (expected: number[]) => {
+    for (const [label, side] of [
+      ['sizes', 'height'],
+      ['vertical', 'width'],
+    ] as const) {
+      const found = await thickness(label, side)
+      for (const [index, size] of sizes.entries())
+        expect(found[index], `${label} ${size}`).toEqual([expected[index], expected[index]])
+    }
+  }
+  // 4, 6, 8, 10 and 12 px, 2xs as xs and 2xl as xl
+  await check(
+    await Promise.all(
+      drawnAs.map((size) => resolveLength(page, `var(--ws-range-track-height-${size})`)),
+    ),
+  )
+  // heights no token has, on the page's tier: 2xs and 2xl follow xs and xl
+  await page.evaluate(() => {
+    const tier = document.documentElement.style
+    tier.setProperty('--ws-range-track-height-xs', '3px')
+    tier.setProperty('--ws-range-track-height-md', '7px')
+    tier.setProperty('--ws-range-track-height-xl', '13px')
+  })
+  await check([3, 3, 6, 7, 10, 13, 13])
+})
+
 test("a checkbox's tick is drawn at the system's icon size, and at four fifths of each box", async ({
   page,
 }, testInfo) => {

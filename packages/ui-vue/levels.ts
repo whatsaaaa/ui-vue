@@ -154,7 +154,7 @@ export const components = {
   UFieldGroup: { family: 'element', today: 2, target: 2 },
   UIcon: { family: 'element', today: 1, target: 1 },
   UKbd: { family: 'element', today: 1, target: 3 },
-  UProgress: { family: 'element', today: 1, target: 2 },
+  UProgress: { family: 'element', today: 2, target: 2 },
   UProgressGroup: { family: 'element', today: 1, target: 1 },
   USeparator: { family: 'element', today: 1, target: 2 },
   USkeleton: { family: 'element', today: 1, target: 2 },

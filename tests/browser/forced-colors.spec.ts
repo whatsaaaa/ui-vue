@@ -400,6 +400,39 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect.soft(await sliders(page)).toEqual([])
     })
 
+    test("a progress bar's track is the page with an edge in the text color, and its fill in the selection color", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
+      await openWithSystemColors(page)
+      // every bar of the section, of every kind, color, size and orientation, the indeterminate
+      // one too: without them the fill is painted as the page and gone. The selection color
+      // stands apart from the page in every contrast theme, where in some it is close to the
+      // text color, and a progress bar has no thumb to mark its value.
+      const findings = await page.locator('section#progress').evaluate((section) => {
+        const findings: string[] = []
+        const bars = [...section.querySelectorAll<HTMLElement>('[role=progressbar]')]
+        if (bars.length < 20) findings.push(`${bars.length} bars`)
+        if (!section.querySelector('[role=progressbar][data-state=indeterminate]'))
+          findings.push('no indeterminate bar')
+        for (const [index, bar] of bars.entries()) {
+          const fill = bar.querySelector<HTMLElement>('[data-slot=indicator]')!
+          const track = getComputedStyle(bar)
+          const filled = getComputedStyle(fill).backgroundColor
+          if (track.backgroundColor !== window.systemColor(bar, 'Canvas'))
+            findings.push(`bar ${index}: the track is ${track.backgroundColor}`)
+          if (!window.hasBorder(bar) || track.borderColor !== window.systemColor(bar, 'CanvasText'))
+            findings.push(`bar ${index}: the edge is ${track.borderWidth} ${track.borderColor}`)
+          if (filled !== window.systemColor(fill, 'Highlight'))
+            findings.push(`bar ${index}: the fill is ${filled}`)
+          if (filled === track.backgroundColor)
+            findings.push(`bar ${index}: the fill is the track's color`)
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({
       page,
     }, testInfo) => {

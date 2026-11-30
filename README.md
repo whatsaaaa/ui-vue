@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and seven more (pin input, input tags, input menu, input date, input time, file upload, field group) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and eight more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
-Eight things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
+Ten things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
 - **An amount in a table is set by its column.** Nuxt UI has no slot for an amount, so the theme cannot find one: give the column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`, which puts the amounts and their column's name at the end of the column, in figures of one width.
@@ -76,6 +76,8 @@ Eight things Nuxt UI leaves to the app, which the gallery does and a page has to
 - **A checkbox group's boxes are each a stop of the Tab key.** Nuxt UI's checkbox group makes them one stop, with the arrow keys between them, unless it is passed `:roving-focus="false"`, a prop of Reka UI's that Nuxt UI passes on: `<UCheckboxGroup v-model="chosen" legend="Workshops" :items="workshops" :roving-focus="false" />`.
 - **A toggle group's toggles are each a stop of the Tab key.** Nuxt UI's toggle group makes them one stop too, unless it is passed `:roving-focus="false"`: `<UToggleGroup v-model="view" :items="views" attached :roving-focus="false" aria-label="View" />`.
 - **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
+- **A progress bar is named on itself.** An `aria-label` on a `UProgress` does not name it: Nuxt UI puts it on the bar's root, which has no role, and Reka UI names the element with the role progressbar by its percent, and an indeterminate bar not at all. Name it with `:get-value-label`, which Reka UI puts on that element, its percent staying its value in `aria-valuenow`: `<UProgress :model-value="null" :get-value-label="() => 'Loading the program'" />`.
+- **A progress bar's status is given in text too.** In the light theme the design system gives every status the text color, so a bar's `success`, `info`, `warning`, `error` and `neutral` fills draw alike there, where the dark theme tells them apart, and a toast's countdown takes its toast's color the same way. A bar turned `color="error"` when an upload fails says so in words beside it as well, as the gallery names each color under its bar.
 - **The key hints need the design system's keys head script.** `colorModeInitScript` is the theme's head script only. An app with a status line whose keys work, by `enableShortcuts` from `@whatsaaaa/design-system/shortcuts`, also inlines `keysInitScript` from the same module in the `<head>`, after the color mode's script: on Nuxt `script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }]`, on Vue from the Vite plugin that inlines the other. The design system's usage guide has the markup of the hints and of the keys switch.
 
 On Nuxt, as in `playgrounds/nuxt`, the color mode switches the theme:
@@ -118,7 +120,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 4             | 1             | 14            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
+| Element        | 19         | 4             | 2             | 13            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 0             | 9             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 1             | 0             | 7             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
@@ -133,7 +135,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 18            | 7             | 161           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 18            | 8             | 160           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -173,7 +175,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                               |
 | `UKbd`                      | Element        | 1     | 3         | Others               | Yes                                               |
-| `UProgress`                 | Element        | 1     | 2         | Others               | Yes                                               |
+| `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                               |
 | `USeparator`                | Element        | 1     | 2         | Others               | Yes                                               |
 | `USkeleton`                 | Element        | 1     | 2         | Others               | Yes                                               |
