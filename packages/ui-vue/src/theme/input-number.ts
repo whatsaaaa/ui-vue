@@ -15,9 +15,9 @@ import { type ByColor, byColor } from './shared.ts'
  * control height, the value in figures of one width, with a step button inside the edge on each
  * side, the decrement at the start and the increment at the end. Each holds its icon where the
  * input draws its icons, at the field's padding inside the edge with the control's gap on each
- * side of it, so the value starts past a button as an input's starts past an icon. The browser's
- * own spin buttons stay hidden, as base.css hides them: Reka's field is a text input, the role
- * spinbutton, that its arrow keys step.
+ * side of it, or space.4 at xs, so the value starts past a button as an input's starts past an
+ * icon. The browser's own spin buttons stay hidden, as base.css hides them: Reka's field is a text
+ * input, the role spinbutton, that its arrow keys step.
  *
  * A step button is Nuxt UI's link button, which Reka keeps out of the Tab order. It is drawn here,
  * through the slot around it, so that it keeps its look when an app passes its own props, as it
