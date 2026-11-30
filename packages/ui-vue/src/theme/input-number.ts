@@ -8,6 +8,7 @@ import {
   inGroupRoot,
 } from './field.ts'
 import input from './input.ts'
+import { type ByColor, byColor } from './shared.ts'
 
 /*
  * The design system's number field spec, specs/number-field.spec.json: the input's field at the
@@ -24,30 +25,39 @@ import input from './input.ts'
  * pressed, its icon in the field's icon color and faint where the button is disabled, in a
  * disabled field and at its limit. Its own edge is none: the field's is around it. The raised
  * fill follows the pointer alone, not the gallery's hover, which is the pointer on the field.
+ *
+ * The buttons lie over the input, inside its edge, so the pointer on one is still on the field:
+ * the field's hover is drawn while the pointer is anywhere on the root, which holds the input and
+ * both buttons, and not on the input alone, which a button over it takes the hover from.
  */
 
 /**
  * The step buttons, whichever side: the box around the icon, the icon's colors, and the raised
  * fill. In forced colors the icon is a button's text, and gray where the button is disabled.
+ *
+ * Reka disables a button at its limit natively, and a press on a native disabled button takes
+ * the focus out of the field. The spec's is aria-disabled, which Reka does not draw: so a disabled
+ * button and its slot let the pointer through to the input under them, and a click there does
+ * nothing and puts the focus in the field, or keeps it there, as on a button at rest.
  */
 const stepButton =
-  '[&>button]:px-0 [&>button]:justify-center [&_[data-slot=leadingIcon]]:text-(--ws-field-icon-rest) [&>button:disabled_[data-slot=leadingIcon]]:text-(--ws-button-text-disabled) [@media(hover:hover)]:[&>button:hover:not(:disabled)]:bg-(--ws-button-ghost-bg-hover) [&>button[data-pressed=true]]:bg-(--ws-button-ghost-bg-active) forced-colors:[&_[data-slot=leadingIcon]:not(svg)]:bg-[ButtonText] forced-colors:[&>button:disabled_[data-slot=leadingIcon]:not(svg)]:bg-[GrayText]'
+  'has-[>button:disabled]:pointer-events-none [&>button]:px-0 [&>button]:justify-center [&_[data-slot=leadingIcon]]:text-(--ws-field-icon-rest) [&>button:disabled_[data-slot=leadingIcon]]:text-(--ws-button-text-disabled) [@media(hover:hover)]:[&>button:hover:not(:disabled)]:bg-(--ws-button-ghost-bg-hover) [&>button[data-pressed=true]]:bg-(--ws-button-ghost-bg-active) forced-colors:[&_[data-slot=leadingIcon]:not(svg)]:bg-[ButtonText] forced-colors:[&>button:disabled_[data-slot=leadingIcon]:not(svg)]:bg-[GrayText]'
 
 /**
  * Where a step button is in a row, at each size: its icon the field's padding inside the edge,
  * so the button starts the gap before it; the gap after the icon, and four pixels of the field's
- * height above and below it.
+ * height above and below it. At xs the padding of 8 px less the gap of 6 px would put the fill
+ * on the error's 2 px edge when the pointer raises it, so there the button reaches space.4 past
+ * its icon on each side, and the icon keeps its place.
  */
 const stepPlace = {
   xs: {
-    decrement:
-      'ps-[calc(var(--ws-control-border-width-rest)+var(--ws-space-8)-var(--ws-control-gap-xs))]',
-    increment:
-      'pe-[calc(var(--ws-control-border-width-rest)+var(--ws-space-8)-var(--ws-control-gap-xs))]',
+    decrement: 'ps-[calc(var(--ws-control-border-width-rest)+var(--ws-space-8)-var(--ws-space-4))]',
+    increment: 'pe-[calc(var(--ws-control-border-width-rest)+var(--ws-space-8)-var(--ws-space-4))]',
     button:
-      '[&>button]:w-[calc(var(--ws-control-icon-size-xs)+var(--ws-control-gap-xs)+var(--ws-control-gap-xs))] [&>button]:h-[calc(var(--ws-control-height-xs)-var(--ws-space-8))]',
-    bareDecrement: 'ps-[calc(var(--ws-space-8)-var(--ws-control-gap-xs))]',
-    bareIncrement: 'pe-[calc(var(--ws-space-8)-var(--ws-control-gap-xs))]',
+      '[&>button]:w-[calc(var(--ws-control-icon-size-xs)+var(--ws-space-4)+var(--ws-space-4))] [&>button]:h-[calc(var(--ws-control-height-xs)-var(--ws-space-8))]',
+    bareDecrement: 'ps-[calc(var(--ws-space-8)-var(--ws-space-4))]',
+    bareIncrement: 'pe-[calc(var(--ws-space-8)-var(--ws-space-4))]',
   },
   sm: {
     decrement:
@@ -91,8 +101,31 @@ const stepPlace = {
   },
 }
 
+/**
+ * The field's hover, held while the pointer is on a step button: each hover class of the field's
+ * edge and fill again, on the hover of the root. They come before the focus and disabled classes,
+ * as the hover classes do, and a highlighted field keeps its color, in an error its own.
+ */
+const heldHover = [
+  {
+    variant: ['outline', 'subtle'],
+    class: 'group-hover/number-field:border-(--ws-field-border-hover)',
+  },
+  { variant: ['soft', 'ghost'], class: 'group-hover/number-field:bg-raised' },
+]
+
+const heldHighlight: ByColor = {
+  primary: 'group-hover/number-field:border-interactive',
+  success: 'group-hover/number-field:border-tip',
+  info: 'group-hover/number-field:border-note',
+  warning: 'group-hover/number-field:border-warning',
+  error: 'group-hover/number-field:border-(--ws-field-border-invalid)',
+  neutral: 'group-hover/number-field:border-text',
+}
+
 export default {
   slots: {
+    root: 'group/number-field',
     base: `${input.slots.base} tabular-nums`,
     increment: stepButton,
     decrement: stepButton,
@@ -110,7 +143,9 @@ export default {
     variant: fieldVariants,
   },
   compoundVariants: [
+    ...heldHover,
     ...fieldStateVariants,
+    ...byColor(heldHighlight, { highlight: true }),
     // The value starts past each step button as an input's does past an icon.
     ...fieldSizeNames.map((size) => ({ decrement: true, size, class: iconRoomStart[size] })),
     ...fieldSizeNames.map((size) => ({ increment: true, size, class: iconRoomEnd[size] })),

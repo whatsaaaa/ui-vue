@@ -211,3 +211,63 @@ test("a select's trigger takes the field's colors from the tier as it changes, u
     tier['--ws-field-text-disabled'],
   )
 })
+
+test('a click on a number field step button keeps the focus in the field, at a limit too, where it does nothing', async ({
+  page,
+}, testInfo) => {
+  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+  await open(page)
+  const section = page.locator('#input-number')
+  const focused = () =>
+    page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '')
+  // the click a person makes, at the middle of the button, whatever is under the pointer there
+  const press = async (button: Locator) => {
+    await button.scrollIntoViewIfNeeded()
+    const box = (await button.boundingBox())!
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  }
+
+  const tickets = section.locator('[data-spec="number-field.outline.rest"]').first()
+  const ticketsField = tickets.getByRole('spinbutton')
+  await press(tickets.getByRole('button', { name: 'Increase Tickets' }))
+  await expect(ticketsField).toBeFocused()
+  await expect(ticketsField).toHaveValue('3')
+  // the arrow keys go on stepping the value
+  await page.keyboard.press('ArrowDown')
+  await expect(ticketsField).toHaveValue('2')
+
+  // At its minimum the decrement is disabled: a click passes to the field, and steps nothing.
+  const nights = section.getByRole('spinbutton', { name: 'Nights' }).first()
+  const decrease = section.getByRole('button', { name: 'Decrease Nights' }).first()
+  await expect(nights).toHaveValue('1')
+  await expect(decrease).toBeDisabled()
+  for (const from of ['the field', 'the page']) {
+    if (from === 'the field') await nights.focus()
+    else await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+    await press(decrease)
+    await expect(nights, `a click from ${from}`).toBeFocused()
+    await expect(nights).toHaveValue('1')
+    expect(await focused()).not.toBe('Decrease Nights')
+  }
+})
+
+test("a number field keeps its hover while the pointer is on a step button, in an error its edge's color", async ({
+  page,
+}, testInfo) => {
+  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+  await open(page)
+  const section = page.locator('#input-number')
+  const edge = (field: Locator) => field.evaluate((input) => getComputedStyle(input).borderTopColor)
+  for (const [id, token] of [
+    ['number-field.outline.rest', 'var(--ws-field-border-hover)'],
+    ['number-field.outline.invalid', 'var(--ws-field-border-invalid)'],
+  ] as const) {
+    const example = section.locator(`[data-spec="${id}"]`).first()
+    const field = example.getByRole('spinbutton')
+    const color = await resolveColor(page, token)
+    await field.hover({ position: { x: 80, y: 8 } })
+    await expect.poll(() => edge(field), `${id}, on the value`).toBe(color)
+    await example.getByRole('button', { name: 'Increase Tickets' }).hover()
+    await expect.poll(() => edge(field), `${id}, on the step button`).toBe(color)
+  }
+})

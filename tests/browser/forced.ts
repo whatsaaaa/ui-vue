@@ -121,7 +121,8 @@ export async function edges(within: Locator): Promise<Finding[]> {
 /**
  * Every icon is painted in a color other than the one behind it. An icon drawn as a mask is its
  * background; one drawn as an image, as an icon in several colors is, has the image and no fill
- * behind it; one drawn as an SVG, on Vue, is its text color, with nothing behind it.
+ * behind it; one drawn as an SVG, on Vue, is its text color, with nothing behind it, and its
+ * strokes and fills are each a system color, since forced colors leave an SVG's own color as it is.
  */
 export async function icons(within: Locator): Promise<Finding[]> {
   // Nuxt UI adds an icon's style to the page as the icon is first drawn, a moment after it
@@ -151,6 +152,12 @@ export async function icons(within: Locator): Promise<Finding[]> {
       }
       return window.systemColor(element, 'Canvas')
     }
+    const systemColors = (near: Element) =>
+      new Set(
+        ['ButtonText', 'CanvasText', 'GrayText', 'HighlightText', 'LinkText', 'Canvas'].map(
+          (name) => window.systemColor(near, name),
+        ),
+      )
     for (const icon of root.querySelectorAll<HTMLElement | SVGElement>('.iconify')) {
       if (!icon.checkVisibility() || icon.getBoundingClientRect().width === 0) continue
       const style = getComputedStyle(icon)
@@ -163,6 +170,15 @@ export async function icons(within: Locator): Promise<Finding[]> {
         if (style.backgroundColor !== transparent)
           finding(`a fill behind it, ${style.backgroundColor}`)
         if (style.color === behind(icon)) finding(`painted ${style.color}`)
+        const system = systemColors(icon.parentElement!)
+        const kept = [
+          ...new Set(
+            [...icon.querySelectorAll('circle, ellipse, line, path, polygon, polyline, rect')]
+              .flatMap((shape) => [getComputedStyle(shape).fill, getComputedStyle(shape).stroke])
+              .filter((paint) => paint !== 'none' && !paint.startsWith('url(')),
+          ),
+        ].filter((paint) => !system.has(paint))
+        if (kept.length) finding(`keeps ${kept.join(' and ')}, not a system color`)
       } else if (style.maskImage === 'none') {
         if (style.backgroundImage === 'none') finding('no image')
         if (style.backgroundColor !== transparent)

@@ -71,13 +71,21 @@
  * of the page. Outside any layer, so it wins over the color a component gives its icon, which is
  * not a system color and would stay. A theme still paints an icon in another system color by its
  * background, as a disabled control's gray. An icon drawn as an image, as one in several colors
- * is, has no fill and stays as it is, and one drawn as an SVG, as on Vue, already takes the text
- * color.
+ * is, has no fill and stays as it is.
+ *
+ * An icon drawn as an SVG, as on Vue, is its color, which forced colors leave as it is on an SVG:
+ * one a component gives its icon would stay. Here it takes the color of the text it is in, which
+ * forced colors give the system's, as a button's text or a disabled control's gray; a theme that
+ * gives an icon another system color gives it to the part around the icon.
  */
 @media (forced-colors: active) {
   .iconify:not(svg) {
     forced-color-adjust: none;
     color: canvastext;
+  }
+
+  svg.iconify {
+    color: inherit;
   }
 }
 
