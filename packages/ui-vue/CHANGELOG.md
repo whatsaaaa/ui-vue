@@ -1,5 +1,17 @@
 # @whatsaaaa/ui-vue
 
+## 0.2.2
+
+### Patch Changes
+
+- [#70](https://github.com/whatsaaaa/ui-vue/pull/70) [`c040e44`](https://github.com/whatsaaaa/ui-vue/commit/c040e442fb0af06be8b9aa9b2f2a5bcefc23c05f) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - In forced colors, a `UBadge` with a fill in a chosen row of a `UTable` is in the page's colors, `CanvasText` on `Canvas`. Firefox drew its word in the row's `HighlightText` on the badge's `Canvas` fill, the same color, so the badge was an empty box. A badge anywhere else, and the outlined badge, which has no fill, are unchanged.
+
+- [#69](https://github.com/whatsaaaa/ui-vue/pull/69) [`a8f6095`](https://github.com/whatsaaaa/ui-vue/commit/a8f6095e4ff71b66a8448e3c8723c5c7ef0e0530) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UInputNumber` follows the number field spec of `@whatsaaaa/design-system` 1.2.0, which the package now takes as its peer, `^1.2.0`. At xs a step button's fill reaches `space.4` past its icon on each side, in place of the control's gap, so when the pointer raises it, it starts 3 px inside the error's 2 px edge across, where it started 1 px inside, and stays 2 px inside it above and below; the icon and the value keep their place, and sm to xl are unchanged. The field's edge keeps its hover color while the pointer is on a step button. A click on a step button at its limit, or on the field just beside a step button's fill, passes to the field under it: it steps nothing and puts the focus in the field, or keeps it there, where it took the focus out of the field before. Reka UI still disables that button natively, not by `aria-disabled`, and a touch on a step button still puts the focus in the field, as `docs/specs.md` records.
+
+  In forced colors an icon drawn as an SVG, as on Vue, takes the system color of the text it is in, where one a component gave a color of its own, such as a select's chevron, kept it.
+
+- [#67](https://github.com/whatsaaaa/ui-vue/pull/67) [`badef5e`](https://github.com/whatsaaaa/ui-vue/commit/badef5ece4ab75721c5c82ad2c08aa153207a39c) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - In forced colors, the pinned cells of a chosen row in `UTable` are opaque and in the row's color. They painted the system's Highlight alone, which Chromium on macOS gives see-through: the columns that scroll under a pinned cell showed through it, and the cell, over the row's own Highlight, was a shade brighter than the row. The cell now paints its Highlight over the page color, Canvas, as the row does. Where Highlight is opaque, as in Windows' contrast themes, the row looks as it did.
+
 ## 0.2.1
 
 ### Patch Changes
