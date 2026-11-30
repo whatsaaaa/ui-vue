@@ -67,7 +67,7 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
-Eight things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
+Nine things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
 - **An amount in a table is set by its column.** Nuxt UI has no slot for an amount, so the theme cannot find one: give the column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`, which puts the amounts and their column's name at the end of the column, in figures of one width.
@@ -76,6 +76,7 @@ Eight things Nuxt UI leaves to the app, which the gallery does and a page has to
 - **A checkbox group's boxes are each a stop of the Tab key.** Nuxt UI's checkbox group makes them one stop, with the arrow keys between them, unless it is passed `:roving-focus="false"`, a prop of Reka UI's that Nuxt UI passes on: `<UCheckboxGroup v-model="chosen" legend="Workshops" :items="workshops" :roving-focus="false" />`.
 - **A toggle group's toggles are each a stop of the Tab key.** Nuxt UI's toggle group makes them one stop too, unless it is passed `:roving-focus="false"`: `<UToggleGroup v-model="view" :items="views" attached :roving-focus="false" aria-label="View" />`.
 - **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
+- **A progress bar's status is given in text too.** In the light theme the design system gives every status the text color, so a bar's `success`, `info`, `warning`, `error` and `neutral` fills draw alike there, where the dark theme tells them apart, and a toast's countdown takes its toast's color the same way. A bar turned `color="error"` when an upload fails says so in words beside it as well, as the gallery names each color under its bar.
 - **The key hints need the design system's keys head script.** `colorModeInitScript` is the theme's head script only. An app with a status line whose keys work, by `enableShortcuts` from `@whatsaaaa/design-system/shortcuts`, also inlines `keysInitScript` from the same module in the `<head>`, after the color mode's script: on Nuxt `script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }]`, on Vue from the Vite plugin that inlines the other. The design system's usage guide has the markup of the hints and of the keys switch.
 
 On Nuxt, as in `playgrounds/nuxt`, the color mode switches the theme:
