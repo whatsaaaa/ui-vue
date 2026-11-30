@@ -17,10 +17,11 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, solid } from './shared.t
  * holds the edge, as .ws-tag--outline draws it. Its icons are the system's icon size at every
  * size: a tag does not grow its icon as a control does.
  *
- * In forced colors a tag with a fill is in the page's colors, CanvasText on Canvas, named here:
- * the browser paints the fill in Canvas, but Firefox leaves the text the color it inherits, which
- * in a chosen row of a table is that row's HighlightText, near Canvas. The outlined tag has no
- * fill, and its word keeps the color the browser gives it on what it lies on.
+ * In forced colors a tag with a fill in a chosen row of a table is in the page's colors,
+ * CanvasText on Canvas, named here: the browser paints the fill in Canvas, but Firefox leaves the
+ * text the color it inherits, the row's HighlightText, near Canvas. Everywhere else a tag keeps
+ * the color the browser gives what it lies in, as a link's LinkText or a disabled button's
+ * GrayText. The outlined tag has no fill, and its word keeps that color in a chosen row too.
  */
 
 /** A tint of the color under its text color: the tag, at every color of the tier. */
@@ -91,10 +92,11 @@ export default {
     ...byColor(tag, { variant: 'soft' }),
     ...byColor(tag, { variant: 'subtle' }),
     ...byColor(subtleRing, { variant: 'subtle' }),
-    // in forced colors a tag with a fill is in the page's colors, whatever it lies on
+    // in forced colors a tag with a fill in a chosen row is in the page's colors
     {
       variant: ['solid', 'soft', 'subtle'],
-      class: 'forced-colors:bg-[Canvas] forced-colors:text-[CanvasText]',
+      class:
+        'forced-colors:in-data-[selected=true]:bg-[Canvas] forced-colors:in-data-[selected=true]:text-[CanvasText]',
     },
     // the outlined tag's edge, and its room: the edge is outside its padding-inline and inside its
     // padding-block

@@ -311,6 +311,49 @@ for (const colorScheme of ['dark', 'light'] as const) {
       }
     })
 
+    test('a tag anywhere else keeps the color of what it lies in, a link or a disabled button', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tags and the buttons are in the gallery')
+      await openWithSystemColors(page)
+      // the gallery's pending tag in every variant with a fill, after the word of a link, as a
+      // "new" is, and in a disabled button, as a count is: forced colors draw a link in LinkText
+      // and a disabled button in GrayText, and the word of a tag in it takes that color
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const matrix = document.querySelector('section#badge table')!
+        const variants = [...matrix.querySelectorAll('thead th')].map((th) => th.textContent.trim())
+        const info = [...matrix.querySelectorAll<HTMLTableRowElement>('tbody tr')].find(
+          (row) => row.cells[0]!.textContent.trim() === 'info',
+        )!
+        const link = document.createElement('a')
+        link.href = '#badge'
+        link.textContent = 'Docs '
+        matrix.before(link)
+        const button = document.querySelector('[data-spec="button.secondary.disabled"]')!
+        for (const [around, name] of [
+          [link, 'LinkText'],
+          [button, 'GrayText'],
+        ] as const) {
+          const color = window.systemColor(around, name)
+          const drawn = getComputedStyle(around).color
+          if (drawn !== color) findings.push(`${around.localName}: ${drawn}, not ${name}`)
+          for (const variant of ['soft', 'subtle', 'solid']) {
+            const cell = info.cells[variants.indexOf(variant) + 1]!
+            const tag = cell.querySelector('[data-slot=base]')!.cloneNode(true) as HTMLElement
+            around.append(tag)
+            const word = getComputedStyle(tag).color
+            if (word !== color)
+              findings.push(`${variant} in ${around.localName}: ${word}, not ${name}`)
+            tag.remove()
+          }
+        }
+        link.remove()
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('two chosen rows together keep the line between them, in the selection colors', async ({
       page,
     }, testInfo) => {
