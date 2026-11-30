@@ -378,6 +378,16 @@ for (const { name, use } of systems) {
       await checkbox.blur()
       await page.mouse.move(0, 0)
       await expectHidden('chosen')
+
+      // and each pinned cell's background color is the row's: in forced colors Firefox draws the
+      // plate behind a line of text in it, which in another color would show around the text of
+      // a part in the cell, such as the button pinned at the end
+      const rowColor = await row.evaluate((row) => getComputedStyle(row).backgroundColor)
+      for (const cell of await row.locator(':scope > td:not([data-pinned=false])').all())
+        await expect(cell, "a pinned cell's background color is the row's").toHaveCSS(
+          'background-color',
+          rowColor,
+        )
     })
   })
 }
