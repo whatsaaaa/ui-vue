@@ -79,8 +79,18 @@ const pinnedRing =
 /**
  * A pinned cell hides what scrolls under it: on the page color, or its row's fill, raised under
  * the pointer where the row is, or chosen.
+ *
+ * In forced colors a chosen row's is its Highlight, which a browser may give see-through, as
+ * Chromium on macOS does: alone, it would show what scrolls under the cell, and lie over the
+ * row's own Highlight, a shade brighter than the row. So the cell paints its Highlight as an
+ * image on an image of the page color, Canvas, as the row's lies on the table's: opaque, and the
+ * color of the row. Its background color, under both, stays Highlight: Firefox draws the plate
+ * behind a line of text in forced colors in the cell's background color, and in Canvas the plate
+ * would show around the text of a part in the cell, such as a button's. Where Highlight is
+ * opaque, as in Windows' contrast themes and in Firefox, it covers the Canvas under it, and the
+ * cell looks as it did.
  */
-const pinnedCell = `sticky bg-bg z-1 ${pinnedRing} [@media(hover:hover)]:[tr:has(>td:first-child_[role=checkbox]):hover>&]:bg-(--ws-table-row-bg-hover) [@media(hover:hover)]:[tr[data-selectable=true]:hover>&]:bg-(--ws-table-row-bg-hover) in-data-[selected=true]:bg-(--ws-table-row-bg-selected)! forced-colors:in-data-[selected=true]:bg-[Highlight]!`
+const pinnedCell = `sticky bg-bg z-1 ${pinnedRing} [@media(hover:hover)]:[tr:has(>td:first-child_[role=checkbox]):hover>&]:bg-(--ws-table-row-bg-hover) [@media(hover:hover)]:[tr[data-selectable=true]:hover>&]:bg-(--ws-table-row-bg-hover) in-data-[selected=true]:bg-(--ws-table-row-bg-selected)! forced-colors:in-data-[selected=true]:bg-[Highlight]! forced-colors:in-data-[selected=true]:[background-image:linear-gradient(Highlight,Highlight),linear-gradient(Canvas,Canvas)]!`
 
 export default {
   slots: {
