@@ -171,29 +171,11 @@ export const components = {
       },
     ],
   },
-  UToggleGroup: {
-    family: 'element',
-    today: 1,
-    target: 3,
-    fails: [
-      {
-        check: 'forced-state',
-        themes: ['dark', 'light'],
-        slots: ['pressed'],
-        note: 'Pressed is a fill alone, which forced colors take away: a pressed state comes with its spec',
-      },
-      {
-        check: 'overflow',
-        themes: ['dark', 'light'],
-        slots: ['root'],
-        note: 'A row of toggles does not wrap: its three views, apart or attached, are wider than the 332 px the frame has. Its spec can let the row wrap or scroll',
-      },
-    ],
-  },
+  UToggleGroup: { family: 'element', today: 3, target: 3 },
 
   // form
   UCheckbox: { family: 'form', today: 3, target: 3 },
-  UCheckboxGroup: { family: 'form', today: 1, target: 3 },
+  UCheckboxGroup: { family: 'form', today: 3, target: 3 },
   UColorPicker: { family: 'form', today: 1, target: 1 },
   UFileUpload: { family: 'form', today: 2, target: 2 },
   UForm: { family: 'form', today: 1, target: 1 },
@@ -222,20 +204,8 @@ export const components = {
   URadioGroup: { family: 'form', today: 3, target: 3 },
   USelect: { family: 'form', today: 3, target: 3 },
   USelectMenu: { family: 'form', today: 3, target: 3 },
-  USlider: { family: 'form', today: 1, target: 3 },
-  USwitch: {
-    family: 'form',
-    today: 1,
-    target: 3,
-    fails: [
-      {
-        check: 'forced-state',
-        themes: ['dark', 'light'],
-        slots: ['switch'],
-        note: 'On and off are the same empty outline: the thumb and the fill of the track are fills alone, which forced colors take away. Its spec draws both',
-      },
-    ],
-  },
+  USlider: { family: 'form', today: 3, target: 3 },
+  USwitch: { family: 'form', today: 3, target: 3 },
   UTextarea: { family: 'form', today: 3, target: 3 },
 
   // data

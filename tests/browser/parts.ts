@@ -15,6 +15,12 @@ export const parts = {
   // the box the check is drawn in, the required mark after the label's words, and the error's
   // icon before the error's
   checkbox: { control: 'base', required: 'label::after', 'error-icon': 'error::before' },
+  // a checkbox's parts in each option, and the radio group's legend, required mark and error
+  'checkbox-group': {
+    required: 'legend::after',
+    control: 'base',
+    'error-icon': 'error::before',
+  },
   input: {
     root: 'base',
     placeholder: 'base::placeholder',
@@ -63,9 +69,15 @@ export const parts = {
     search: 'input',
     'search-icon': 'input leadingIcon',
   },
+  // the fill of the track, the range Reka fills up to the value
+  slider: { fill: 'range' },
+  // the track, and the fill over it, which is there only while the switch is on
+  switch: { track: 'base', indicator: 'base::before' },
   // a row and a cell of the body, not of the head, and the loading bar under the head
   table: { tr: 'tbody tr', td: 'tbody td', 'loading-bar': 'thead::after' },
   tabs: { 'leading-icon': 'leadingIcon' },
+  // a toggle is a button, with the button's leading icon
+  'toggle-group': { 'leading-icon': 'leadingIcon' },
   textarea: {
     root: 'base',
     placeholder: 'base::placeholder',

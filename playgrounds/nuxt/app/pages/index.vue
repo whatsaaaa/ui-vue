@@ -14,7 +14,11 @@ const sections = [
   { id: 'file-upload', label: 'UFileUpload' },
   { id: 'field-group', label: 'UFieldGroup' },
   { id: 'checkbox', label: 'UCheckbox' },
+  { id: 'checkbox-group', label: 'UCheckboxGroup' },
   { id: 'radio-group', label: 'URadioGroup' },
+  { id: 'switch', label: 'USwitch' },
+  { id: 'toggle-group', label: 'UToggleGroup' },
+  { id: 'slider', label: 'USlider' },
   { id: 'card', label: 'UCard' },
   { id: 'modal', label: 'UModal' },
   { id: 'table', label: 'UTable' },
@@ -53,7 +57,11 @@ const sections = [
     <SectionsFileUploadSection />
     <SectionsFieldGroupSection />
     <SectionsCheckboxSection />
+    <SectionsCheckboxGroupSection />
     <SectionsRadioGroupSection />
+    <SectionsSwitchSection />
+    <SectionsToggleGroupSection />
+    <SectionsSliderSection />
     <SectionsCardSection />
     <SectionsModalSection />
     <SectionsTableSection />

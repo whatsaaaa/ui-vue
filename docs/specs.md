@@ -7,29 +7,33 @@ How ui-vue meets each component spec of the [Whatsaaaa design system](https://gi
 - **Deviations**: where ui-vue does not meet the spec yet, and where that shows in this repository.
 - **Parity**: whether the gallery passes the parity test, `tests/browser/spec.spec.ts`, and against which versions.
 
-Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [radio-group](#radio-group), [modal](#modal), [badge](#badge), [card](#card), [table](#table) and [tabs](#tabs).
+Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [badge](#badge), [card](#card), [table](#table) and [tabs](#tabs).
 
 ## Parity
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-11-30, against `@whatsaaaa/design-system` 1.2.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-11-30, against `@whatsaaaa/design-system` 1.3.0 and `@nuxt/ui` 4.13.1:
 
-| Spec                          | Nuxt UI component            | Parity | Deviations |
-| ----------------------------- | ---------------------------- | ------ | ---------- |
-| [button](#button)             | `UButton`                    | Passes | None       |
-| [input](#input)               | `UInput`, `UFormField`       | Passes | 1          |
-| [textarea](#textarea)         | `UTextarea`, `UFormField`    | Passes | 1          |
-| [number-field](#number-field) | `UInputNumber`, `UFormField` | Passes | 4          |
-| [select](#select)             | `USelect`                    | Passes | None       |
-| [select-menu](#select-menu)   | `USelectMenu`                | Passes | None       |
-| [checkbox](#checkbox)         | `UCheckbox`                  | Passes | 1          |
-| [radio-group](#radio-group)   | `URadioGroup`                | Passes | 1          |
-| [modal](#modal)               | `UModal`                     | Passes | 1          |
-| [badge](#badge)               | `UBadge`                     | Passes | None       |
-| [card](#card)                 | `UCard`                      | Passes | 1          |
-| [table](#table)               | `UTable`                     | Passes | 2          |
-| [tabs](#tabs)                 | `UTabs`                      | Passes | None       |
+| Spec                              | Nuxt UI component            | Parity | Deviations |
+| --------------------------------- | ---------------------------- | ------ | ---------- |
+| [button](#button)                 | `UButton`                    | Passes | None       |
+| [input](#input)                   | `UInput`, `UFormField`       | Passes | 1          |
+| [textarea](#textarea)             | `UTextarea`, `UFormField`    | Passes | 1          |
+| [number-field](#number-field)     | `UInputNumber`, `UFormField` | Passes | 4          |
+| [select](#select)                 | `USelect`                    | Passes | None       |
+| [select-menu](#select-menu)       | `USelectMenu`                | Passes | None       |
+| [checkbox](#checkbox)             | `UCheckbox`                  | Passes | 1          |
+| [checkbox-group](#checkbox-group) | `UCheckboxGroup`             | Passes | 4          |
+| [radio-group](#radio-group)       | `URadioGroup`                | Passes | 1          |
+| [switch](#switch)                 | `USwitch`                    | Passes | 2          |
+| [toggle-group](#toggle-group)     | `UToggleGroup`               | Passes | 2          |
+| [slider](#slider)                 | `USlider`                    | Passes | 2          |
+| [modal](#modal)                   | `UModal`                     | Passes | 1          |
+| [badge](#badge)                   | `UBadge`                     | Passes | None       |
+| [card](#card)                     | `UCard`                      | Passes | 1          |
+| [table](#table)                   | `UTable`                     | Passes | 2          |
+| [tabs](#tabs)                     | `UTabs`                      | Passes | None       |
 
 Every component token a spec's rows name is read by name in the theme, so a change of the design system's component tier reaches ui-vue.
 
@@ -174,6 +178,27 @@ Sizes: `size`. Checked is `:model-value="true"`, indeterminate `model-value="ind
 
 **Parity:** passes.
 
+## Checkbox group
+
+`UCheckboxGroup`, inside a `UFormField` for its error. Each option is a `UCheckbox`, which the [checkbox](#checkbox)'s theme draws, so an option of a group and a checkbox on its own draw alike.
+
+| Kind | Props                                                                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------- |
+| list | `variant="list"`, Nuxt UI's default, its options one under the other or in a row with `orientation="horizontal"` |
+
+Sizes: `size`. The legend is `legend`, the options `items`, each with its `label` and `description`, and `required` draws the required mark after the legend. The table, `variant="table"`, keeps working outside the spec, drawn as the radio group's.
+
+**Parts:** `required` is `legend::after`, `control` is `base` and `error-icon` is `error::before`, as the radio group's. `root`, `legend`, `item`, `indicator`, `icon`, `label`, `description` and `error` are the slots of those names.
+
+**Deviations:**
+
+- The boxes are one stop of the Tab key, and the arrow keys move between them, where the spec's boxes are each a stop and take no arrow keys. Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, and Nuxt UI's checkbox group has no prop that turns it off. Not recorded elsewhere in this repository yet.
+- A box of a group in error has no `aria-invalid`, where the spec's has it true. Nuxt UI sets `aria-invalid` and the error's `aria-describedby` on the group's fieldset, as the spec asks, but not on its boxes. Not recorded elsewhere in this repository yet.
+- An option's description is not its box's description: Nuxt UI draws it under the label with no id, and gives the box no `aria-describedby`, where the spec's box is described by it. Not recorded elsewhere in this repository yet.
+- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
+
+**Parity:** passes.
+
 ## Radio group
 
 `URadioGroup`, inside a `UFormField` for its error.
@@ -189,6 +214,63 @@ Sizes: `size`. The legend is `legend`, the options `items`, and `required` draws
 **Deviations:**
 
 - The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
+
+**Parity:** passes.
+
+## Switch
+
+`USwitch`.
+
+| Kind | Props            |
+| ---- | ---------------- |
+| list | Nuxt UI's switch |
+
+Sizes: `size`. On is `:model-value="true"` or `v-model`, the label is `label` and the description `description`. The switch has no error and no required mark: the theme draws none, and the gallery passes neither. A switch in another color, an icon on its thumb, `checked-icon` and `unchecked-icon`, and `loading` keep working outside the spec.
+
+**Parts:** `track` is `base`, the switch itself, and `indicator`, the fill of a switch that is on, is `base::before`: the theme draws the fill over the track, and only while the switch is on. `root`, `thumb`, `label` and `description` are the slots of those names.
+
+**Deviations:**
+
+- The fill comes and goes at once as the thumb slides, where the spec's fill changes its color as the thumb goes. The fill is the track's `::before`, which is there only while the switch is on, as the parity test tells a part that a state draws from one that is not there; such a part cannot fade in or out. Shows in the switch's theme, `packages/ui-vue/src/theme/switch.ts`.
+- The description is not the switch's description: Nuxt UI draws it under the label with no id, and gives the switch no `aria-describedby`, where the spec's switch is described by it. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Toggle group
+
+`UToggleGroup`, whose toggles are Nuxt UI's buttons. The spec's look is a row of toggles that share their edges, which Nuxt UI draws with `attached`:
+
+| Kind      | Props                                                                  |
+| --------- | ---------------------------------------------------------------------- |
+| segmented | `attached`, with `:roving-focus="false"` for the spec's keys, as below |
+
+Sizes: `size`. The toggles are `items`, each with its `label` and `icon`, `aria-label` for a toggle that has only an icon and `disabled: true` for a disabled one; the pressed toggle is `default-value` or `v-model`, and `type="multiple"` lets several be pressed. The group is named by `aria-label` or `aria-labelledby`. Toggles apart, without `attached`, and toggles in a column, `orientation="vertical"`, keep working outside the spec. The toggle group passes its own theme no size, so the button's sizes also give a toggle its padding and type, in variables the toggle group's theme reads: `packages/ui-vue/src/theme/button.ts`.
+
+**Parts:** `leading-icon` is `leadingIcon`, the button's icon. `root` and `item` are the slots of those names.
+
+**Deviations:**
+
+- The toggles are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's toggle group, which Nuxt UI's is built on, keeps a roving focus among its toggles by default, where the spec's toggles are each a stop and take no arrow keys. Shows in the gallery, `playgrounds/nuxt/app/components/sections/ToggleGroupSection.vue`.
+- In a group of one choice, pressing the pressed toggle releases it, and no toggle is pressed, where the spec's pressing it does nothing. Reka UI's toggle group takes the value away; an app that needs one toggle pressed keeps the value in its `v-model` when the group gives it none. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Slider
+
+`USlider`.
+
+| Kind       | Props                                                    |
+| ---------- | -------------------------------------------------------- |
+| horizontal | `orientation="horizontal"`, Nuxt UI's default, one value |
+
+Sizes: `size`. The value is `default-value` or `v-model`, the range `min`, `max` and `step`, and `disabled` disables it. Two thumbs, a column, `orientation="vertical"`, and a tooltip of the value, `tooltip`, keep working outside the spec.
+
+**Parts:** `fill` is `range`, the part of the track Reka UI fills up to the value. `root`, `track` and `thumb` are the slots of those names.
+
+**Deviations:**
+
+- A `UFormField`'s label does not name the slider: Nuxt UI gives the slider's root the field's id, not its thumb, which has the role `slider`, so the label element's `for` names nothing, where the spec's slider is named by its label. An app names it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb, as the gallery does with `aria-label`. Shows in the gallery, `playgrounds/nuxt/app/components/sections/SliderSection.vue`.
+- A disabled slider's thumb has no `aria-disabled`, where the spec's has the native disabled attribute or `aria-disabled` with the role. Reka UI, which Nuxt UI's slider is built on, takes the thumb out of the Tab order and marks it `data-disabled`, which assistive technology does not read. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
 
