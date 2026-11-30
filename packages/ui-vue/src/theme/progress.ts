@@ -1,4 +1,4 @@
-import { type ByColor, text } from './shared.ts'
+import { type ByColor, forcedEdge, text } from './shared.ts'
 
 /*
  * A progress bar: the range's track and fill, which a slider shares, with no thumb. The track
@@ -9,9 +9,11 @@ import { type ByColor, text } from './shared.ts'
  * secondary text and a step in its color. They read the component tier by name, --ws-range-*,
  * so a change of the tier reaches them.
  *
- * Forced colors paint every background in the page color, so the track would be the page and
- * the fill gone. As the slider's spec draws them, the track keeps its fill in CanvasText and the
- * fill in Highlight, which forced-color-adjust: none keeps.
+ * Forced colors paint every background in the page color, so the fill would be gone. The track
+ * is the page, Canvas, with an edge in the text color, CanvasText, and the fill is in Highlight,
+ * which forced-color-adjust: none keeps. The slider's spec fills its track in CanvasText, where
+ * its thumb marks the value: a progress bar has no thumb, and in some contrast themes Highlight
+ * is close to CanvasText, where both stand apart from Canvas in every one.
  *
  * The fill moves to a new value at the base duration, and an indeterminate one slides across
  * the track, only for a reader who has not asked for less motion: Nuxt UI puts its slides in
@@ -77,7 +79,7 @@ const thickness = nuxtSizes.flatMap((size) => [
 export default {
   slots: {
     root: 'gap-(--ws-space-8)',
-    base: 'rounded-(--ws-radius-full) bg-(--ws-range-track-bg-rest) forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none',
+    base: `rounded-(--ws-radius-full) bg-(--ws-range-track-bg-rest) ${forcedEdge} forced-colors:bg-[Canvas] forced-colors:forced-color-adjust-none`,
     indicator:
       'rounded-(--ws-radius-full) duration-(--ws-motion-duration-base) ease-standard forced-colors:bg-[Highlight]',
     status: 'font-mono text-text-secondary duration-(--ws-motion-duration-base) ease-standard',
@@ -93,15 +95,7 @@ export default {
       error: { indicator: fill.error, steps: text.error },
       neutral: { indicator: fill.neutral, steps: text.neutral },
     },
-    size: {
-      '2xs': labels.xs,
-      xs: labels.xs,
-      sm: labels.sm,
-      md: labels.md,
-      lg: labels.lg,
-      xl: labels.xl,
-      '2xl': labels.xl,
-    },
+    size: Object.fromEntries(nuxtSizes.map((size) => [size, labels[drawnAs[size]]])),
     step: {
       first: { step: 'text-text-secondary' },
     },

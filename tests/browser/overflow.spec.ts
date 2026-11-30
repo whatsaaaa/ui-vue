@@ -4,15 +4,19 @@ import { open, playground } from './pages.ts'
 /**
  * How far the page scrolls sideways, and the elements that stick out of it without a scrolling
  * container around them, as the design system measures it. Both have to be nothing. An element
- * cut off by a container that ends inside the page does not stick out either: the fill of an
- * indeterminate progress bar slides across its track and past it, and the track hides it there.
+ * sticks out only as far as the parts of the content around it show it: a progress bar's track
+ * cuts off its fill where its value, inverted, or its slide, indeterminate, moves the fill past
+ * the track. The gallery's window around the content cuts it off too, but what the window cuts
+ * off is lost, so it still sticks out.
  */
 const measure = () => {
   const width = document.documentElement.clientWidth
+  const content = document.querySelector('.window__main') ?? document.body
   const sticking: string[] = []
   for (const element of document.querySelectorAll('body *')) {
     const box = element.getBoundingClientRect()
     if (box.width === 0 || box.height === 0 || box.right <= width + 0.5) continue
+    let right = box.right
     let parent = element.parentElement
     let contained = false
     while (parent) {
@@ -21,16 +25,14 @@ const measure = () => {
         contained = true
         break
       }
-      if (
-        ['hidden', 'clip'].includes(style.overflowX) &&
-        parent.getBoundingClientRect().right <= width + 0.5
-      ) {
-        contained = true
-        break
-      }
+      if (style.overflowX !== 'visible' && parent !== content && content.contains(parent))
+        right = Math.min(
+          right,
+          parent.getBoundingClientRect().right - parseFloat(style.borderRightWidth),
+        )
       parent = parent.parentElement
     }
-    if (!contained)
+    if (!contained && right > width + 0.5)
       sticking.push(`${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`)
   }
   return { scroll: document.documentElement.scrollWidth - width, sticking: sticking.slice(0, 5) }
@@ -45,6 +47,26 @@ for (const width of [320, 390]) {
       test('nothing overflows sideways', async ({ page }) => {
         await open(page)
         expect(await page.evaluate(measure)).toEqual({ scroll: 0, sticking: [] })
+      })
+
+      test('an example wider than the page sticks out, though the window cuts it off', async ({
+        page,
+      }, testInfo) => {
+        test.skip(playground(testInfo) !== 'nuxt', "The window is the gallery's")
+        await open(page)
+        // the page does not scroll, the window hides the rest: only the measure of what sticks
+        // out finds it
+        await page.locator('section#progress').evaluate((section) => {
+          const wide = document.createElement('div')
+          wide.className = 'wider-than-the-page'
+          wide.style.width = `${document.documentElement.clientWidth + 80}px`
+          wide.style.height = '8px'
+          section.append(wide)
+        })
+        expect(await page.evaluate(measure)).toEqual({
+          scroll: 0,
+          sticking: ['div.wider-than-the-page'],
+        })
       })
 
       test('nothing overflows sideways on the page of open lists and windows', async ({
