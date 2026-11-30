@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { open, playground } from './pages.ts'
+import { expectDrawn, open, playground } from './pages.ts'
 
 /*
  * A table with pinned columns: a pinned cell is filled, to hide what scrolls under it, and lies
@@ -137,9 +137,9 @@ async function expectWholeRing(page: Page, row: Locator): Promise<void> {
   const ring = scrolling[2]!
   expect(contrast(ring, fill), 'the row is ringed').toBeGreaterThanOrEqual(3)
   expect(scrolling.slice(2, 4), 'the ring is two pixels wide').toEqual([ring, ring])
-  // Which pixels are the ring's. A pinned cell's fill is not compared: in forced colors the
-  // browser may paint a chosen row's, the system's Highlight, see-through, and a pinned cell's
-  // lies over its row's.
+  // Which pixels are the ring's. A pinned cell's fill is not compared here: in forced colors the
+  // browser may paint a chosen row's, the system's Highlight, see-through, and round the cell's
+  // a unit apart from the row's. pinnedColors holds the fill.
   const ringed = (colors: string[]) => colors.map((color) => color === ring)
   expect(ringed(pinnedFirst), 'the ring over the cell pinned at the start').toEqual(
     ringed(scrolling),
@@ -185,6 +185,44 @@ async function expectOneRing(page: Page, row: Locator): Promise<void> {
   const { fill, ring } = await ringColors(page, row)
   expect(ring, 'the lines and both ends are one color').toHaveLength(1)
   expect(contrast(ring[0]!, fill), 'the ring reads on the row').toBeGreaterThanOrEqual(3)
+}
+
+/**
+ * The colors a row's pinned cells paint, their own content hidden, each cell's as a list: a pixel
+ * in from its sides, and clear of the lines above and below the row. A cell that hides what
+ * scrolls under it in its row's fill is that one color. The browser may round a fill it blends
+ * differently from the row's by a unit, so a color within two units of the fill counts as it.
+ */
+async function pinnedColors(page: Page, row: Locator, fill: string): Promise<string[][]> {
+  const show = (visibility: string) =>
+    row.evaluate((row: HTMLTableRowElement, visibility) => {
+      for (const cell of row.cells)
+        if (cell.dataset.pinned !== 'false')
+          for (const child of cell.children) (child as HTMLElement).style.visibility = visibility
+    }, visibility)
+  await show('hidden')
+  const at = await measure(row)
+  const cells = at.cells.filter((cell) => cell.pinned !== 'false')
+  const areas = cells.map((cell) =>
+    Array.from({ length: cell.right - cell.left - 2 }, (_, x) =>
+      Array.from({ length: at.bottom - at.top - 6 }, (_, y) => ({
+        x: cell.left + 1 + x,
+        y: at.top + 3 + y,
+      })),
+    ).flat(),
+  )
+  const colors = await painted(page, areas.flat())
+  await show('')
+  const near = (one: string, other: string) => {
+    const [a, b] = [one, other].map((color) => color.split(' ').map(Number))
+    return a!.every((channel, i) => Math.abs(channel - b![i]!) <= 2)
+  }
+  let from = 0
+  return areas.map((area) => [
+    ...new Set(
+      colors.slice(from, (from += area.length)).map((color) => (near(color, fill) ? fill : color)),
+    ),
+  ])
 }
 
 const systems = [
@@ -300,6 +338,46 @@ for (const { name, use } of systems) {
       await table.evaluate((frame) => frame.scrollTo({ left: frame.scrollWidth }))
       await expectWholeRing(page, row)
       await expectNoEndBetween(page, row)
+    })
+
+    test("a pinned cell hides what scrolls under it, in its row's fill, at rest and once chosen", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+      await open(page)
+      const table = page.getByTestId('table-pinned')
+      await table.scrollIntoViewIfNeeded()
+      const row = table.locator('tbody tr').nth(1)
+
+      const expectHidden = async (state: string) => {
+        // the row's fill, where no text is in the way of a cell that scrolls, with the columns
+        // at the start of their scroll
+        await table.evaluate((frame) => frame.scrollTo({ left: 0 }))
+        const { between, inside } = room(await measure(row))
+        const [fill] = await painted(page, [{ x: between, y: inside }])
+        // There the columns beyond the table's width are under the cell pinned at the end, and
+        // at the end of their scroll under the one at the start.
+        for (const scrolled of ['at the start', 'at the end']) {
+          if (scrolled === 'at the end')
+            await table.evaluate((frame) => frame.scrollTo({ left: frame.scrollWidth }))
+          const [first, last] = await pinnedColors(page, row, fill!)
+          expect(first, `${state}, scrolled ${scrolled}: the cell pinned at the start`).toEqual([
+            fill,
+          ])
+          expect(last, `${state}, scrolled ${scrolled}: the cell pinned at the end`).toEqual([fill])
+        }
+      }
+
+      await expectHidden('at rest')
+
+      // once chosen, without the focus, so the row has no ring: in forced colors on the system's
+      // Highlight, which a browser may give see-through, as Chromium on macOS does
+      const checkbox = row.getByRole('checkbox', { name: 'Choose Daniel Brooks' })
+      await checkbox.click()
+      await expectDrawn(row).toHaveAttribute('data-selected', 'true')
+      await checkbox.blur()
+      await page.mouse.move(0, 0)
+      await expectHidden('chosen')
     })
   })
 }
