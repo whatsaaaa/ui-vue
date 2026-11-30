@@ -251,6 +251,41 @@ test('a click on a number field step button keeps the focus in the field, at a l
   }
 })
 
+test("a click on a number field beside a step button's fill keeps the focus in the field, at every size", async ({
+  page,
+}, testInfo) => {
+  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+  await open(page)
+  const section = page.locator('#input-number')
+  for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
+    const example = section
+      .locator(`[data-spec="number-field.outline.rest${size === 'md' ? '' : `.${size}`}"]`)
+      .first()
+    const field = example.getByRole('spinbutton')
+    await field.scrollIntoViewIfNeeded()
+    const edge = (await field.boundingBox())!
+    const value = await field.inputValue()
+    for (const name of ['Decrease Tickets', 'Increase Tickets']) {
+      const fill = (await example.getByRole('button', { name }).boundingBox())!
+      // the field's own area around the fill, which is transparent at rest: halfway from the
+      // field's outer edge to the fill, across toward the near side and above it
+      const across =
+        name === 'Decrease Tickets'
+          ? (edge.x + fill.x) / 2
+          : (fill.x + fill.width + edge.x + edge.width) / 2
+      for (const [where, x, y] of [
+        ['across', across, fill.y + fill.height / 2],
+        ['above', fill.x + fill.width / 2, (edge.y + fill.y) / 2],
+      ] as const) {
+        await field.focus()
+        await page.mouse.click(x, y)
+        await expect(field, `${size}, ${where} the fill of ${name}`).toBeFocused()
+        await expect(field).toHaveValue(value)
+      }
+    }
+  }
+})
+
 test("a number field keeps its hover while the pointer is on a step button, in an error its edge's color", async ({
   page,
 }, testInfo) => {

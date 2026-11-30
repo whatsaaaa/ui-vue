@@ -35,20 +35,26 @@ import { type ByColor, byColor } from './shared.ts'
  * The step buttons, whichever side: the box around the icon, the icon's colors, and the raised
  * fill. In forced colors the icon is a button's text, and gray where the button is disabled.
  *
- * Reka disables a button at its limit natively, and a press on a native disabled button takes
- * the focus out of the field. The spec's is aria-disabled, which Reka does not draw: so a disabled
- * button and its slot let the pointer through to the input under them, and a click there does
- * nothing and puts the focus in the field, or keeps it there, as on a button at rest.
+ * The slot lets the pointer through to the input under it, and only a button that is not disabled
+ * takes it: a press on the slot, which is no stop of the focus, would take the focus out of the
+ * field, and beside a button's fill, transparent at rest, it looks like the field. Reka disables a
+ * button at its limit natively, and a press on a native disabled button takes the focus out of
+ * the field too; the spec's is aria-disabled, which Reka does not draw. So a disabled button lets
+ * the pointer through as well, and a click on it does nothing and puts the focus in the field, or
+ * keeps it there, as on a button at rest. A touch there puts the focus in the field too, and opens
+ * the system's keyboard, as a touch on a button at rest does by Reka's focusOnChange: both are
+ * deviations from the spec, which docs/specs.md records.
  */
 const stepButton =
-  'has-[>button:disabled]:pointer-events-none [&>button]:px-0 [&>button]:justify-center [&_[data-slot=leadingIcon]]:text-(--ws-field-icon-rest) [&>button:disabled_[data-slot=leadingIcon]]:text-(--ws-button-text-disabled) [@media(hover:hover)]:[&>button:hover:not(:disabled)]:bg-(--ws-button-ghost-bg-hover) [&>button[data-pressed=true]]:bg-(--ws-button-ghost-bg-active) forced-colors:[&_[data-slot=leadingIcon]:not(svg)]:bg-[ButtonText] forced-colors:[&>button:disabled_[data-slot=leadingIcon]:not(svg)]:bg-[GrayText]'
+  'pointer-events-none [&>:not([data-disabled])]:pointer-events-auto [&>button]:px-0 [&>button]:justify-center [&_[data-slot=leadingIcon]]:text-(--ws-field-icon-rest) [&>button:disabled_[data-slot=leadingIcon]]:text-(--ws-button-text-disabled) [@media(hover:hover)]:[&>button:hover:not(:disabled)]:bg-(--ws-button-ghost-bg-hover) [&>button[data-pressed=true]]:bg-(--ws-button-ghost-bg-active) forced-colors:[&_[data-slot=leadingIcon]:not(svg)]:bg-[ButtonText] forced-colors:[&>button:disabled_[data-slot=leadingIcon]:not(svg)]:bg-[GrayText]'
 
 /**
  * Where a step button is in a row, at each size: its icon the field's padding inside the edge,
  * so the button starts the gap before it; the gap after the icon, and four pixels of the field's
- * height above and below it. At xs the padding of 8 px less the gap of 6 px would put the fill
- * on the error's 2 px edge when the pointer raises it, so there the button reaches space.4 past
- * its icon on each side, and the icon keeps its place.
+ * height above and below it, 2 px inside the error's 2 px edge. At xs the button reaches space.4
+ * past its icon on each side, as the spec's does, in place of the gap of 6 px, and the icon keeps
+ * its place: across, the fill starts 5 px inside the field's outer edge, 3 px inside the error's
+ * edge, where with the gap it started 3 px inside, 1 px inside the error's edge.
  */
 const stepPlace = {
   xs: {
