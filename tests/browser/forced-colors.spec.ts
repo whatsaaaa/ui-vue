@@ -265,6 +265,95 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(await paintedContrast(page, edit), 'Edit reads on the row').toBeGreaterThanOrEqual(4.5)
     })
 
+    test("a status in a chosen row of a table, a tag, is in the page's colors, and reads", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+      await openWithSystemColors(page)
+      // the table spec's chosen row, paid, and a row chosen by its checkbox, pending
+      const chosen = page.locator('[data-spec="table.selectable.selected"] tbody tr').first()
+      const withAction = page.getByTestId('table-action').locator('tbody tr').nth(1)
+      await withAction.getByRole('checkbox', { name: 'Choose Daniel Brooks' }).click()
+      await expectDrawn(withAction).toHaveAttribute('data-selected', 'true')
+      await page.mouse.move(0, 0)
+
+      for (const [row, status] of [
+        [chosen, 'paid'],
+        [withAction, 'pending'],
+      ] as const) {
+        const tag = row.locator('[data-slot=base]', { hasText: status })
+        await tag.scrollIntoViewIfNeeded()
+        const [canvas, canvasText] = await tag.evaluate((tag) => [
+          window.systemColor(tag, 'Canvas'),
+          window.systemColor(tag, 'CanvasText'),
+        ])
+        // as the browser draws it: its fill, which forced colors paint in Canvas, under
+        // CanvasText, not under the row's HighlightText, which is near Canvas
+        await expectDrawn(tag).toHaveCSS('background-color', canvas)
+        await expectDrawn(tag).toHaveCSS('color', canvasText)
+        // as the theme names it, which a browser that forces fewer colors draws: Chromium paints
+        // the text of a part in CanvasText, where Firefox leaves it the color it inherits
+        const named = await tag.evaluate((tag: HTMLElement) => {
+          tag.style.forcedColorAdjust = 'none'
+          const { backgroundColor, color } = getComputedStyle(tag)
+          tag.style.removeProperty('forced-color-adjust')
+          return { backgroundColor, color }
+        })
+        expect(named, `${status}: the colors the theme names`).toEqual({
+          backgroundColor: canvas,
+          color: canvasText,
+        })
+        // painted on its row, at the WCAG's 4.5:1 for text
+        expect(
+          await paintedContrast(page, row.getByText(status, { exact: true })),
+          `${status} reads on the row`,
+        ).toBeGreaterThanOrEqual(4.5)
+      }
+    })
+
+    test('a tag anywhere else keeps the color of what it lies in, a link or a disabled button', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tags and the buttons are in the gallery')
+      await openWithSystemColors(page)
+      // the gallery's pending tag in every variant with a fill, after the word of a link, as a
+      // "new" is, and in a disabled button, as a count is: forced colors draw a link in LinkText
+      // and a disabled button in GrayText, and the word of a tag in it takes that color
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const matrix = document.querySelector('section#badge table')!
+        const variants = [...matrix.querySelectorAll('thead th')].map((th) => th.textContent.trim())
+        const info = [...matrix.querySelectorAll<HTMLTableRowElement>('tbody tr')].find(
+          (row) => row.cells[0]!.textContent.trim() === 'info',
+        )!
+        const link = document.createElement('a')
+        link.href = '#badge'
+        link.textContent = 'Docs '
+        matrix.before(link)
+        const button = document.querySelector('[data-spec="button.secondary.disabled"]')!
+        for (const [around, name] of [
+          [link, 'LinkText'],
+          [button, 'GrayText'],
+        ] as const) {
+          const color = window.systemColor(around, name)
+          const drawn = getComputedStyle(around).color
+          if (drawn !== color) findings.push(`${around.localName}: ${drawn}, not ${name}`)
+          for (const variant of ['soft', 'subtle', 'solid']) {
+            const cell = info.cells[variants.indexOf(variant) + 1]!
+            const tag = cell.querySelector('[data-slot=base]')!.cloneNode(true) as HTMLElement
+            around.append(tag)
+            const word = getComputedStyle(tag).color
+            if (word !== color)
+              findings.push(`${variant} in ${around.localName}: ${word}, not ${name}`)
+            tag.remove()
+          }
+        }
+        link.remove()
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('two chosen rows together keep the line between them, in the selection colors', async ({
       page,
     }, testInfo) => {
