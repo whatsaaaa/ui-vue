@@ -1,5 +1,20 @@
 # @whatsaaaa/ui-vue
 
+## 0.3.0
+
+### Minor Changes
+
+- [#73](https://github.com/whatsaaaa/ui-vue/pull/73) [`bedd007`](https://github.com/whatsaaaa/ui-vue/commit/bedd007ecf9b1d1a3a7569658fa5b8a38486b225) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The progress bar is restyled on the design system's tiers, at level 2, on the `range` group a slider shares, which needs `@whatsaaaa/design-system` 1.3.0. Its track is `range.track.bg.rest`, the border color, and the fill up to the value `range.fill.bg.rest`, the interactive color, in primary, and the solid fill of a status in the other colors, the text color in neutral. Both are as tall as `range.track.height` at each size, 4 to 12 px, and round at their ends, along the line and up the page. The system has five sizes where Nuxt UI has seven, so `2xs` draws exactly as `xs` and `2xl` as `xl`. The figure over the bar and the names of the steps are the system's labels in the mono face, the figure in the secondary text. In forced colors the track is the page, `Canvas`, with an edge in `CanvasText`, and the fill is `Highlight`, which stands apart from the page in every contrast theme: the slider's spec fills its track in `CanvasText`, where its thumb marks the value, but a progress bar has no thumb, and in some contrast themes `Highlight` is close to `CanvasText`. The fill moves to a new value at the base duration, and not at all for a reader who asks for less motion, for whom an indeterminate fill fades in place instead of sliding. Nuxt UI's toast draws its countdown with the progress bar, so the countdown takes the same look: the range's track and fill at the `sm` size, 6 px, and the edge in forced colors. In the light theme the design system gives every status the text color, so the `success`, `info`, `warning`, `error` and `neutral` fills draw alike there, a toast's countdown's too, where the dark theme tells them apart: give a status in text as well.
+
+- [#71](https://github.com/whatsaaaa/ui-vue/pull/71) [`c6c43fe`](https://github.com/whatsaaaa/ui-vue/commit/c6c43feb98c9fe5388ab3b9eaee4450607c9aeb8) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `USwitch`, `UCheckboxGroup`, `UToggleGroup` and `USlider` follow their specs in `@whatsaaaa/design-system` 1.3.0, which the package now takes as its peer, `^1.3.0`, and reach level 3.
+
+  - A switch is a track as tall as a checkbox's box of its size and twice as long, edged in the field border on the page color, with its thumb 2 px inside the edge: at the start in the edge's color while it is off, and at the end in the color of a checkbox's tick, on the interactive fill, while it is on. In forced colors the fill is `Highlight` under a `HighlightText` thumb, and a switch that is off keeps a `CanvasText` thumb, so on and off no longer look alike there. Nuxt UI's ring, shadow and colors are gone, and so are its required mark and the error a `UFormField` gives it: the spec's switch has neither.
+  - A checkbox group's legend is the field label in mono, as the radio group's is, with its required mark, over the checkbox's boxes, at the radio group's spacing. Pass `:roving-focus="false"` for the spec's keys, every box a stop of the Tab key.
+  - A toggle group is the system's segmented control: mono labels after their icons, edged in the field border, and a pressed toggle raised with an edge of the interactive color twice as thick, in `Highlight` and `HighlightText` in forced colors. Its spec's look is `attached`; pass `:roving-focus="false"` for the spec's keys, every toggle a stop of the Tab key.
+  - A slider's track is the border color and its fill the interactive color, on the system's range tier, and its thumb a circle on the page color with an edge of the interactive color twice the thin width. In forced colors the track is `CanvasText` and the fill `Highlight`, so the slider no longer vanishes there.
+
+  What Nuxt UI and Reka UI still do otherwise, such as a checkbox group's boxes having no `aria-invalid` in an error, is recorded in `docs/specs.md`.
+
 ## 0.2.2
 
 ### Patch Changes
