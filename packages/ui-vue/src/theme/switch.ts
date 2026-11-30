@@ -147,6 +147,8 @@ export default {
       neutral: { base: checked.neutral, icon: checkedIcon.neutral },
     },
     size: sizes,
+    // The switch has no required mark: Nuxt UI draws one after the label.
+    required: { true: { label: 'after:content-none' } },
     disabled: {
       true: {
         ...disabled,
@@ -162,6 +164,14 @@ export default {
     { class: { base: choiceFocus } },
     // A highlighted switch takes the color as its edge, where Nuxt UI draws a ring.
     { highlight: true, class: { base: 'ring-0' } },
-    ...byColor(highlight, { highlight: true }, 'base'),
+    ...byColor(highlight, { highlight: true }, 'base').filter(({ color }) => color !== 'error'),
+    // The switch has no error: a UFormField with an error passes it the color error, highlighted,
+    // and it keeps the spec's edge, fill and thumb. A disabled one keeps its faint ones.
+    {
+      color: 'error',
+      highlight: true,
+      disabled: false,
+      class: { base: checked.primary, icon: checkedIcon.primary },
+    },
   ],
 }

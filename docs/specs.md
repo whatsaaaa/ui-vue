@@ -182,9 +182,9 @@ Sizes: `size`. Checked is `:model-value="true"`, indeterminate `model-value="ind
 
 `UCheckboxGroup`, inside a `UFormField` for its error. Each option is a `UCheckbox`, which the [checkbox](#checkbox)'s theme draws, so an option of a group and a checkbox on its own draw alike.
 
-| Kind | Props                                                                                                            |
-| ---- | ---------------------------------------------------------------------------------------------------------------- |
-| list | `variant="list"`, Nuxt UI's default, its options one under the other or in a row with `orientation="horizontal"` |
+| Kind | Props                                                                                                                                                                        |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| list | `variant="list"`, Nuxt UI's default, its options one under the other or in a row with `orientation="horizontal"`, with `:roving-focus="false"` for the spec's keys, as below |
 
 Sizes: `size`. The legend is `legend`, the options `items`, each with its `label` and `description`, and `required` draws the required mark after the legend. The table, `variant="table"`, keeps working outside the spec, drawn as the radio group's.
 
@@ -192,7 +192,7 @@ Sizes: `size`. The legend is `legend`, the options `items`, each with its `label
 
 **Deviations:**
 
-- The boxes are one stop of the Tab key, and the arrow keys move between them, where the spec's boxes are each a stop and take no arrow keys. Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, and Nuxt UI's checkbox group has no prop that turns it off. Not recorded elsewhere in this repository yet.
+- The boxes are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, where the spec's boxes are each a stop and take no arrow keys. Nuxt UI's checkbox group does not name the prop, and passes it on as an attribute to Reka UI's `CheckboxGroupRoot`, its root, which takes it. Shows in the gallery, `playgrounds/nuxt/app/components/sections/CheckboxGroupSection.vue`.
 - A box of a group in error has no `aria-invalid`, where the spec's has it true. Nuxt UI sets `aria-invalid` and the error's `aria-describedby` on the group's fieldset, as the spec asks, but not on its boxes. Not recorded elsewhere in this repository yet.
 - An option's description is not its box's description: Nuxt UI draws it under the label with no id, and gives the box no `aria-describedby`, where the spec's box is described by it. Not recorded elsewhere in this repository yet.
 - The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
@@ -225,7 +225,7 @@ Sizes: `size`. The legend is `legend`, the options `items`, and `required` draws
 | ---- | ---------------- |
 | list | Nuxt UI's switch |
 
-Sizes: `size`. On is `:model-value="true"` or `v-model`, the label is `label` and the description `description`. The switch has no error and no required mark: the theme draws none, and the gallery passes neither. A switch in another color, an icon on its thumb, `checked-icon` and `unchecked-icon`, and `loading` keep working outside the spec.
+Sizes: `size`. On is `:model-value="true"` or `v-model`, the label is `label` and the description `description`. The switch has no error and no required mark: the theme draws neither, and the gallery passes neither. A switch passed `required`, or in a `UFormField` with an error, which passes it the color `error` and `highlight`, keeps the spec's edge, fill and thumb and draws no mark; the field's error shows under it. A switch in another color, an icon on its thumb, `checked-icon` and `unchecked-icon`, and `loading` keep working outside the spec.
 
 **Parts:** `track` is `base`, the switch itself, and `indicator`, the fill of a switch that is on, is `base::before`: the theme draws the fill over the track, and only while the switch is on. `root`, `thumb`, `label` and `description` are the slots of those names.
 

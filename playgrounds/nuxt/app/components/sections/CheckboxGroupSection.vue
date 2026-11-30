@@ -25,7 +25,8 @@ const specOf = (state: string, size = 'md') =>
   >
     <!--
       the examples of a state show the same group, so that only the state tells them apart; the
-      pointer and the focus are on one option at a time, so the examples of them have one
+      pointer and the focus are on one option at a time, so the examples of them have one. Every
+      box is a stop of the Tab key, as the spec's are: no arrow keys between them
     -->
     <GalleryRow label="states" align="start">
       <GalleryItem caption="rest">
@@ -33,6 +34,7 @@ const specOf = (state: string, size = 'md') =>
           v-model="chosen"
           legend="Workshops"
           :items="workshops"
+          :roving-focus="false"
           :data-spec="specOf('rest')"
         />
       </GalleryItem>
@@ -40,6 +42,7 @@ const specOf = (state: string, size = 'md') =>
         <UCheckboxGroup
           legend="Workshops"
           :items="workshops.slice(0, 1)"
+          :roving-focus="false"
           data-demo="hover"
           :data-spec="specOf('hover')"
         />
@@ -48,6 +51,7 @@ const specOf = (state: string, size = 'md') =>
         <UCheckboxGroup
           legend="Workshops"
           :items="workshops.slice(0, 1)"
+          :roving-focus="false"
           data-demo="focus"
           :data-spec="specOf('focus')"
         />
@@ -57,6 +61,7 @@ const specOf = (state: string, size = 'md') =>
           :model-value="['vue', 'tokens']"
           legend="Workshops"
           :items="workshops"
+          :roving-focus="false"
           :data-spec="specOf('checked')"
         />
       </GalleryItem>
@@ -65,6 +70,7 @@ const specOf = (state: string, size = 'md') =>
           :model-value="['a11y']"
           legend="Workshops"
           :items="workshops"
+          :roving-focus="false"
           disabled
           :data-spec="specOf('disabled')"
         />
@@ -75,13 +81,24 @@ const specOf = (state: string, size = 'md') =>
           error="Choose at least one workshop."
           :data-spec="specOf('invalid')"
         >
-          <UCheckboxGroup legend="Workshops" :items="workshops.slice(0, 2)" required />
+          <UCheckboxGroup
+            legend="Workshops"
+            :items="workshops.slice(0, 2)"
+            :roving-focus="false"
+            required
+          />
         </UFormField>
       </GalleryItem>
     </GalleryRow>
 
     <GalleryRow label="horizontal">
-      <UCheckboxGroup v-model="followed" legend="Topics" orientation="horizontal" :items="topics" />
+      <UCheckboxGroup
+        v-model="followed"
+        legend="Topics"
+        orientation="horizontal"
+        :items="topics"
+        :roving-focus="false"
+      />
     </GalleryRow>
 
     <GalleryRow label="sizes" align="start">
@@ -91,6 +108,7 @@ const specOf = (state: string, size = 'md') =>
             :size="size"
             :legend="`Topics, ${size}`"
             :items="topics.slice(0, 2)"
+            :roving-focus="false"
             :data-spec="specOf('rest', size)"
           />
           <UCheckboxGroup
@@ -98,6 +116,7 @@ const specOf = (state: string, size = 'md') =>
             :model-value="['Releases']"
             :legend="`Topics, ${size}`"
             :items="topics.slice(0, 2)"
+            :roving-focus="false"
             :data-spec="specOf('checked', size)"
           />
         </div>

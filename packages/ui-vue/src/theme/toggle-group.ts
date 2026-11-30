@@ -17,9 +17,12 @@
  * apart, and toggles in a column, keep working outside the spec.
  */
 
-/** A toggle: the mono label, its padding and type at its size, and its colors at rest. */
+/**
+ * A toggle: the mono label, its padding and type at its size, and its colors at rest, which
+ * change at once, as the segmented control's do, where a button's fade.
+ */
 const toggle =
-  'font-mono font-normal px-(--toggle-padding-inline) text-(length:--toggle-font-size) leading-(--toggle-line-height) bg-transparent border-field-border text-text-secondary'
+  'font-mono font-normal px-(--toggle-padding-inline) text-(length:--toggle-font-size) leading-(--toggle-line-height) bg-transparent border-field-border text-text-secondary transition-none'
 
 /** Under the pointer, and pressed by it: raised, in the text color, edged in the secondary one. */
 const hover =
@@ -30,7 +33,7 @@ const hover =
  * pointer's. A disabled toggle is faint, pressed too, and keeps its inset edge, as ws-segmented's.
  */
 const pressed =
-  'aria-pressed:enabled:bg-raised aria-pressed:enabled:border-interactive aria-pressed:enabled:text-text aria-pressed:[box-shadow:inset_0_0_0_var(--ws-border-width-thin)_var(--ws-color-interactive)] aria-pressed:cursor-default'
+  'aria-pressed:enabled:bg-raised aria-pressed:enabled:border-interactive aria-pressed:enabled:text-text aria-pressed:[box-shadow:inset_0_0_0_var(--ws-border-width-thin)_var(--ws-color-interactive)]'
 
 const disabled = 'disabled:bg-transparent disabled:border-text-faint disabled:text-text-faint'
 
@@ -41,7 +44,7 @@ const disabled = 'disabled:bg-transparent disabled:border-text-faint disabled:te
  * button is.
  */
 const forcedPressed =
-  'forced-colors:aria-pressed:enabled:bg-[Highlight] forced-colors:aria-pressed:enabled:border-[Highlight] forced-colors:aria-pressed:enabled:text-[HighlightText] forced-colors:aria-pressed:outline-[Highlight] forced-colors:aria-pressed:forced-color-adjust-none forced-colors:aria-pressed:[box-shadow:none] forced-colors:aria-pressed:enabled:[&>[data-slot=leadingIcon]:not(svg)]:bg-[HighlightText] forced-colors:aria-pressed:enabled:[&>[data-slot=trailingIcon]:not(svg)]:bg-[HighlightText]'
+  'forced-colors:aria-pressed:enabled:bg-[Highlight] forced-colors:aria-pressed:enabled:border-[Highlight] forced-colors:aria-pressed:enabled:text-[HighlightText] forced-colors:aria-pressed:outline-[Highlight] forced-colors:aria-pressed:enabled:forced-color-adjust-none forced-colors:aria-pressed:[box-shadow:none] forced-colors:aria-pressed:enabled:[&>[data-slot=leadingIcon]:not(svg)]:bg-[HighlightText] forced-colors:aria-pressed:enabled:[&>[data-slot=trailingIcon]:not(svg)]:bg-[HighlightText]'
 
 /**
  * Which toggle draws the line two share: the one under the pointer over its neighbors, the
