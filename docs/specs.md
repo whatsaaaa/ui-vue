@@ -121,7 +121,7 @@ Sizes: `size` on the `UFormField`, or on the `UInputNumber`. The range is `min`,
 
 **Deviations:**
 
-- The step buttons' names do not say which field they step unless the app names them. Nuxt UI names them Decrement and Increment, where the spec's names say what each does to which field, such as Decrease Tickets and Increase Tickets. An app passes the names, `:decrement="{ 'aria-label': 'Decrease Tickets' }"` and `:increment="{ 'aria-label': 'Increase Tickets' }"`, as the gallery does; Nuxt UI's type of those props leaves out a button's attributes, so TypeScript takes them only with a cast. Shows in the README, under the five things Nuxt UI leaves to the app.
+- The step buttons' names do not say which field they step unless the app names them. Nuxt UI names them Decrement and Increment, where the spec's names say what each does to which field, such as Decrease Tickets and Increase Tickets. An app passes the names, `:decrement="{ 'aria-label': 'Decrease Tickets' }"` and `:increment="{ 'aria-label': 'Increase Tickets' }"`, as the gallery does; Nuxt UI's type of those props leaves out a button's attributes, so TypeScript takes them only with a cast. Shows in the README, under the things Nuxt UI leaves to the app.
 - A step button at its limit is disabled natively, `disabled`, not by `aria-disabled="true"`. Reka UI, which Nuxt UI's number field is built on, sets `disabled` on it, where the spec's is `aria-disabled`, so that a press keeps the focus in the field. The theme lets a press on a disabled step button through to the input under it, so a click there does nothing and puts the focus in the field, or keeps it there, as the spec asks; the button is still announced as disabled, and in forced colors it is gray, as the system draws a native disabled button. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
 - A touch on a step button puts the focus in the field, where the spec's leaves it where it is, so that the system's keyboard does not open. On a step, Reka UI's number field focuses its input, by its `focusOnChange`, whatever the pointer; a click needs it, to put the focus in the field. At a limit, where there is no step, the theme lets the touch through the disabled button to the input under it, as it does a click, and the input takes the focus. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
 - The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
@@ -192,7 +192,7 @@ Sizes: `size`. The legend is `legend`, the options `items`, each with its `label
 
 **Deviations:**
 
-- The boxes are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, where the spec's boxes are each a stop and take no arrow keys. Nuxt UI's checkbox group does not name the prop, and passes it on as an attribute to Reka UI's `CheckboxGroupRoot`, its root, which takes it. Shows in the gallery, `playgrounds/nuxt/app/components/sections/CheckboxGroupSection.vue`.
+- The boxes are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, where the spec's boxes are each a stop and take no arrow keys. Nuxt UI's checkbox group does not name the prop, and passes it on as an attribute to Reka UI's `CheckboxGroupRoot`, its root, which takes it. Shows in the README, under the things Nuxt UI leaves to the app.
 - A box of a group in error has no `aria-invalid`, where the spec's has it true. Nuxt UI sets `aria-invalid` and the error's `aria-describedby` on the group's fieldset, as the spec asks, but not on its boxes. Not recorded elsewhere in this repository yet.
 - An option's description is not its box's description: Nuxt UI draws it under the label with no id, and gives the box no `aria-describedby`, where the spec's box is described by it. Not recorded elsewhere in this repository yet.
 - The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
@@ -250,7 +250,7 @@ Sizes: `size`. The toggles are `items`, each with its `label` and `icon`, `aria-
 
 **Deviations:**
 
-- The toggles are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's toggle group, which Nuxt UI's is built on, keeps a roving focus among its toggles by default, where the spec's toggles are each a stop and take no arrow keys. Shows in the gallery, `playgrounds/nuxt/app/components/sections/ToggleGroupSection.vue`.
+- The toggles are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's toggle group, which Nuxt UI's is built on, keeps a roving focus among its toggles by default, where the spec's toggles are each a stop and take no arrow keys. Shows in the README, under the things Nuxt UI leaves to the app.
 - In a group of one choice, pressing the pressed toggle releases it, and no toggle is pressed, where the spec's pressing it does nothing. Reka UI's toggle group takes the value away; an app that needs one toggle pressed keeps the value in its `v-model` when the group gives it none. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
@@ -269,7 +269,7 @@ Sizes: `size`. The value is `default-value` or `v-model`, the range `min`, `max`
 
 **Deviations:**
 
-- A `UFormField`'s label does not name the slider: Nuxt UI gives the slider's root the field's id, not its thumb, which has the role `slider`, so the label element's `for` names nothing, where the spec's slider is named by its label. An app names it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb, as the gallery does with `aria-label`. Shows in the gallery, `playgrounds/nuxt/app/components/sections/SliderSection.vue`.
+- A `UFormField`'s label does not name the slider: Nuxt UI gives the slider's root the field's id, not its thumb, which has the role `slider`, so the label element's `for` names nothing, where the spec's slider is named by its label. An app names it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb, as the gallery does with `aria-label`. Shows in the README, under the things Nuxt UI leaves to the app.
 - A disabled slider's thumb has no `aria-disabled`, where the spec's has the native disabled attribute or `aria-disabled` with the role. Reka UI, which Nuxt UI's slider is built on, takes the thumb out of the Tab order and marks it `data-disabled`, which assistive technology does not read. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
@@ -328,7 +328,7 @@ One size. The title is `title` or the `#title` slot, the description `descriptio
 
 **Deviations:**
 
-- The title is not a heading unless the app makes it one. Nuxt UI draws it in a `div`, where the spec's title is a heading, so that the card is a section of the page's outline. An app names a heading for it, `:as="{ title: 'h3' }"`, or passes one in the `#title` slot, as the gallery does. Shows in the README, under the five things Nuxt UI leaves to the app.
+- The title is not a heading unless the app makes it one. Nuxt UI draws it in a `div`, where the spec's title is a heading, so that the card is a section of the page's outline. An app names a heading for it, `:as="{ title: 'h3' }"`, or passes one in the `#title` slot, as the gallery does. Shows in the README, under the things Nuxt UI leaves to the app.
 
 **Parity:** passes.
 
@@ -347,7 +347,7 @@ One size. The loading line is `loading`, in the primary color, Nuxt UI's default
 
 **Deviations:**
 
-- An amount has no slot of Nuxt UI's, so the theme cannot draw it at the end of its column in figures of one width. The app gives its column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`; the gallery also draws each amount in an element with `data-slot="amount"`, which the parity test finds. Shows in the README, under the five things Nuxt UI leaves to the app.
+- An amount has no slot of Nuxt UI's, so the theme cannot draw it at the end of its column in figures of one width. The app gives its column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`; the gallery also draws each amount in an element with `data-slot="amount"`, which the parity test finds. Shows in the README, under the things Nuxt UI leaves to the app.
 - A table wider than its frame cannot take the focus as its frame while a control is in it, such as the checkboxes of a selectable table, so the arrow keys cannot scroll it. Neither Nuxt UI's table nor the theme gives the frame a `tabindex`, and Chromium makes a frame that scrolls a stop of the Tab key only when nothing in it takes the focus. The theme draws the frame's focus ring, so an app can pass `tabindex="0"` to `UTable`, whose frame takes the attribute. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
