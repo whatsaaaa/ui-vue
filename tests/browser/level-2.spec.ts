@@ -79,30 +79,41 @@ for (const theme of ['dark', 'light'] as const) {
           sections,
         )
         if (path === '/') expect(shown).toEqual(sections)
-        for (const section of shown) {
-          const { violations } = await new AxeBuilder({ page }).include(section).analyze()
-          const found = await page.evaluate(
-            (violations) =>
-              violations.flatMap(({ id, nodes }) =>
-                nodes
-                  .map(({ target }) => String(target.at(-1)))
-                  // the text of a disabled control or option, which WCAG leaves out of contrast
-                  .filter(
-                    (selector) =>
-                      id !== 'color-contrast' ||
-                      !document
-                        .querySelector(selector)
-                        ?.closest(':disabled, [aria-disabled=true], [data-disabled]'),
-                  )
-                  .map((selector) => `${id}: ${selector}`),
-              ),
+        if (shown.length === 0) return
+        // one run of axe over all the sections: each run reads the whole gallery first, over a
+        // second, so a run for each section would make the test longer with each component that
+        // reaches level 2
+        const axe = new AxeBuilder({ page })
+        for (const section of shown) axe.include(section)
+        const { violations } = await axe.analyze()
+        const found = await page.evaluate(
+          ([violations, shown]) =>
+            violations.flatMap(({ id, nodes }) =>
+              nodes
+                .map(({ target }) => String(target.at(-1)))
+                // the text of a disabled control or option, which WCAG leaves out of contrast
+                .filter(
+                  (selector) =>
+                    id !== 'color-contrast' ||
+                    !document
+                      .querySelector(selector)
+                      ?.closest(':disabled, [aria-disabled=true], [data-disabled]'),
+                )
+                .map((selector) => {
+                  const part = document.querySelector(selector)
+                  const section = shown.find((section) => part?.closest(section))
+                  return `${section} ${id}: ${selector}`
+                }),
+            ),
+          [
             violations.map(({ id, nodes }) => ({
               id,
               nodes: nodes.map(({ target }) => ({ target: target.map(String) })),
             })),
-          )
-          expect(found, section).toEqual([])
-        }
+            shown,
+          ] as const,
+        )
+        expect(found).toEqual([])
       })
   })
 
