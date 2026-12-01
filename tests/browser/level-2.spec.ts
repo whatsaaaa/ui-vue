@@ -35,7 +35,16 @@ test('the levels file has components at level 2', () => {
   expect(levelTwo.length).toBeGreaterThan(0)
 })
 
-test('the gallery has a section of each component at level 2, with a row of its states and one of its sizes', async ({
+/**
+ * The components at level 2 that Nuxt UI gives no sizes, and why: their sections have no row of
+ * sizes.
+ */
+const unsized: Record<string, string> = {
+  UBanner: 'As wide as the page, at one height',
+  USkeleton: 'As large as what it stands for, which its class sets',
+}
+
+test('the gallery has a section of each component at level 2, with a row of its states and one of its sizes, where it has sizes', async ({
   page,
 }) => {
   await open(page)
@@ -52,7 +61,11 @@ test('the gallery has a section of each component at level 2, with a row of its 
     levelTwo.map(sectionOf),
   )
   for (const name of levelTwo)
-    expect(rows[sectionOf(name)], name).toEqual(expect.arrayContaining(['states', 'sizes']))
+    expect(rows[sectionOf(name)], name).toEqual(
+      expect.arrayContaining(name in unsized ? ['states'] : ['states', 'sizes']),
+    )
+  // every one listed as having no sizes is at level 2
+  expect(Object.keys(unsized).filter((name) => !levelTwo.includes(name))).toEqual([])
 })
 
 for (const theme of ['dark', 'light'] as const) {
@@ -210,8 +223,22 @@ function statePairs(page: Page, sections: string[]) {
  * of its own.
  */
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
+  UEmpty: 'none',
   UFieldGroup: 'none',
   UProgress: 'none',
+  USeparator: 'none',
+  USkeleton: 'none',
+
+  async UBanner(page) {
+    // the first banner with a close button: Enter on it dismisses the banner
+    const banner = page
+      .locator('#banner [data-slot=root]')
+      .filter({ has: page.locator('[data-slot=close]') })
+      .first()
+    await banner.locator('[data-slot=close]').focus()
+    await page.keyboard.press('Enter')
+    await expect(banner).toBeHidden()
+  },
 
   async UPinInput(page) {
     const cells = page.getByTestId('pin-input').locator('input')

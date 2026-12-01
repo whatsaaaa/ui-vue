@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and eight more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twelve more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@
 An app adds the package next to Nuxt UI, and with it the design system and Tailwind, which the package reads:
 
 ```sh
-pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.3.0' '@nuxt/ui@~4.13.0' tailwindcss
+pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.5.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
 The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. Until the design system's 1.0.0, a release works with one minor of it too.
@@ -120,9 +120,9 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 4             | 2             | 13            | 16                       | 3                    | 0                  | 6                 | 10                | 3                 |
+| Element        | 19         | 4             | 5             | 10            | 17                       | 2                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
-| Data           | 10         | 1             | 0             | 9             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
+| Data           | 10         | 1             | 1             | 8             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 1             | 0             | 7             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 1             | 0             | 7             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
@@ -135,7 +135,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 18            | 8             | 160           | 170                      | 9                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 18            | 12            | 156           | 171                      | 8                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -147,7 +147,6 @@ The components that do not pass level 1 yet, with each check they fail:
 | -------------------- | ----- | --------- | -------------- | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `UAlert`             | 1     | 3         | contrast       | dark        | description        | The subtle error alert: its description in the danger color on the danger tint, 4.3:1 where text needs 4.5:1                                                                                                       |
 | `UAlert`             | 1     | 3         | contrast       | light       | title, description | The solid warning alert: the page color on the warning color, 2.05:1 and 1.9:1. The status kinds get a tint and an outline with the alert's spec, and no solid                                                     |
-| `UBanner`            | 1     | 2         | contrast       | dark, light | label              | An outline button on the banner: its label is drawn for the page and stands on the banner's fill, 1.29:1 in dark and 1.19:1 in light                                                                               |
 | `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed            | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
 | `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio              | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
 | `UPagination`        | 1     | 2         | overflow       | dark, light | root               | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
@@ -166,7 +165,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UAvatar`                   | Element        | 1     | 2         | Others               | Yes                                               |
 | `UAvatarGroup`              | Element        | 1     | 2         | Others               | Yes                                               |
 | `UBadge`                    | Element        | 3     | 3         | Gallery              | Yes                                               |
-| `UBanner`                   | Element        | 1     | 2         | Others               | No: contrast                                      |
+| `UBanner`                   | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UButton`                   | Element        | 3     | 3         | Gallery              | Yes                                               |
 | `UCalendar`                 | Element        | 1     | 2         | Others               | Yes                                               |
 | `UCard`                     | Element        | 3     | 3         | Gallery              | Yes                                               |
@@ -177,8 +176,8 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UKbd`                      | Element        | 1     | 3         | Others               | Yes                                               |
 | `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                               |
-| `USeparator`                | Element        | 1     | 2         | Others               | Yes                                               |
-| `USkeleton`                 | Element        | 1     | 2         | Others               | Yes                                               |
+| `USeparator`                | Element        | 2     | 2         | Gallery              | Yes                                               |
+| `USkeleton`                 | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UToggle`                   | Element        | 1     | 2         | Others               | No: forced-state                                  |
 | `UToggleGroup`              | Element        | 3     | 3         | Gallery              | Yes                                               |
 | `UCheckbox`                 | Form           | 3     | 3         | Gallery              | Yes                                               |
@@ -205,7 +204,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UAccordion`                | Data           | 1     | 3         | Others               | Yes                                               |
 | `UCarousel`                 | Data           | 1     | 1         | Others               | Yes                                               |
 | `UChart`                    | Data           | 1     | 1         | Others               | Yes                                               |
-| `UEmpty`                    | Data           | 1     | 2         | Others               | Yes                                               |
+| `UEmpty`                    | Data           | 2     | 2         | Gallery              | Yes                                               |
 | `UMarquee`                  | Data           | 1     | 1         | Others               | Yes                                               |
 | `UScrollArea`               | Data           | 1     | 1         | Others               | Yes                                               |
 | `UTable`                    | Data           | 3     | 3         | Gallery              | Yes                                               |

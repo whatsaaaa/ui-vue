@@ -81,15 +81,6 @@ const files = [
     />
   </OthersSample>
 
-  <OthersSample name="UEmpty">
-    <UEmpty
-      icon="i-lucide-inbox"
-      title="No registrations yet"
-      description="They show here as they come in."
-      :actions="[{ label: 'Invite', icon: 'i-lucide-plus' }]"
-    />
-  </OthersSample>
-
   <OthersSample name="UMarquee">
     <!-- On the page color, which the marquee fades into at both ends. -->
     <UMarquee pause-on-hover class="w-full max-w-xl rounded-lg bg-bg py-3">

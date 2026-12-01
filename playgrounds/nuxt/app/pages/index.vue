@@ -24,13 +24,17 @@ const sections = [
   { id: 'table', label: 'UTable' },
   { id: 'tabs', label: 'UTabs' },
   { id: 'progress', label: 'UProgress' },
+  { id: 'banner', label: 'UBanner' },
+  { id: 'separator', label: 'USeparator' },
+  { id: 'skeleton', label: 'USkeleton' },
+  { id: 'empty', label: 'UEmpty' },
 ]
 </script>
 
 <template>
   <GalleryFrame
     title="Nuxt UI on the design system"
-    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields and the progress bar restyled on its tiers."
+    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields, the progress bar, the banner, the separator, the skeleton and the empty state restyled on its tiers."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -68,6 +72,10 @@ const sections = [
     <SectionsTableSection />
     <SectionsTabsSection />
     <SectionsProgressSection />
+    <SectionsBannerSection />
+    <SectionsSeparatorSection />
+    <SectionsSkeletonSection />
+    <SectionsEmptySection />
     <SectionsThemePartSection />
   </GalleryFrame>
 </template>

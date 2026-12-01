@@ -433,6 +433,55 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(findings).toEqual([])
     })
 
+    test('a banner, a skeleton and an empty state stay apart from the page, and a separator keeps its rule, in the text color', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await openWithSystemColors(page)
+      // their tints and fills are painted as the page: an edge in the text color takes their
+      // place, on every side. A naked empty state has no panel, and no edge.
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const text = (near: Element) => window.systemColor(near, 'CanvasText')
+        const panels = [
+          ...document.querySelectorAll<HTMLElement>(
+            '#banner .banner, #skeleton [aria-busy=true], #empty [data-slot=root]',
+          ),
+        ].filter(
+          (panel) =>
+            panel.closest('figure')?.querySelector('figcaption')?.textContent?.trim() !== 'naked',
+        )
+        for (const kind of ['#banner', '#skeleton', '#empty'])
+          if (!panels.some((panel) => panel.closest(kind))) findings.push(`no panel in ${kind}`)
+        for (const panel of panels) {
+          const style = getComputedStyle(panel)
+          if (!window.hasBorder(panel) || style.borderTopColor !== text(panel))
+            findings.push(
+              `${panel.closest('section')!.id} ${panel.className}: the edge is ${style.borderWidth} ${style.borderStyle} ${style.borderColor}`,
+            )
+        }
+        // the rule of every separator, on the side it is drawn
+        const rules = [...document.querySelectorAll<HTMLElement>('#separator [data-slot=border]')]
+        if (rules.length < 20) findings.push(`${rules.length} rules`)
+        for (const [index, rule] of rules.entries()) {
+          const style = getComputedStyle(rule)
+          const side = rule.closest('[data-orientation=vertical]')
+            ? 'border-inline-start'
+            : 'border-top'
+          if (
+            parseFloat(style.getPropertyValue(`${side}-width`)) < 1 ||
+            style.getPropertyValue(`${side}-style`) === 'none' ||
+            style.getPropertyValue(`${side}-color`) !== text(rule)
+          )
+            findings.push(
+              `rule ${index}: ${style.getPropertyValue(`${side}-width`)} ${style.getPropertyValue(`${side}-style`)} ${style.getPropertyValue(`${side}-color`)}`,
+            )
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({
       page,
     }, testInfo) => {
