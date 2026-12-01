@@ -118,6 +118,7 @@ const dismiss = { 'aria-label': 'Dismiss' } as AlertProps['close']
           icon="i-lucide-triangle-alert"
           title="Two seats left"
           description="The workshop on forms is nearly full."
+          :close="dismiss"
         />
         <UAlert
           color="error"

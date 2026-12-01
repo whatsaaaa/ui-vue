@@ -104,7 +104,15 @@ export default {
     ...byColor(label, { variant: ['soft', 'subtle'] }, 'title'),
     ...byColor(label, { variant: ['soft', 'subtle'] }, 'icon'),
     ...byColor(solid, { variant: 'solid' }, 'root'),
-    { variant: 'solid', class: { title: 'text-bg', description: 'text-bg', icon: 'text-bg' } },
+    {
+      variant: 'solid',
+      class: {
+        title: 'text-bg',
+        description: 'text-bg',
+        icon: 'text-bg',
+        close: 'text-bg hover:text-bg active:text-bg hover:bg-bg/15 active:bg-bg/15',
+      },
+    },
     ...byColor(edge, { variant: 'outline' }, 'root'),
     ...byColor(outlineLabel, { variant: 'outline' }, 'title'),
     ...byColor(outlineLabel, { variant: 'outline' }, 'icon'),

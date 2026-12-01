@@ -23,6 +23,13 @@ const specOf = (state: string) => ['stepper', 'row', state].join('.')
 
 // The live stepper: a done step says so in its name, in text hidden on screen after its title.
 const step = ref(1)
+
+// Steps with an icon in place of the number and a description, outside the spec.
+const withIcons: StepperItem[] = [
+  { title: 'About you', description: 'Name and email', icon: 'i-lucide-user' },
+  { title: 'Your visit', description: 'Days and meals', icon: 'i-lucide-calendar' },
+  { title: 'Review', description: 'Check and send', icon: 'i-lucide-list-checks' },
+]
 </script>
 
 <template>
@@ -90,6 +97,15 @@ const step = ref(1)
           </template>
         </UStepper>
       </GalleryItem>
+    </GalleryRow>
+
+    <GalleryRow label="outside the spec">
+      <UStepper :items="withIcons" :default-value="1" aria-label="Registration steps">
+        <template #title="{ item }">
+          {{ item.title
+          }}<span v-if="item.title === withIcons[0]!.title" class="sr-only">, done</span>
+        </template>
+      </UStepper>
     </GalleryRow>
   </GallerySection>
 </template>

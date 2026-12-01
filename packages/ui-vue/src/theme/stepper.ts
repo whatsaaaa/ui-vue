@@ -12,7 +12,8 @@
  * circle: Nuxt UI draws a step's icon only where the app passes one for it, whatever its state.
  *
  * In forced colors the circle's edge is a border, the current step's circle is in the selection
- * colors, kept as they are, and a done step's tick is in the color of a button's text.
+ * colors, kept as they are, an icon in it too, and a done step's tick is in the color of a
+ * button's text.
  */
 
 /** The look of every size: one circle, the tick at the icon size and the label style. */
@@ -33,6 +34,7 @@ const noColor = {
 export default {
   slots: {
     trigger: 'rounded-(--ws-radius-full) bg-transparent focus-visible:outline-none',
+    icon: 'forced-colors:group-data-[state=active]:not-[svg]:bg-[HighlightText]',
     indicator: [
       'relative size-step shrink-0 overflow-hidden rounded-(--ws-radius-full) border-thin border-solid border-field-border bg-transparent text-text-secondary font-mono text-label-sm font-bold',
       // the pointer on a step that can be gone to, one that is not current

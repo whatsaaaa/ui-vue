@@ -422,7 +422,7 @@ Sizes: `size`, `xs` to `xl`. The tabs are `items`, each with its `label`, `icon`
 | ---- | ------------------------------------------------------- |
 | row  | `orientation="horizontal"`, Nuxt UI's default, no icons |
 
-One size and one look: Nuxt UI's sizes and colors all draw the spec's. Steps in a column, `orientation="vertical"`, with Nuxt UI's line between them, and a step's `description` keep working, outside the spec, with the spec's circle. A step's `icon` takes the place of its number in every state, as Nuxt UI draws it.
+One size and one look: Nuxt UI's sizes and colors all draw the spec's. Steps in a column, `orientation="vertical"`, with Nuxt UI's line between them, and a step's `description` keep working, outside the spec, with the spec's circle. A step's `icon` takes the place of its number, as Nuxt UI draws it, and a done step's tick takes the place of its icon as well as its number.
 
 **Parts:** `root` is `header`, the row of steps inside Nuxt UI's root, which also holds the content under them, and `icon`, the tick of a done step, is `indicator::before`. `item`, `indicator` and `title` are the slots of those names. The circle is the indicator inside Nuxt UI's button, the trigger, which draws nothing of its own, and the focus ring is drawn around the whole step, its circle and its title, while its button has the focus.
 

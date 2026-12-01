@@ -455,6 +455,18 @@ for (const colorScheme of ['dark', 'light'] as const) {
         const title = getComputedStyle(current.querySelector('[data-slot=title]')!).fontWeight
         if (Number(title) < 600) findings.push(`current step: the title's weight is ${title}`)
 
+        // an icon in the current step's circle, in place of its number, in its text color
+        const stepIcon = document.querySelector<HTMLElement>(
+          '#stepper [data-slot=item][data-state=active] [data-slot=icon]',
+        )
+        if (!stepIcon) findings.push('current step: no icon')
+        else {
+          const style = getComputedStyle(stepIcon)
+          const painted = stepIcon instanceof SVGElement ? style.color : style.backgroundColor
+          if (painted !== system(stepIcon, 'HighlightText'))
+            findings.push(`current step: the icon is ${painted}, not HighlightText`)
+        }
+
         // a done step's tick, a mask, in the color of its text, in a button ButtonText
         const done = document.querySelector(
           '[data-spec="stepper.row.done"] [data-slot=item] [data-slot=indicator]',
