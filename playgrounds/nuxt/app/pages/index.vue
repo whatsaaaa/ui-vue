@@ -2,6 +2,8 @@
 const sections = [
   { id: 'button', label: 'UButton' },
   { id: 'badge', label: 'UBadge' },
+  { id: 'alert', label: 'UAlert' },
+  { id: 'kbd', label: 'UKbd' },
   { id: 'input', label: 'UInput' },
   { id: 'textarea', label: 'UTextarea' },
   { id: 'input-number', label: 'UInputNumber' },
@@ -23,6 +25,7 @@ const sections = [
   { id: 'modal', label: 'UModal' },
   { id: 'table', label: 'UTable' },
   { id: 'tabs', label: 'UTabs' },
+  { id: 'stepper', label: 'UStepper' },
   { id: 'progress', label: 'UProgress' },
   { id: 'banner', label: 'UBanner' },
   { id: 'separator', label: 'USeparator' },
@@ -50,6 +53,8 @@ const sections = [
 
     <SectionsButtonSection />
     <SectionsBadgeSection />
+    <SectionsAlertSection />
+    <SectionsKbdSection />
     <SectionsInputSection />
     <SectionsTextareaSection />
     <SectionsInputNumberSection />
@@ -71,6 +76,7 @@ const sections = [
     <SectionsModalSection />
     <SectionsTableSection />
     <SectionsTabsSection />
+    <SectionsStepperSection />
     <SectionsProgressSection />
     <SectionsBannerSection />
     <SectionsSeparatorSection />

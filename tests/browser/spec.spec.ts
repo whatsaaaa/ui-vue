@@ -17,9 +17,11 @@ import { parts } from './parts.ts'
  * their own.
  */
 const specs: Record<keyof typeof parts, string> = {
+  alert: '/',
   badge: '/',
   button: '/',
   card: '/',
+  kbd: '/',
   checkbox: '/',
   'checkbox-group': '/',
   input: '/',
@@ -32,6 +34,7 @@ const specs: Record<keyof typeof parts, string> = {
   modal: '/open',
   table: '/',
   tabs: '/',
+  stepper: '/',
   textarea: '/',
   'number-field': '/',
 }

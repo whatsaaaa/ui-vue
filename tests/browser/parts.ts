@@ -9,6 +9,8 @@
  */
 
 export const parts = {
+  // every part is the slot of its name: the close button is the button Nuxt UI marks close
+  alert: {},
   badge: { root: 'base', 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon' },
   button: { root: 'base', 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon' },
   card: {},
@@ -41,6 +43,8 @@ export const parts = {
     required: 'label::after',
     'error-icon': 'error::before',
   },
+  // the key cap, which Nuxt UI marks with no slot: the gallery gives it root
+  kbd: {},
   'radio-group': {
     required: 'legend::after',
     control: 'base',
@@ -69,6 +73,9 @@ export const parts = {
     search: 'input',
     'search-icon': 'input leadingIcon',
   },
+  // the row of steps, inside Nuxt UI's root, which also holds the content under them, and the
+  // tick of a done step, which the theme draws before its circle's number
+  stepper: { root: 'header', icon: 'indicator::before' },
   // the fill of the track, the range Reka fills up to the value
   slider: { fill: 'range' },
   // the track, and the fill over it, which is there only while the switch is on

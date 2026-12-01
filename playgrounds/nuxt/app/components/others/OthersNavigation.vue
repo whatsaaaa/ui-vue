@@ -55,12 +55,6 @@ const menu = [
   },
   { label: 'Speakers', icon: 'i-lucide-mic', to: '#navigation', badge: '20' },
 ]
-
-const steps = [
-  { title: 'About you', description: 'Name and email', icon: 'i-lucide-user' },
-  { title: 'Your visit', description: 'Days and meals', icon: 'i-lucide-calendar' },
-  { title: 'Review', description: 'Check and send', icon: 'i-lucide-check' },
-]
 </script>
 
 <template>
@@ -94,9 +88,5 @@ const steps = [
 
   <OthersSample name="UPagination">
     <UPagination :total="100" :default-page="3" />
-  </OthersSample>
-
-  <OthersSample name="UStepper">
-    <UStepper :items="steps" :default-value="1" class="w-full max-w-2xl" />
   </OthersSample>
 </template>

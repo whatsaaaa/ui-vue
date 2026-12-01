@@ -111,25 +111,7 @@ export function shownOn({ today, unshown }: ComponentLevels): 'gallery' | 'other
 
 export const components = {
   // element
-  UAlert: {
-    family: 'element',
-    today: 1,
-    target: 3,
-    fails: [
-      {
-        check: 'contrast',
-        themes: ['dark'],
-        slots: ['description'],
-        note: 'The subtle error alert: its description in the danger color on the danger tint, 4.3:1 where text needs 4.5:1',
-      },
-      {
-        check: 'contrast',
-        themes: ['light'],
-        slots: ['title', 'description'],
-        note: "The solid warning alert: the page color on the warning color, 2.05:1 and 1.9:1. The status kinds get a tint and an outline with the alert's spec, and no solid",
-      },
-    ],
-  },
+  UAlert: { family: 'element', today: 3, target: 3 },
   UAvatar: { family: 'element', today: 1, target: 2 },
   UAvatarGroup: { family: 'element', today: 1, target: 2 },
   UBadge: { family: 'element', today: 3, target: 3 },
@@ -141,7 +123,7 @@ export const components = {
   UCollapsible: { family: 'element', today: 1, target: 1 },
   UFieldGroup: { family: 'element', today: 2, target: 2 },
   UIcon: { family: 'element', today: 1, target: 1 },
-  UKbd: { family: 'element', today: 1, target: 3 },
+  UKbd: { family: 'element', today: 3, target: 3 },
   UProgress: { family: 'element', today: 2, target: 2 },
   UProgressGroup: { family: 'element', today: 1, target: 1 },
   USeparator: { family: 'element', today: 2, target: 2 },
@@ -227,7 +209,7 @@ export const components = {
       },
     ],
   },
-  UStepper: { family: 'navigation', today: 1, target: 3 },
+  UStepper: { family: 'navigation', today: 3, target: 3 },
   UTabs: { family: 'navigation', today: 3, target: 3 },
 
   // overlay
