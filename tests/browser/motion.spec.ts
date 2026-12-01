@@ -67,6 +67,34 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       }
     })
 
+    test("a skeleton pulses and a loading empty state's icon turns, or both rest, and a banner changes color at once with less motion", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await open(page)
+      const animation = (selector: string) =>
+        page
+          .locator(selector)
+          .first()
+          .evaluate((element) => getComputedStyle(element).animationName)
+      const skeleton = await animation('#skeleton [aria-busy=true]')
+      const icon = await animation('#empty [data-slot=root][aria-busy=true] [data-slot=icon]')
+      const banner = await page
+        .locator('#banner .banner')
+        .first()
+        .evaluate((element) => getComputedStyle(element).transitionProperty)
+      if (reducedMotion === 'reduce')
+        expect({ skeleton, icon, banner }).toEqual({
+          skeleton: 'none',
+          icon: 'none',
+          banner: 'none',
+        })
+      else {
+        expect({ skeleton, icon }).toEqual({ skeleton: 'pulse', icon: 'spin' })
+        expect(banner).toContain('color')
+      }
+    })
+
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)

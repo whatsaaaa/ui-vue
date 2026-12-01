@@ -70,16 +70,6 @@ const reminders = ref(true)
     </UAvatarGroup>
   </OthersSample>
 
-  <OthersSample name="UBanner">
-    <UBanner
-      class="w-full"
-      icon="i-lucide-megaphone"
-      title="Registration for Sava Conf 2027 is open."
-      close
-      :actions="[{ label: 'Register', variant: 'outline' }]"
-    />
-  </OthersSample>
-
   <OthersSample name="UCalendar">
     <UCalendar v-model="day" />
   </OthersSample>
@@ -124,24 +114,6 @@ const reminders = ref(true)
 
   <OthersSample name="UProgressGroup">
     <UProgressGroup :items="seats" :max="40" class="w-64" aria-label="Seats" />
-  </OthersSample>
-
-  <OthersSample name="USeparator">
-    <div class="flex w-64 flex-col gap-4">
-      <USeparator />
-      <USeparator label="or" />
-      <USeparator icon="i-lucide-ticket" type="dashed" />
-    </div>
-  </OthersSample>
-
-  <OthersSample name="USkeleton">
-    <div class="flex items-center gap-4">
-      <USkeleton class="size-12 rounded-full" />
-      <div class="flex flex-col gap-2">
-        <USkeleton class="h-4 w-56" />
-        <USkeleton class="h-4 w-40" />
-      </div>
-    </div>
   </OthersSample>
 
   <OthersSample name="UToggle">
