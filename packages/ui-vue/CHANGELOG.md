@@ -1,5 +1,27 @@
 # @whatsaaaa/ui-vue
 
+## 0.4.0
+
+### Minor Changes
+
+- [#75](https://github.com/whatsaaaa/ui-vue/pull/75) [`5f214c9`](https://github.com/whatsaaaa/ui-vue/commit/5f214c9f180898f2d34a1d40a5e458d6c7189384) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UAlert`, `UStepper` and `UKbd` follow their specs in `@whatsaaaa/design-system` 1.5.0, which the package now takes as its peer, `^1.5.0`, and reach level 3.
+
+  - An alert is the system's callout as a component: a tint of its status with a bar of its color at its inline start, its title in the mono label face, a sentence under it in the body face, and a close button as a modal's, a square ghost button. Its colors come from the new `status` group of the component tier. Soft is now the default variant, and Nuxt UI's default color, primary, draws as the neutral kind, on the raised color. Nuxt UI's ring is gone; the outline is an edge of the border color. A solid alert keeps working with its status's text color as the fill, so the solid warning alert reads in the light theme, where it read at 2.05:1. In forced colors the bar and the outline's edge are borders and the icon is in the text color.
+  - A stepper is a row of steps that wraps, each a number in a circle before its title in the mono label face, with no line between them. The current step is on the brand fill with a semibold title, not on the interactive color, and a done step shows a tick in place of its number. Every size and color draws the one stepper. In forced colors the current step's circle is `Highlight` under `HighlightText`, and a done step's tick is in the color of its text.
+  - A key cap is the system's `ws-kbd`: a mono character in the text color inside an edge of the strong border color, 18 px tall at 11 px type, keeping its case. Every size, variant and color of Nuxt UI's draws it, in tooltips, menus and the command palette too. Its edge is a border, which forced colors keep.
+
+  Pass each status alert its own icon and name its close button Dismiss, and name a stepper and say in words that a step is done, as the README says. What Nuxt UI and Reka UI still do otherwise, such as a stepper's steps not being an ordered list, is recorded in `docs/specs.md`.
+
+- [#74](https://github.com/whatsaaaa/ui-vue/pull/74) [`0fea0a8`](https://github.com/whatsaaaa/ui-vue/commit/0fea0a841cb30570e402b402929809de06ed774b) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The banner, the separator, the skeleton and the empty state are restyled on the design system's tiers, at level 2, which needs `@whatsaaaa/design-system` 1.5.0.
+
+  The banner draws on the `status` group of the component tier, which the alert and `.ws-callout` read too: each color is the tint of a status kind, `status.*.bg.rest`, its title and icon in that kind's text color, `status.*.text.rest`. Error is the danger kind. The status group has no primary kind, so `primary`, Nuxt UI's default, draws as the neutral kind, a message with no status, the same as `neutral`: the raised color under the text color. The title is a label in mono, semibold. Its buttons are Nuxt UI's neutral ones, and an outline button now reads on every color, where it read at 1.29:1 in the dark theme and 1.19:1 in the light one on Nuxt UI's fills. A banner that is a link no longer darkens under the pointer, but underlines its title, and its focus ring is the system's, inside its edge. In forced colors the banner has an edge in the text color, so it stays apart from the page.
+
+  The separator's rule is the border color, and its word the system's overline, in the secondary text, as a divider's word is. The system has three border widths where Nuxt UI has five sizes: `xs` is the thin one, `sm` the medium one, and `md`, `lg` and `xl` the thick one. In forced colors the rule stays, in the text color.
+
+  The skeleton is the raised color with the medium radius. Its pulse rests for a reader who asks for less motion, and in forced colors, where its fill is the page color, it has an edge in the text color.
+
+  The empty state's variants are panels of the system: `outline`, the default, is a card's, the surface in a border of the border color, `soft` and `subtle` are on the raised color, `subtle` in the same border, and `solid` is the text color with its words in the page color. Its title is a minor heading in mono, and its description the body's small text in the secondary color, at each size; its icon is in an avatar on the raised color, on the surface in a raised panel, at the system's icon sizes. While it loads, its icon turns only for a reader who has not asked for less motion. In forced colors every panel but the naked one has an edge.
+
 ## 0.3.0
 
 ### Minor Changes
