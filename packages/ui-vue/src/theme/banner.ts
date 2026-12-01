@@ -23,7 +23,7 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, transition } from './sha
  * banner has an edge in the text color, CanvasText, so that it stays apart from the page.
  *
  * A banner that is a link changes no color under the pointer: its title is underlined, as a
- * link's words are, and the focus ring is the system's, inside its edge.
+ * link's words are, and the focus ring is the system's, drawn inside its edge as on a tab.
  */
 
 /** The tint of each kind, under the color of its text. */
@@ -75,7 +75,7 @@ export default {
     ),
     to: {
       true: {
-        root: 'group/banner outline-interactive -outline-offset-3 has-[>a:focus-visible]:outline-2 has-[>a:focus-visible]:outline-solid',
+        root: 'group/banner outline-interactive -outline-offset-(--ws-border-width-medium) has-[>a:focus-visible]:outline-2 has-[>a:focus-visible]:outline-solid',
         title: 'group-hover/banner:underline',
       },
     },
