@@ -116,6 +116,14 @@ const link: ByColor = {
   neutral: 'text-text-secondary hover:text-text active:text-text',
 }
 
+/**
+ * The button that closes what it is in, as a modal's: a square ghost button of the small control
+ * with an icon. For a component whose close button Nuxt UI draws as a neutral link, as an alert's:
+ * these, merged onto the link's classes, draw it as the ghost button, its edge in forced colors
+ * too.
+ */
+export const closeButton = `size-(--ws-control-height-sm) p-0 justify-center no-underline border-(length:--ws-control-border-width-rest) border-transparent ${ghost.neutral} ${ghostHover.neutral} ${forcedControlEdge}`
+
 const kinds = ['solid', 'outline', 'soft', 'subtle', 'ghost']
 
 export default {

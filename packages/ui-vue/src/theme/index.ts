@@ -1,3 +1,4 @@
+import alert from './alert.ts'
 import badge from './badge.ts'
 import banner from './banner.ts'
 import button from './button.ts'
@@ -14,6 +15,7 @@ import inputNumber from './input-number.ts'
 import inputTags from './input-tags.ts'
 import inputTime from './input-time.ts'
 import input from './input.ts'
+import kbd from './kbd.ts'
 import modal from './modal.ts'
 import pinInput from './pin-input.ts'
 import progress from './progress.ts'
@@ -24,6 +26,7 @@ import separator from './separator.ts'
 import { colors } from './shared.ts'
 import skeleton from './skeleton.ts'
 import slider from './slider.ts'
+import stepper from './stepper.ts'
 import switchTheme from './switch.ts'
 import table from './table.ts'
 import tabs from './tabs.ts'
@@ -123,6 +126,7 @@ export const ui = {
       },
     },
   },
+  alert,
   badge,
   banner,
   button,
@@ -139,6 +143,7 @@ export const ui = {
   inputNumber,
   inputTags,
   inputTime,
+  kbd,
   modal,
   pinInput,
   progress,
@@ -148,6 +153,7 @@ export const ui = {
   separator,
   skeleton,
   slider,
+  stepper,
   switch: switchTheme,
   table,
   tabs,

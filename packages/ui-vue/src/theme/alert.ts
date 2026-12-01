@@ -1,0 +1,117 @@
+import { closeButton } from './button.ts'
+import { type ByColor, byColor, forcedIcon } from './shared.ts'
+
+/*
+ * The alert of the design system's spec, specs/alert.spec.json: the system's callout, ws-callout,
+ * as a component. A tint of its status with a bar of its color at its inline start, an icon, a
+ * title in the mono label face, a sentence under it, buttons for what to do and a close button as
+ * a modal's. Its kinds are the badge's, Nuxt UI's colors and variants, and soft is the default:
+ *
+ *   success, info, warning, neutral  that color, soft
+ *   danger                           error, soft
+ *   outline                          neutral, outline
+ *
+ * They read the component tier by name, --ws-status-*, which ws-callout reads too, so a change of
+ * the tier reaches both. Nuxt UI's default color, primary, has no kind in the spec, as the success
+ * kind is in the interactive color's hue: a primary alert draws as the neutral kind, in every
+ * variant. Subtle draws as soft. An alert on a solid fill, which the spec leaves out, keeps
+ * working: the fill of a status is its text color, under the page color, as a solid badge's is,
+ * and its bar the fill's color. An outline in a status color is that color's edge and title.
+ *
+ * The bar and the outlined alert's edge are borders, not Nuxt UI's ring, so that forced colors
+ * keep them; there the icon, which says the kind with the title, is in the text color. Nuxt UI
+ * draws an icon only where the app passes one: each status kind's is the spec's, as the gallery
+ * passes it.
+ */
+
+/** The tint, its bar and the text on it: the status group of the tier. */
+const tint: ByColor = {
+  primary: 'bg-(--ws-status-neutral-bg-rest) border-(--ws-status-neutral-border-rest) text-text',
+  success: 'bg-(--ws-status-success-bg-rest) border-(--ws-status-success-border-rest) text-text',
+  info: 'bg-(--ws-status-info-bg-rest) border-(--ws-status-info-border-rest) text-text',
+  warning: 'bg-(--ws-status-warning-bg-rest) border-(--ws-status-warning-border-rest) text-text',
+  error: 'bg-(--ws-status-danger-bg-rest) border-(--ws-status-danger-border-rest) text-text',
+  neutral: 'bg-(--ws-status-neutral-bg-rest) border-(--ws-status-neutral-border-rest) text-text',
+}
+
+/** The title and the icon on a tint: its label color, the text color in the light theme. */
+const label: ByColor = {
+  primary: 'text-(--ws-status-neutral-text-rest)',
+  success: 'text-(--ws-status-success-text-rest)',
+  info: 'text-(--ws-status-info-text-rest)',
+  warning: 'text-(--ws-status-warning-text-rest)',
+  error: 'text-(--ws-status-danger-text-rest)',
+  neutral: 'text-(--ws-status-neutral-text-rest)',
+}
+
+/** A solid fill, a status's text color, with its bar in the same color. */
+const solid: ByColor = {
+  primary: 'bg-text border-text text-bg',
+  success: 'bg-tip-text border-tip-text text-bg',
+  info: 'bg-note-text border-note-text text-bg',
+  warning: 'bg-warning-text border-warning-text text-bg',
+  error: 'bg-danger-text border-danger-text text-bg',
+  neutral: 'bg-text border-text text-bg',
+}
+
+/** The edge of the outlined alert: the border color, as a card's, or a status's own color. */
+const edge: ByColor = {
+  primary: 'border-border',
+  success: 'border-tip',
+  info: 'border-note',
+  warning: 'border-warning',
+  error: 'border-danger',
+  neutral: 'border-border',
+}
+
+/** The title and the icon of the outlined alert: the text color, or a status's text color. */
+const outlineLabel: ByColor = {
+  primary: 'text-text',
+  success: 'text-tip-text',
+  info: 'text-note-text',
+  warning: 'text-warning-text',
+  error: 'text-danger-text',
+  neutral: 'text-text',
+}
+
+export default {
+  slots: {
+    // the bar is a border at the inline start, with the corners on its side square
+    root: 'gap-x-(--ws-space-8) gap-y-0 px-(--ws-space-16) py-(--ws-space-14) rounded-s-none rounded-e-lg border-s-thick border-solid text-text',
+    title: 'font-mono text-label font-semibold',
+    description: 'font-sans text-body-sm text-text opacity-100',
+    // on the title's first line: half of what the line is taller than the icon above it
+    icon: `size-icon mt-[calc((var(--ws-text-label-font-size)*var(--ws-text-label-line-height)-var(--ws-size-icon))/2)] ${forcedIcon}`,
+    actions: 'gap-(--ws-space-8)',
+    // as tall as the title's line, by the margins that center it on it, so that it adds no room
+    close: `${closeButton} -my-[calc((var(--ws-control-height-sm)-var(--ws-text-label-font-size)*var(--ws-text-label-line-height))/2)] -me-(--ws-space-8)`,
+  },
+  variants: {
+    orientation: {
+      // the icon and the buttons at the top, on the title's line, where Nuxt UI centers them on
+      // the whole message
+      horizontal: { root: 'items-start' },
+      vertical: { actions: 'mt-(--ws-space-12)' },
+    },
+    title: {
+      true: { description: 'mt-(--ws-space-4)' },
+    },
+  },
+  compoundVariants: [
+    // no ring, which Nuxt UI draws as the edge of the outlined and the subtle alert
+    { class: { root: 'ring-0 [box-shadow:none]' } },
+    ...byColor(tint, { variant: ['soft', 'subtle'] }, 'root'),
+    ...byColor(label, { variant: ['soft', 'subtle'] }, 'title'),
+    ...byColor(label, { variant: ['soft', 'subtle'] }, 'icon'),
+    ...byColor(solid, { variant: 'solid' }, 'root'),
+    { variant: 'solid', class: { title: 'text-bg', description: 'text-bg', icon: 'text-bg' } },
+    ...byColor(edge, { variant: 'outline' }, 'root'),
+    ...byColor(outlineLabel, { variant: 'outline' }, 'title'),
+    ...byColor(outlineLabel, { variant: 'outline' }, 'icon'),
+    // the outlined alert's edge, on every side, round at every corner
+    { variant: 'outline', class: { root: 'bg-transparent text-text border-thin rounded-lg' } },
+  ],
+  defaultVariants: {
+    variant: 'soft',
+  },
+}

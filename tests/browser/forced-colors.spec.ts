@@ -400,6 +400,86 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect.soft(await sliders(page)).toEqual([])
     })
 
+    // The parity helper reads the color of an icon drawn as an SVG alone, where the gallery draws
+    // its icons as masks, holds a current or a done step only to look unlike one at rest, and
+    // takes an outline for an edge.
+    test('an alert, a step and a key cap are painted in the system colors their specs name', async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        playground(testInfo) !== 'nuxt',
+        'The alerts, steppers and key caps are in the gallery',
+      )
+      await openWithSystemColors(page)
+      await settle(page)
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const system = (near: Element, name: string) => window.systemColor(near, name)
+
+        // each status kind of alert draws an icon of its own, in the text color: a mask by its
+        // fill, an SVG by its color
+        const images = new Map<string, string>()
+        for (const kind of ['success', 'info', 'warning', 'danger', 'neutral', 'outline']) {
+          const icon = document.querySelector<HTMLElement>(
+            `[data-spec="alert.${kind}.rest"] [data-slot=icon]`,
+          )
+          if (!icon) {
+            findings.push(`alert ${kind}: no icon`)
+            continue
+          }
+          const style = getComputedStyle(icon)
+          const painted = icon instanceof SVGElement ? style.color : style.backgroundColor
+          if (painted !== system(icon, 'CanvasText'))
+            findings.push(`alert ${kind}: the icon is ${painted}`)
+          if (kind !== 'neutral' && kind !== 'outline') images.set(kind, style.maskImage)
+        }
+        if (new Set(images.values()).size !== images.size)
+          findings.push(`the status kinds share an icon: ${[...images.keys()].join(', ')}`)
+
+        // the current step's circle in the selection colors, kept as they are, under its
+        // semibold title
+        const current = document.querySelector(
+          '[data-spec="stepper.row.current"] [data-slot=item]',
+        )!
+        const circle = current.querySelector('[data-slot=indicator]')!
+        const drawn = getComputedStyle(circle)
+        for (const [property, color] of [
+          ['backgroundColor', 'Highlight'],
+          ['borderTopColor', 'Highlight'],
+          ['color', 'HighlightText'],
+        ] as const)
+          if (drawn[property] !== system(circle, color))
+            findings.push(`current step: ${property} is ${drawn[property]}, not ${color}`)
+        if (drawn.forcedColorAdjust !== 'none')
+          findings.push(`current step: forced-color-adjust is ${drawn.forcedColorAdjust}`)
+        const title = getComputedStyle(current.querySelector('[data-slot=title]')!).fontWeight
+        if (Number(title) < 600) findings.push(`current step: the title's weight is ${title}`)
+
+        // a done step's tick, a mask, in the color of its text, in a button ButtonText
+        const done = document.querySelector(
+          '[data-spec="stepper.row.done"] [data-slot=item] [data-slot=indicator]',
+        )!
+        const tick = getComputedStyle(done, '::before')
+        if (tick.content === 'none' || tick.maskImage === 'none')
+          findings.push('done step: no tick')
+        else if (
+          ![system(done, 'ButtonText'), system(done, 'CanvasText')].includes(tick.backgroundColor)
+        )
+          findings.push(`done step: the tick is ${tick.backgroundColor}`)
+
+        // a key cap's edge is a border on every side, in the text color
+        for (const cap of document.querySelectorAll<HTMLElement>('#kbd kbd:not(:has(kbd))')) {
+          const style = getComputedStyle(cap)
+          if (!window.hasBorder(cap) || style.borderTopColor !== system(cap, 'CanvasText'))
+            findings.push(
+              `key cap ${cap.textContent}: the edge is ${style.borderTopWidth} ${style.borderTopStyle} ${style.borderTopColor}`,
+            )
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test("a progress bar's track is the page with an edge in the text color, and its fill in the selection color", async ({
       page,
     }, testInfo) => {

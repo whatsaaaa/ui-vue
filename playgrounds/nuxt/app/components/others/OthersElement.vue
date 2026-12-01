@@ -13,46 +13,6 @@ const reminders = ref(true)
 </script>
 
 <template>
-  <OthersSample name="UAlert">
-    <div class="grid w-full gap-3 lg:grid-cols-2">
-      <UAlert
-        title="Registration closes on Friday"
-        description="After April 1 the price goes up to €480."
-        icon="i-lucide-info"
-      />
-      <UAlert
-        color="neutral"
-        variant="outline"
-        title="The program is out"
-        description="Three days, twenty talks and four workshops."
-        icon="i-lucide-calendar"
-        close
-      />
-      <UAlert
-        color="success"
-        variant="soft"
-        title="Your seat is saved"
-        description="We sent the ticket to milica@example.com."
-        icon="i-lucide-circle-check"
-      />
-      <UAlert
-        color="error"
-        variant="subtle"
-        title="The card was declined"
-        description="Nothing was charged. Try another card."
-        icon="i-lucide-octagon-alert"
-        :actions="[{ label: 'Try again' }]"
-      />
-      <UAlert
-        color="warning"
-        variant="solid"
-        title="Two seats left"
-        description="The workshop on forms is nearly full."
-        icon="i-lucide-triangle-alert"
-      />
-    </div>
-  </OthersSample>
-
   <OthersSample name="UAvatar">
     <UAvatar alt="Milica Jovanović" size="sm" />
     <UAvatar alt="Nikola Petrović" />
@@ -102,14 +62,6 @@ const reminders = ref(true)
     <UIcon name="i-lucide-ticket" class="size-icon" />
     <UIcon name="i-lucide-map-pin" class="size-icon-lg" />
     <UIcon name="i-lucide-calendar" class="size-8 text-text-secondary" />
-  </OthersSample>
-
-  <OthersSample name="UKbd">
-    <UKbd value="meta" />
-    <UKbd value="K" />
-    <UKbd value="enter" variant="subtle" />
-    <UKbd value="escape" variant="solid" />
-    <UKbd value="shift" variant="soft" size="lg" />
   </OthersSample>
 
   <OthersSample name="UProgressGroup">

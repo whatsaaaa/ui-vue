@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: sixteen core components (button, badge, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twelve more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: nineteen core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twelve more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
-Ten things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
+Twelve things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
 - **An amount in a table is set by its column.** Nuxt UI has no slot for an amount, so the theme cannot find one: give the column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`, which puts the amounts and their column's name at the end of the column, in figures of one width.
@@ -78,6 +78,8 @@ Ten things Nuxt UI leaves to the app, which the gallery does and a page has to d
 - **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
 - **A progress bar is named on itself.** An `aria-label` on a `UProgress` does not name it: Nuxt UI puts it on the bar's root, which has no role, and Reka UI names the element with the role progressbar by its percent, and an indeterminate bar not at all. Name it with `:get-value-label`, which Reka UI puts on that element, its percent staying its value in `aria-valuenow`: `<UProgress :model-value="null" :get-value-label="() => 'Loading the program'" />`.
 - **A progress bar's status is given in text too.** In the light theme the design system gives every status the text color, so a bar's `success`, `info`, `warning`, `error` and `neutral` fills draw alike there, where the dark theme tells them apart, and a toast's countdown takes its toast's color the same way. A bar turned `color="error"` when an upload fails says so in words beside it as well, as the gallery names each color under its bar.
+- **An alert's icon and close button are the app's.** Nuxt UI draws an alert's icon only from `icon`, whatever its color, so pass each status its own, as the design system's alert spec names them: `circle-check` for success, `info`, `triangle-alert` for warning and `octagon-alert` for error. Its close button is named Close: name it Dismiss, `<UAlert color="error" icon="i-lucide-octagon-alert" title="The payment failed" :close="{ 'aria-label': 'Dismiss' }" />`; Nuxt UI's type of the prop leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `AlertSection.vue`.
+- **A stepper is named, and a done step says so.** Nuxt UI's steps are a group named progress: name it for what they are the steps of, `<UStepper :items="steps" aria-label="Registration steps" />`. The tick is a done step's only mark, so add the words, hidden on screen, after its title in the `#title` slot, as the gallery's `StepperSection.vue` does: `<span class="sr-only">, done</span>`.
 - **The key hints need the design system's keys head script.** `colorModeInitScript` is the theme's head script only. An app with a status line whose keys work, by `enableShortcuts` from `@whatsaaaa/design-system/shortcuts`, also inlines `keysInitScript` from the same module in the `<head>`, after the color mode's script: on Nuxt `script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }]`, on Vue from the Vite plugin that inlines the other. The design system's usage guide has the markup of the hints and of the keys switch.
 
 On Nuxt, as in `playgrounds/nuxt`, the color mode switches the theme:
@@ -120,10 +122,10 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 4             | 5             | 10            | 17                       | 2                    | 0                  | 6                 | 10                | 3                 |
+| Element        | 19         | 6             | 5             | 8             | 18                       | 1                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 1             | 8             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
-| Navigation     | 8          | 1             | 0             | 7             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
+| Navigation     | 8          | 2             | 0             | 6             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 1             | 0             | 7             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 0             | 23            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
@@ -135,7 +137,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 18            | 12            | 156           | 171                      | 8                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 21            | 12            | 153           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -143,17 +145,15 @@ For a component that fails a level 1 check and is to reach a higher level for 1.
 
 The components that do not pass level 1 yet, with each check they fail:
 
-| Component            | Today | For 1.0.0 | Check it fails | In          | Parts              | What fails                                                                                                                                                                                                         |
-| -------------------- | ----- | --------- | -------------- | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `UAlert`             | 1     | 3         | contrast       | dark        | description        | The subtle error alert: its description in the danger color on the danger tint, 4.3:1 where text needs 4.5:1                                                                                                       |
-| `UAlert`             | 1     | 3         | contrast       | light       | title, description | The solid warning alert: the page color on the warning color, 2.05:1 and 1.9:1. The status kinds get a tint and an outline with the alert's spec, and no solid                                                     |
-| `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed            | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
-| `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio              | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
-| `UPagination`        | 1     | 2         | overflow       | dark, light | root               | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
-| `UContextMenu`       | 1     | 2         | forced-edge    | dark, light | content            | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its restyling draws the edge as a border                                                            |
-| `UDropdownMenu`      | 1     | 3         | forced-edge    | dark, light | content            | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its spec draws the edge as a border                                                                 |
-| `UContentNavigation` | 1     | 1         | overflow       | dark, light | root               | Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it |
-| `UContentToc`        | 1     | 1         | overflow       | dark, light | root               | It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it                                  |
+| Component            | Today | For 1.0.0 | Check it fails | In          | Parts   | What fails                                                                                                                                                                                                         |
+| -------------------- | ----- | --------- | -------------- | ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
+| `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio   | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
+| `UPagination`        | 1     | 2         | overflow       | dark, light | root    | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
+| `UContextMenu`       | 1     | 2         | forced-edge    | dark, light | content | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its restyling draws the edge as a border                                                            |
+| `UDropdownMenu`      | 1     | 3         | forced-edge    | dark, light | content | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its spec draws the edge as a border                                                                 |
+| `UContentNavigation` | 1     | 1         | overflow       | dark, light | root    | Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it |
+| `UContentToc`        | 1     | 1         | overflow       | dark, light | root    | It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it                                  |
 
 <details>
 
@@ -161,7 +161,7 @@ The components that do not pass level 1 yet, with each check they fail:
 
 | Component                   | Family         | Today | For 1.0.0 | In the gallery       | Passes level 1                                    |
 | --------------------------- | -------------- | ----- | --------- | -------------------- | ------------------------------------------------- |
-| `UAlert`                    | Element        | 1     | 3         | Others               | No: contrast                                      |
+| `UAlert`                    | Element        | 3     | 3         | Gallery              | Yes                                               |
 | `UAvatar`                   | Element        | 1     | 2         | Others               | Yes                                               |
 | `UAvatarGroup`              | Element        | 1     | 2         | Others               | Yes                                               |
 | `UBadge`                    | Element        | 3     | 3         | Gallery              | Yes                                               |
@@ -173,7 +173,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UCollapsible`              | Element        | 1     | 1         | Others               | Yes                                               |
 | `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                               |
-| `UKbd`                      | Element        | 1     | 3         | Others               | Yes                                               |
+| `UKbd`                      | Element        | 3     | 3         | Gallery              | Yes                                               |
 | `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                               |
 | `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                               |
 | `USeparator`                | Element        | 2     | 2         | Gallery              | Yes                                               |
@@ -217,7 +217,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `ULink`                     | Navigation     | 1     | 2         | Others               | Yes                                               |
 | `UNavigationMenu`           | Navigation     | 1     | 2         | Others               | Yes                                               |
 | `UPagination`               | Navigation     | 1     | 2         | Others               | No: overflow                                      |
-| `UStepper`                  | Navigation     | 1     | 3         | Others               | Yes                                               |
+| `UStepper`                  | Navigation     | 3     | 3         | Gallery              | Yes                                               |
 | `UTabs`                     | Navigation     | 3     | 3         | Gallery              | Yes                                               |
 | `UContextMenu`              | Overlay        | 1     | 2         | Others               | No: forced-edge                                   |
 | `UDrawer`                   | Overlay        | 1     | 2         | Others               | Yes                                               |
