@@ -495,7 +495,7 @@ for (const forcedColors of ['none', 'active'] as const) {
   test.describe(`forced colors: ${forcedColors}`, () => {
     test.use({ forcedColors })
 
-    test("a card's and an empty state's variants take the same room for their edge, drawn or not, so their content stays in place and the empty states are one height", async ({
+    test("a card's and an empty state's variants take the same room for their edge, drawn or not, so their content stays in place and the empty states are one height; a soft card takes none across, so its lines reach its sides", async ({
       page,
     }, testInfo) => {
       test.skip(
@@ -519,6 +519,7 @@ for (const forcedColors of ['none', 'active'] as const) {
             const box = panel.getBoundingClientRect()
             const content = panel.firstElementChild!.getBoundingClientRect()
             return {
+              soft: panel.textContent!.includes('The soft variant.'),
               // where the content starts, and the room the edge takes across and down the panel
               top: round(content.top - box.top),
               across: round(box.width - panel.clientWidth),
@@ -532,7 +533,10 @@ for (const forcedColors of ['none', 'active'] as const) {
         const [outline] = found
         for (const panel of found) {
           expect(panel.top, kind).toBe(outline!.top)
-          expect(panel.across, kind).toBe(outline!.across)
+          // the soft card's lines between its parts reach the sides of its fill, so it has an edge
+          // across only in forced colors, where every card is outlined all round
+          const soft = kind === 'card' && panel.soft && forcedColors === 'none'
+          expect(panel.across, kind).toBe(soft ? 0 : outline!.across)
           expect(panel.down, kind).toBe(outline!.down)
           // the cards are in a grid, which stretches each to its row; the empty states, whose
           // content is the same, are as tall as their content makes them
