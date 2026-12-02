@@ -31,7 +31,7 @@ export default {
     overlay: dimmed,
     content: `${windowSurface} ${windowEdge} motion-reduce:transition-none! motion-reduce:data-[state=open]:animate-[fade-in_var(--ws-motion-duration-base)_var(--ws-motion-easing-out)]! motion-reduce:data-[state=closed]:animate-[fade-out_var(--ws-motion-duration-base)_var(--ws-motion-easing-in)]!`,
     // vaul draws the handle a little faded, and whole under the pointer: it is whole at rest
-    handle: `bg-field-border! opacity-100! ${forcedEdge}`,
+    handle: `bg-(--ws-overlay-border-rest)! opacity-100! ${forcedEdge}`,
     container: `gap-(--ws-space-16) ${windowPadding}`,
     header: 'items-start',
     title: windowTitle,
