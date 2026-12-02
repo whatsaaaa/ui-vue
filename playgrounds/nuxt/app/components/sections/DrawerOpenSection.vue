@@ -1,11 +1,14 @@
 <script setup lang="ts">
-/** A drawer open along each side of its box, and one that stands in from the edges, inset. */
+/**
+ * A drawer open along each side of its box, one of them with a close button, and one that stands
+ * in from the edges, inset.
+ */
 const drawers = [
-  { caption: 'bottom', direction: 'bottom', inset: false },
-  { caption: 'top', direction: 'top', inset: false },
-  { caption: 'right', direction: 'right', inset: false },
-  { caption: 'left', direction: 'left', inset: false },
-  { caption: 'bottom, inset', direction: 'bottom', inset: true },
+  { caption: 'bottom', direction: 'bottom', inset: false, close: false },
+  { caption: 'top', direction: 'top', inset: false, close: false },
+  { caption: 'right, with a close button', direction: 'right', inset: false, close: true },
+  { caption: 'left', direction: 'left', inset: false, close: false },
+  { caption: 'bottom, inset', direction: 'bottom', inset: true, close: false },
 ] as const
 </script>
 
@@ -13,7 +16,7 @@ const drawers = [
   <GallerySection
     id="drawer"
     title="UDrawer"
-    lead="Drawers open over their dimmed page, which is a box around each here rather than the whole screen: along each side of it, with the edge and the corners on the sides that face the page, and one inset, whole on every side."
+    lead="Drawers open over their dimmed page, which is a box around each here rather than the whole screen: along each side of it, with the edge and the corners on the sides that face the page, one of them with a close button, and one inset, whole on every side."
   >
     <GalleryRow label="open" align="start">
       <div class="grid w-full items-start gap-x-6 gap-y-6 md:grid-cols-2">
@@ -27,6 +30,7 @@ const drawers = [
               :portal="false"
               :direction="drawer.direction"
               :inset="drawer.inset"
+              :close="drawer.close"
               title="Your ticket"
               description="Sava Conf 2027, Belgrade, May 10 to 12."
             >
