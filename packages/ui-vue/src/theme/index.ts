@@ -5,6 +5,7 @@ import button from './button.ts'
 import card from './card.ts'
 import checkboxGroup from './checkbox-group.ts'
 import checkbox from './checkbox.ts'
+import drawer from './drawer.ts'
 import empty from './empty.ts'
 import fieldGroup from './field-group.ts'
 import fileUpload from './file-upload.ts'
@@ -133,6 +134,7 @@ export const ui = {
   card,
   checkbox,
   checkboxGroup,
+  drawer,
   empty,
   fieldGroup,
   fileUpload,

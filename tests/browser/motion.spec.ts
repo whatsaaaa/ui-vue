@@ -95,6 +95,23 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       }
     })
 
+    test('a drawer slides in from its side, or only fades', async ({ page }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The drawer is in the gallery')
+      await open(page)
+      await page.getByTestId('open-drawer').click()
+      const drawer = page.getByRole('dialog', { name: 'Your ticket' })
+      await expect(drawer).toBeVisible()
+      const motion = await drawer.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { animation: style.animationName, transition: style.transitionProperty }
+      })
+      expect(motion).toEqual(
+        reducedMotion === 'reduce'
+          ? { animation: 'fade-in', transition: 'none' }
+          : { animation: 'slideFromBottom', transition: 'transform' },
+      )
+    })
+
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)

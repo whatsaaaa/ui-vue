@@ -282,11 +282,6 @@ const openings: Opening[] = [
     opened: '[role=menu]:not([inert] *)',
   },
   {
-    name: 'UDrawer',
-    open: (page) => page.getByTestId('open-UDrawer').click(),
-    opened: DIALOG,
-  },
-  {
     // the one that opens: the other is held open in place
     name: 'UPopover',
     open: (page) => page.getByTestId('open-UPopover').click(),

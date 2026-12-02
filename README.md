@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: nineteen core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twelve more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: nineteen core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@
 An app adds the package next to Nuxt UI, and with it the design system and Tailwind, which the package reads:
 
 ```sh
-pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.5.0' '@nuxt/ui@~4.13.0' tailwindcss
+pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.6.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
 The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. Until the design system's 1.0.0, a release works with one minor of it too.
@@ -126,7 +126,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 1             | 8             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 2             | 0             | 6             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
-| Overlay        | 8          | 1             | 0             | 7             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
+| Overlay        | 8          | 1             | 1             | 6             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 0             | 23            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
 | Dashboard      | 10         | 0             | 0             | 10            | 10                       | 0                    | 0                  | 0                 | 0                 | 10                |
@@ -137,7 +137,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 21            | 12            | 153           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 21            | 13            | 152           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -220,7 +220,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UStepper`                  | Navigation     | 3     | 3         | Gallery              | Yes                                               |
 | `UTabs`                     | Navigation     | 3     | 3         | Gallery              | Yes                                               |
 | `UContextMenu`              | Overlay        | 1     | 2         | Others               | No: forced-edge                                   |
-| `UDrawer`                   | Overlay        | 1     | 2         | Others               | Yes                                               |
+| `UDrawer`                   | Overlay        | 2     | 2         | Gallery              | Yes                                               |
 | `UDropdownMenu`             | Overlay        | 1     | 3         | Others               | No: forced-edge                                   |
 | `UModal`                    | Overlay        | 3     | 3         | Gallery              | Yes                                               |
 | `UPopover`                  | Overlay        | 1     | 3         | Others               | Yes                                               |

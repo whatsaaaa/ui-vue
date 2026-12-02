@@ -41,6 +41,7 @@ test('the levels file has components at level 2', () => {
  */
 const unsized: Record<string, string> = {
   UBanner: 'As wide as the page, at one height',
+  UDrawer: 'As large as what it holds, along its side of the screen',
   USkeleton: 'As large as what it stands for, which its class sets',
 }
 
@@ -238,6 +239,19 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
     await banner.locator('[data-slot=close]').focus()
     await page.keyboard.press('Enter')
     await expect(banner).toBeHidden()
+  },
+
+  async UDrawer(page) {
+    // Enter on its trigger opens it, and Escape closes it and gives the focus back to the
+    // trigger. Vaul keeps the focus on the trigger as it opens, where a modal moves it in.
+    const trigger = page.getByTestId('open-drawer')
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const drawer = page.getByRole('dialog', { name: 'Your ticket' })
+    await expect(drawer).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(drawer).toBeHidden()
+    await expect(trigger).toBeFocused()
   },
 
   async UPinInput(page) {

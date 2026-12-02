@@ -818,5 +818,50 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(await icons(modal)).toEqual([])
       expect(await checked(page)).toEqual([])
     })
+
+    test('a drawer keeps its edge on the sides that face the page, its handle has one in the text color, and its icons are painted', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The drawers are in the gallery')
+      // the drawers held open in place, one along each side, one with a close button, and one inset
+      await openWithSystemColors(page, '/open')
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        // the side that faces the page, by the side of the screen a drawer opens from
+        const facing: Record<string, string> = {
+          bottom: 'top',
+          top: 'bottom',
+          left: 'right',
+          right: 'left',
+        }
+        const drawers = [...document.querySelectorAll<HTMLElement>('#drawer [data-vaul-drawer]')]
+        if (drawers.length !== 5) findings.push(`${drawers.length} drawers`)
+        for (const drawer of drawers) {
+          const direction = drawer.dataset.vaulDrawerDirection!
+          const name = `${direction}${drawer.closest('.gallery-open--inset') ? ', inset' : ''}`
+          const text = window.systemColor(drawer, 'CanvasText')
+          const style = getComputedStyle(drawer)
+          const sides = drawer.closest('.gallery-open--inset')
+            ? ['top', 'right', 'bottom', 'left']
+            : [facing[direction]!]
+          for (const side of sides) {
+            const [width, kind, color] = ['width', 'style', 'color'].map((property) =>
+              style.getPropertyValue(`border-${side}-${property}`),
+            )
+            if (parseFloat(width!) < 1 || kind !== 'solid' || color !== text)
+              findings.push(`${name}: the ${side} edge is ${width} ${kind} ${color}`)
+          }
+          const handle = drawer.querySelector('[data-slot=handle]')
+          if (!handle || !window.hasBorder(handle)) findings.push(`${name}: the handle has no edge`)
+          else if (getComputedStyle(handle).borderTopColor !== text)
+            findings.push(`${name}: the handle's edge is ${getComputedStyle(handle).borderColor}`)
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+      const drawers = page.locator('#drawer')
+      expect(await edges(drawers)).toEqual([])
+      expect(await icons(drawers)).toEqual([])
+    })
   })
 }

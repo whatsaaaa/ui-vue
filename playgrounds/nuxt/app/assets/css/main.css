@@ -131,6 +131,46 @@
 }
 
 /*
+ * A drawer lies along the side of its box it opens from, as it would along the screen's, and
+ * stands 1rem in from the box's edges where it is inset. The box cuts off what vaul draws past
+ * the drawer's closed side, a band of its color that covers the gap as it is dragged.
+ */
+.gallery-open--drawer {
+  display: flex;
+  height: 20rem;
+  overflow: clip;
+}
+
+.gallery-open--drawer:has([role='dialog']) {
+  padding: 0;
+}
+
+.gallery-open--drawer [data-vaul-drawer-direction='bottom'] {
+  margin-block-start: auto;
+}
+
+.gallery-open--drawer [data-vaul-drawer-direction='top'] {
+  margin-block-end: auto;
+}
+
+.gallery-open--drawer
+  :is([data-vaul-drawer-direction='left'], [data-vaul-drawer-direction='right']) {
+  width: auto;
+}
+
+.gallery-open--drawer [data-vaul-drawer-direction='left'] {
+  margin-inline: 0 auto;
+}
+
+.gallery-open--drawer [data-vaul-drawer-direction='right'] {
+  margin-inline: auto 0;
+}
+
+.gallery-open--inset [role='dialog'] {
+  margin: auto var(--ws-space-16) var(--ws-space-16);
+}
+
+/*
  * The window: on a wide screen it fills the screen and its content scrolls inside it, on a
  * phone it grows with the content and the page scrolls. As on the website.
  */

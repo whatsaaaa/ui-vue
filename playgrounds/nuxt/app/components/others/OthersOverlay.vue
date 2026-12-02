@@ -35,27 +35,6 @@ function showToast() {
     </UContextMenu>
   </OthersSample>
 
-  <OthersSample name="UDrawer">
-    <UDrawer
-      title="Your ticket"
-      description="Sava Conf 2027, Belgrade, May 10 to 12."
-      :ui="{ body: 'text-body-sm' }"
-    >
-      <UButton
-        label="Open the drawer"
-        color="neutral"
-        variant="outline"
-        data-testid="open-UDrawer"
-      />
-      <template #body>
-        <p>All three days, with lunch. Show this ticket at the door.</p>
-      </template>
-      <template #footer>
-        <UButton label="Download" icon="i-lucide-download" />
-      </template>
-    </UDrawer>
-  </OthersSample>
-
   <OthersSample name="UDropdownMenu">
     <OthersOpen class="h-64 w-56">
       <UDropdownMenu :items="actions" :open="true" :portal="false" :modal="false">
