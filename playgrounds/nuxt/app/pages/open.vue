@@ -4,13 +4,14 @@ const sections = [
   { id: 'select-menu', label: 'USelectMenu' },
   { id: 'input-menu', label: 'UInputMenu' },
   { id: 'modal', label: 'UModal' },
+  { id: 'drawer', label: 'UDrawer' },
 ]
 </script>
 
 <template>
   <GalleryFrame
     title="Lists and windows, open"
-    lead="The examples of the select, select menu and modal specs, and the input menu's list, with the lists and the window held open in place. An open list or modal holds the page as it does in an app: it hides the rest from assistive technology and locks the page's scroll and pointer. So they have a page of their own, where each open one is a picture that takes no focus."
+    lead="The examples of the select, select menu and modal specs, the input menu's list and the drawers, with the lists and the windows held open in place. An open list, modal or drawer holds the page as it does in an app: it hides the rest from assistive technology and locks the page's scroll and pointer. So they have a page of their own, where each open one is a picture that takes no focus."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -28,5 +29,6 @@ const sections = [
     <SectionsSelectSpecSection component="select-menu" />
     <SectionsInputMenuOpenSection />
     <SectionsModalSpecSection />
+    <SectionsDrawerOpenSection />
   </GalleryFrame>
 </template>

@@ -7,7 +7,32 @@
  *
  * The window's padding is the overlay's from 64rem up; below it, as the frame's paddings narrow
  * there too, it is --ws-space-16.
+ *
+ * The other windows of the overlay, the drawer's, take the parts they share with it from here.
  */
+
+/** A window's surface. */
+export const windowSurface = 'bg-(--ws-overlay-bg-rest)'
+
+/**
+ * The color of a window's edge, with Nuxt UI's ring and shadow taken off: each window gives the
+ * edge its width on the sides it has one.
+ */
+export const windowEdge = 'border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]'
+
+/** The room around what a window holds: the overlay's from 64rem up, --ws-space-16 below. */
+export const windowPadding =
+  'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-overlay-window-padding)'
+
+/** A window's title, a minor heading, and the sentence under it. */
+export const windowTitle = 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text'
+export const windowDescription = 'font-sans text-body-sm text-text-secondary'
+
+/** A window's close button: a square of the small control. */
+export const windowClose = 'shrink-0 size-(--ws-control-height-sm)'
+
+/** The page behind a window, dimmed in its own color. */
+export const dimmed = 'bg-[color-mix(in_srgb,var(--ws-color-bg)_80%,transparent)]'
 
 const fadeIn =
   'data-[state=open]:animate-[fade-in_var(--ws-motion-duration-base)_var(--ws-motion-easing-out)]'
@@ -16,19 +41,19 @@ const fadeOut =
 
 export default {
   slots: {
-    content: 'bg-(--ws-overlay-bg-rest) divide-y-thin divide-border',
+    content: `${windowSurface} divide-y-thin divide-border`,
     header:
       'items-start gap-3 min-h-(--ws-size-tab-bar) px-(--ws-space-16) py-0 sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding) bg-bg',
     wrapper: 'flex-1 min-w-0 py-3',
-    body: 'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-overlay-window-padding)',
+    body: windowPadding,
     footer:
       'flex-wrap justify-end gap-(--ws-space-12) px-(--ws-space-16) py-(--ws-space-12) sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding)',
-    title: 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text',
-    description: 'font-sans text-body-sm text-text-secondary',
-    // A square of the small control, in the header's flow, not over it, and smaller than the
-    // bar, so its focus ring has room inside the window. Its box reaches into the header's
-    // padding, so its icon ends where the content does.
-    close: 'static shrink-0 size-(--ws-control-height-sm) mt-2 -me-2',
+    title: windowTitle,
+    description: windowDescription,
+    // In the header's flow, not over it, and smaller than the bar, so its focus ring has room
+    // inside the window. Its box reaches into the header's padding, so its icon ends where the
+    // content does.
+    close: `static ${windowClose} mt-2 -me-2`,
   },
   variants: {
     transition: {
@@ -40,12 +65,11 @@ export default {
     },
     fullscreen: {
       false: {
-        content:
-          'w-[calc(100vw-2rem)] max-w-[32rem] rounded-(--ws-overlay-window-radius) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none] overflow-hidden',
+        content: `w-[calc(100vw-2rem)] max-w-[32rem] rounded-(--ws-overlay-window-radius) border-(length:--ws-overlay-border-width) ${windowEdge} overflow-hidden`,
       },
     },
     overlay: {
-      true: { overlay: 'bg-[color-mix(in_srgb,var(--ws-color-bg)_80%,transparent)]' },
+      true: { overlay: dimmed },
     },
   },
 }

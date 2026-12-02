@@ -226,7 +226,7 @@ export const components = {
       },
     ],
   },
-  UDrawer: { family: 'overlay', today: 1, target: 2 },
+  UDrawer: { family: 'overlay', today: 2, target: 2 },
   UDropdownMenu: {
     family: 'overlay',
     today: 1,
