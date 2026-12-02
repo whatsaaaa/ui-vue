@@ -241,10 +241,10 @@ export const components = {
     ],
   },
   UModal: { family: 'overlay', today: 3, target: 3 },
-  UPopover: { family: 'overlay', today: 1, target: 3 },
-  USlideover: { family: 'overlay', today: 1, target: 3 },
-  UToast: { family: 'overlay', today: 1, target: 3 },
-  UTooltip: { family: 'overlay', today: 1, target: 3 },
+  UPopover: { family: 'overlay', today: 3, target: 3 },
+  USlideover: { family: 'overlay', today: 3, target: 3 },
+  UToast: { family: 'overlay', today: 3, target: 3 },
+  UTooltip: { family: 'overlay', today: 3, target: 3 },
 
   // layout
   UApp: {

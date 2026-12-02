@@ -1,3 +1,5 @@
+import { fadeIn, fadeOut, overlayPanel } from './shared.ts'
+
 /*
  * The design system's modal spec, specs/modal.spec.json. A modal is a window of the terminal
  * frame, a panel of the overlay, --ws-overlay-*: the surface in the field border's edge, which
@@ -8,7 +10,9 @@
  * The window's padding is the overlay's from 64rem up; below it, as the frame's paddings narrow
  * there too, it is --ws-space-16.
  *
- * The other windows of the overlay, the drawer's, take the parts they share with it from here.
+ * A slideover is the same window along a side of the screen, specs/slideover.spec.json: its
+ * theme takes the window's parts from here. The other windows of the overlay, the drawer's, take
+ * the parts they share with it from here too.
  */
 
 /** A window's surface. */
@@ -34,27 +38,31 @@ export const windowClose = 'shrink-0 size-(--ws-control-height-sm)'
 /** The page behind a window, dimmed in its own color. */
 export const dimmed = 'bg-[color-mix(in_srgb,var(--ws-color-bg)_80%,transparent)]'
 
-const fadeIn =
-  'data-[state=open]:animate-[fade-in_var(--ws-motion-duration-base)_var(--ws-motion-easing-out)]'
-const fadeOut =
-  'data-[state=closed]:animate-[fade-out_var(--ws-motion-duration-base)_var(--ws-motion-easing-in)]'
+/** The window's parts, which a modal and a slideover share, as Nuxt UI names their slots. */
+export const windowParts = {
+  content: `${windowSurface} divide-y-thin divide-border`,
+  header:
+    'items-start gap-3 min-h-(--ws-size-tab-bar) px-(--ws-space-16) py-0 sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding) bg-bg',
+  wrapper: 'flex-1 min-w-0 py-3',
+  body: windowPadding,
+  footer:
+    'flex-wrap justify-end gap-(--ws-space-12) px-(--ws-space-16) py-(--ws-space-12) sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding)',
+  title: windowTitle,
+  description: windowDescription,
+  // In the header's flow, not over it, and smaller than the bar, so its focus ring has room
+  // inside the window. Its box reaches into the header's padding, so its icon ends where the
+  // content does.
+  close: `static ${windowClose} mt-2 -me-2`,
+}
+
+/**
+ * The window's edge whole, on every side, and its corners, which clip what is inside them: a
+ * modal's and a slideover's.
+ */
+export const wholeWindowEdge = `${overlayPanel} rounded-(--ws-overlay-window-radius) overflow-hidden`
 
 export default {
-  slots: {
-    content: `${windowSurface} divide-y-thin divide-border`,
-    header:
-      'items-start gap-3 min-h-(--ws-size-tab-bar) px-(--ws-space-16) py-0 sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding) bg-bg',
-    wrapper: 'flex-1 min-w-0 py-3',
-    body: windowPadding,
-    footer:
-      'flex-wrap justify-end gap-(--ws-space-12) px-(--ws-space-16) py-(--ws-space-12) sm:px-(--ws-space-16) lg:px-(--ws-overlay-window-padding)',
-    title: windowTitle,
-    description: windowDescription,
-    // In the header's flow, not over it, and smaller than the bar, so its focus ring has room
-    // inside the window. Its box reaches into the header's padding, so its icon ends where the
-    // content does.
-    close: `static ${windowClose} mt-2 -me-2`,
-  },
+  slots: windowParts,
   variants: {
     transition: {
       true: {
@@ -65,7 +73,7 @@ export default {
     },
     fullscreen: {
       false: {
-        content: `w-[calc(100vw-2rem)] max-w-[32rem] rounded-(--ws-overlay-window-radius) border-(length:--ws-overlay-border-width) ${windowEdge} overflow-hidden`,
+        content: `w-[calc(100vw-2rem)] max-w-[32rem] ${wholeWindowEdge}`,
       },
     },
     overlay: {

@@ -250,8 +250,8 @@ async function overflows(page: Page): Promise<Finding[]> {
   })
 }
 
-/** A window over the page. The popover's example holds another open, in place. */
-const DIALOG = '[role=dialog]:not([inert] *)'
+/** A window over the page. */
+const DIALOG = '[role=dialog]'
 
 /** A menu of the editor, which opens in the editor's example. */
 const EDITOR_MENU = '[data-sample=UEditor] [role=listbox]'
@@ -264,14 +264,13 @@ async function typed(page: Page, text: string): Promise<void> {
 }
 
 /**
- * What opens over the page from an example, and is not on the page until then: how it opens,
- * the part of the page it then is, and how it closes, where Escape does not close it.
+ * What opens over the page from an example, and is not on the page until then: how it opens, and
+ * the part of the page it then is. Escape closes it.
  */
 interface Opening {
   name: string
   open: (page: Page) => Promise<void>
   opened: string
-  close?: (part: Locator) => Promise<void>
 }
 
 const openings: Opening[] = [
@@ -280,24 +279,6 @@ const openings: Opening[] = [
     open: (page) => page.getByTestId('open-UContextMenu').click({ button: 'right' }),
     // the dropdown menu's example holds another menu open, in place
     opened: '[role=menu]:not([inert] *)',
-  },
-  {
-    // the one that opens: the other is held open in place
-    name: 'UPopover',
-    open: (page) => page.getByTestId('open-UPopover').click(),
-    opened: DIALOG,
-  },
-  {
-    name: 'USlideover',
-    open: (page) => page.getByTestId('open-USlideover').click(),
-    opened: DIALOG,
-  },
-  {
-    name: 'UToast',
-    open: (page) => page.getByTestId('open-UToast').click(),
-    opened: 'ol[data-slot=viewport] > li',
-    // Escape closes a toast only while the toasts have the focus
-    close: (toast) => toast.getByRole('button', { name: 'Close' }).click(),
   },
   {
     name: 'UDashboardSearch',
@@ -336,9 +317,9 @@ async function opened(page: Page, { open, opened }: Opening): Promise<Locator> {
  * Closes one of them, and waits until it is gone. Escape is pressed again where the first did
  * not reach it: a menu takes the keyboard a moment after it shows.
  */
-async function closed(page: Page, part: Locator, { close }: Opening): Promise<void> {
+async function closed(page: Page, part: Locator): Promise<void> {
   await expect(async () => {
-    if (await part.count()) await (close ? close(part) : page.keyboard.press('Escape'))
+    if (await part.count()) await page.keyboard.press('Escape')
     await expect(part).toHaveCount(0, { timeout: 2_000 })
   }).toPass()
 }
@@ -421,7 +402,7 @@ for (const theme of ['dark', 'light'] as const) {
           ...(await contrast(page, { selector: '[data-level-opened]', where: opening.name })),
         )
         await part.evaluate((part) => delete part.dataset.levelOpened)
-        await closed(page, part, opening)
+        await closed(page, part)
       }
       expectKnown(findings, 'contrast', theme)
     })
@@ -432,7 +413,7 @@ for (const theme of ['dark', 'light'] as const) {
       const reports = reportsOf(page)
       await open(page, PAGE)
       for (const opening of openings) {
-        await closed(page, await opened(page, opening), opening)
+        await closed(page, await opened(page, opening))
       }
       expect(reports).toEqual([])
     })
@@ -465,23 +446,10 @@ for (const theme of ['dark', 'light'] as const) {
         const within = (finding: Finding) => ({ ...finding, where: opening.name })
         painted.push(...(await icons(part)).map(within))
         edged.push(...(await edges(part)).map(within))
-        await closed(page, part, opening)
+        await closed(page, part)
       }
       expectKnown(painted, 'forced-icon', theme)
       expectKnown(edged, 'forced-edge', theme)
-    })
-
-    test('a part with a ring keeps its edge while it has the focus itself', async ({ page }) => {
-      await openWithSystemColors(page, PAGE)
-      // a popover's window can have the focus itself, and Nuxt UI hides the outline the browser
-      // draws for it: the ring's outline stays
-      const popover = await opened(
-        page,
-        openings.find(({ name }) => name === 'UPopover')!,
-      )
-      await popover.focus()
-      await expect(popover).toBeFocused()
-      expect(await edges(popover)).toEqual([])
     })
 
     test('a control that is on is painted unlike one that is off, but the known ones', async ({

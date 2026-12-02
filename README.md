@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: nineteen core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-three core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
-Twelve things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
+Thirteen things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
 - **An amount in a table is set by its column.** Nuxt UI has no slot for an amount, so the theme cannot find one: give the column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`, which puts the amounts and their column's name at the end of the column, in figures of one width.
@@ -78,7 +78,8 @@ Twelve things Nuxt UI leaves to the app, which the gallery does and a page has t
 - **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
 - **A progress bar is named on itself.** An `aria-label` on a `UProgress` does not name it: Nuxt UI puts it on the bar's root, which has no role, and Reka UI names the element with the role progressbar by its percent, and an indeterminate bar not at all. Name it with `:get-value-label`, which Reka UI puts on that element, its percent staying its value in `aria-valuenow`: `<UProgress :model-value="null" :get-value-label="() => 'Loading the program'" />`.
 - **A progress bar's status is given in text too.** A status is never color alone, and in forced colors every fill is the selection color: a bar turned `color="error"` when an upload fails says so in words beside it as well, as the gallery names each color under its bar.
-- **An alert's icon and close button are the app's.** Nuxt UI draws an alert's icon only from `icon`, whatever its color, so pass each status its own, as the design system's alert spec names them: `circle-check` for success, `info`, `triangle-alert` for warning and `octagon-alert` for error. Its close button is named Close: name it Dismiss, `<UAlert color="error" icon="i-lucide-octagon-alert" title="The payment failed" :close="{ 'aria-label': 'Dismiss' }" />`; Nuxt UI's type of the prop leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `AlertSection.vue`.
+- **An alert's and a toast's icon and close button are the app's.** Nuxt UI draws their icon only from `icon`, whatever their color, so pass each status its own, as the design system's alert and toast specs name them: `circle-check` for success, `info`, `triangle-alert` for warning and `octagon-alert` for error. Their close button is named Close: name it Dismiss, `<UAlert color="error" icon="i-lucide-octagon-alert" title="The payment failed" :close="{ 'aria-label': 'Dismiss' }" />`, and `toast.add({ color: 'error', icon: 'i-lucide-octagon-alert', title: 'Payment failed', close: { 'aria-label': 'Dismiss' } })`; Nuxt UI's type of the prop leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `AlertSection.vue` and `ToastSection.vue`.
+- **A control a tooltip names is named on itself too.** Reka UI ties a tooltip to its trigger as its description, never as its name, so a button with an icon alone takes the tooltip's words as its own name as well: `<UTooltip text="Copy link"><UButton icon="i-lucide-copy" aria-label="Copy link" /></UTooltip>`.
 - **A stepper is named, and a done step says so.** Nuxt UI's steps are a group named progress: name it for what they are the steps of, `<UStepper :items="steps" aria-label="Registration steps" />`. The tick is a done step's only mark, so add the words, hidden on screen, after its title in the `#title` slot, as the gallery's `StepperSection.vue` does: `<span class="sr-only">, done</span>`.
 - **The key hints need the design system's keys head script.** `colorModeInitScript` is the theme's head script only. An app with a status line whose keys work, by `enableShortcuts` from `@whatsaaaa/design-system/shortcuts`, also inlines `keysInitScript` from the same module in the `<head>`, after the color mode's script: on Nuxt `script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }]`, on Vue from the Vite plugin that inlines the other. The design system's usage guide has the markup of the hints and of the keys switch.
 
@@ -126,7 +127,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 1             | 8             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 2             | 0             | 6             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
-| Overlay        | 8          | 1             | 1             | 6             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
+| Overlay        | 8          | 5             | 1             | 2             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 0             | 23            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
 | Dashboard      | 10         | 0             | 0             | 10            | 10                       | 0                    | 0                  | 0                 | 0                 | 10                |
@@ -137,7 +138,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 21            | 13            | 152           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 25            | 13            | 148           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -223,10 +224,10 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UDrawer`                   | Overlay        | 2     | 2         | Gallery              | Yes                                               |
 | `UDropdownMenu`             | Overlay        | 1     | 3         | Others               | No: forced-edge                                   |
 | `UModal`                    | Overlay        | 3     | 3         | Gallery              | Yes                                               |
-| `UPopover`                  | Overlay        | 1     | 3         | Others               | Yes                                               |
-| `USlideover`                | Overlay        | 1     | 3         | Others               | Yes                                               |
-| `UToast`                    | Overlay        | 1     | 3         | Others               | Yes                                               |
-| `UTooltip`                  | Overlay        | 1     | 3         | Others               | Yes                                               |
+| `UPopover`                  | Overlay        | 3     | 3         | Gallery              | Yes                                               |
+| `USlideover`                | Overlay        | 3     | 3         | Gallery              | Yes                                               |
+| `UToast`                    | Overlay        | 3     | 3         | Gallery              | Yes                                               |
+| `UTooltip`                  | Overlay        | 3     | 3         | Gallery              | Yes                                               |
 | `UApp`                      | Layout         | 1     | 1         | No: draws nothing    | Not checked: draws nothing                        |
 | `UContainer`                | Layout         | 1     | 2         | Others               | Yes                                               |
 | `UError`                    | Layout         | 1     | 2         | Others               | Yes                                               |

@@ -70,7 +70,7 @@
 
 /*
  * the list is as wide as its trigger: Reka's min-width of its content would widen the column. An
- * open menu, popover or tooltip on the page of the others, in OthersOpen, is in place too
+ * open menu on the page of the others, in OthersOpen, is in place too
  */
 :is(.gallery-open, .others-open) [data-reka-popper-content-wrapper] {
   position: static !important;
@@ -107,12 +107,20 @@
   grid-area: 2 / 1;
 }
 
-/* and as wide as its content, where its example leaves it more room than its trigger has */
-.others-open [data-reka-popper-content-wrapper] {
+/*
+ * and as wide as its content, where its example leaves it more room than its trigger has: a
+ * popover's panel and a tooltip's tip too, held open by GalleryOpen with the class
+ * gallery-open--modeless
+ */
+:is(.gallery-open--modeless, .others-open) [data-reka-popper-content-wrapper] {
   width: fit-content;
 }
 
-.gallery-open:has([role='dialog']) {
+/*
+ * a window, a modal's or a slideover's, which GalleryOpen holds itself: a popover's panel is a
+ * dialog too, inside the wrapper Reka places it with
+ */
+.gallery-open:has(> [role='dialog']) {
   padding: var(--ws-space-32) var(--ws-space-16);
 }
 
@@ -122,7 +130,7 @@
 }
 
 /* the window is as wide as the box allows, which is 2rem wider, as the screen would be */
-.gallery-open [role='dialog'] {
+.gallery-open > [role='dialog'] {
   position: relative;
   inset: auto;
   translate: none;
@@ -171,6 +179,39 @@
 }
 
 /*
+ * A slideover's window stands along a side of the box, a margin in from each of its edges, as it
+ * stands in from the screen's
+ */
+.gallery-open:has(> [role='dialog'][data-side]) {
+  padding: var(--ws-space-16);
+}
+
+.gallery-open > [role='dialog'][data-side='right'] {
+  margin-inline: auto 0;
+}
+
+.gallery-open > [role='dialog'][data-side='left'] {
+  margin-inline: 0 auto;
+}
+
+/*
+ * Toasts in place: a toaster of the example's own, its list in the example's flow and not at the
+ * edge of the screen, its toasts side by side as wide as a toaster's column at most, 24rem
+ */
+.gallery-toasts {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(0, 24rem));
+  align-items: start;
+  gap: var(--ws-space-12);
+  width: 100%;
+  height: auto;
+  inset: auto;
+  translate: none;
+  transform: none;
+}
+
+/*
  * The window: on a wide screen it fills the screen and its content scrolls inside it, on a
  * phone it grows with the content and the page scrolls. As on the website.
  */
@@ -214,18 +255,20 @@ body {
 /*
  * An open list or modal locks the page as it does in an app: Reka takes the pointer and the
  * scroll from the page while it is open. On a page with one held open, the window keeps both: it
- * takes the pointer back, and scrolls its content inside itself at every width.
+ * takes the pointer back, and scrolls its content inside itself at every width. A popover, a
+ * tooltip or a toast held open, which GalleryOpen marks gallery-open--modeless, leaves the page as
+ * it is.
  */
-body:has(.gallery-open) .window {
+body:has(.gallery-open:not(.gallery-open--modeless)) .window {
   pointer-events: auto;
 }
 
 @media (width < 64rem) {
-  body:has(.gallery-open) .window {
+  body:has(.gallery-open:not(.gallery-open--modeless)) .window {
     height: calc(100dvh - 2 * var(--ws-space-12));
   }
 
-  body:has(.gallery-open) .window__main {
+  body:has(.gallery-open:not(.gallery-open--modeless)) .window__main {
     overflow: auto;
   }
 }

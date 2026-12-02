@@ -42,7 +42,7 @@ const leads: Record<Family, string> = {
   form: 'The fields and controls of a form the package does not theme yet.',
   data: 'Lists, trees and timelines.',
   navigation: 'Where you are, and where you can go.',
-  overlay: 'What opens over the page: menus, popovers, panels and toasts.',
+  overlay: 'What opens over the page: menus and panels.',
   layout: "An app's shell: its header, footer and sidebar.",
   page: 'The blocks of a landing page, a blog, a changelog and a pricing page.',
   dashboard: 'The shell of a dashboard. Nuxt UI v5 plans to replace these.',

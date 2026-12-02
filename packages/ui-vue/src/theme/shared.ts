@@ -70,6 +70,25 @@ export const forcedIcon =
 export const transition = 'transition-colors motion-reduce:transition-none'
 
 /**
+ * A panel of the overlay, --ws-overlay-*: the surface in the overlay's edge, a border of the
+ * field border's color that reads at 3:1 on the panel and on the page, with no shadow and no
+ * ring. A modal's and a slideover's window, a popover, a tooltip and a toast each add their own
+ * radius and padding. The edge is a border, so forced colors keep it.
+ */
+export const overlayPanel =
+  'bg-(--ws-overlay-bg-rest) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]'
+
+/**
+ * A panel of the overlay coming in and going: a fade in the base duration, eased out as it comes
+ * and in as it goes. What also moves, a window that grows or a panel that slides, does so only for
+ * a reader who has not asked for less motion, and comes over these.
+ */
+export const fadeIn =
+  'data-[state=open]:animate-[fade-in_var(--ws-motion-duration-base)_var(--ws-motion-easing-out)]'
+export const fadeOut =
+  'data-[state=closed]:animate-[fade-out_var(--ws-motion-duration-base)_var(--ws-motion-easing-in)]'
+
+/**
  * Text on a solid fill. The fill of a status is its text color, which reads on the page in both
  * themes, so the page color reads on it: in the light theme every status fill is the text
  * color, and the word on it carries the status. For danger that is the brand fill and the text

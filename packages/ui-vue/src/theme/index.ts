@@ -19,6 +19,7 @@ import input from './input.ts'
 import kbd from './kbd.ts'
 import modal from './modal.ts'
 import pinInput from './pin-input.ts'
+import popover from './popover.ts'
 import progress from './progress.ts'
 import radioGroup from './radio-group.ts'
 import selectMenu from './select-menu.ts'
@@ -26,13 +27,16 @@ import select from './select.ts'
 import separator from './separator.ts'
 import { colors } from './shared.ts'
 import skeleton from './skeleton.ts'
+import slideover from './slideover.ts'
 import slider from './slider.ts'
 import stepper from './stepper.ts'
 import switchTheme from './switch.ts'
 import table from './table.ts'
 import tabs from './tabs.ts'
 import textarea from './textarea.ts'
+import toast from './toast.ts'
 import toggleGroup from './toggle-group.ts'
+import tooltip from './tooltip.ts'
 
 /*
  * The names the design system's Tailwind entry adds to Tailwind's. tailwind-merge, which Nuxt UI
@@ -148,17 +152,21 @@ export const ui = {
   kbd,
   modal,
   pinInput,
+  popover,
   progress,
   radioGroup,
   select,
   selectMenu,
   separator,
   skeleton,
+  slideover,
   slider,
   stepper,
   switch: switchTheme,
   table,
   tabs,
   textarea,
+  toast,
   toggleGroup,
+  tooltip,
 }
