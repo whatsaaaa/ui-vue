@@ -33,10 +33,12 @@ export default {
     // vaul draws the handle a little faded, and whole under the pointer: it is whole at rest
     handle: `bg-field-border! opacity-100! ${forcedEdge}`,
     container: `gap-(--ws-space-16) ${windowPadding}`,
+    header: 'items-start',
     title: windowTitle,
     description: windowDescription,
     footer: 'gap-(--ws-space-12)',
-    close: windowClose,
+    // centered on the title's line, as the modal's is, and its icon ends where the content does
+    close: `${windowClose} -mt-1 -me-2`,
   },
   variants: {
     inset: {
