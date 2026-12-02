@@ -345,7 +345,7 @@ One size: as wide as what it holds, and never wider than the screen less `--ws-s
 | ---- | --------------------------------------- |
 | tip  | Nuxt UI's defaults, without its `arrow` |
 
-One size: as wide as its words and keys, and at most 20rem. The keys follow the words on every screen, where Nuxt UI shows them from the large screen up, with no dot between the words and the keys. Nuxt UI's `arrow` keeps working outside the spec.
+One size: as wide as its words and keys, and at most 20rem, where the words wrap and Nuxt UI cuts them off. The keys follow the words on every screen, where Nuxt UI shows them from the large screen up, with no dot between the words and the keys. Nuxt UI's `arrow` keeps working outside the spec.
 
 **Parts:** every part is the slot of its name.
 
