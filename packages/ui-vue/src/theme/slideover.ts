@@ -34,6 +34,9 @@ export default {
       right: { content: 'max-w-[32rem] sm:max-w-[32rem]' },
       left: { content: 'max-w-[32rem] sm:max-w-[32rem]' },
     },
+    inset: {
+      true: { content: 'rounded-(--ws-overlay-window-radius)' },
+    },
     transition: {
       true: { overlay: `${fadeIn} ${fadeOut}` },
     },
