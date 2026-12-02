@@ -72,6 +72,7 @@ const dismiss = { 'aria-label': 'Dismiss' } as ToastProps['close']
             :description="example.description"
             :close="dismiss"
             :duration="0"
+            :open="true"
           />
         </UToaster>
       </GalleryOpen>
@@ -88,6 +89,7 @@ const dismiss = { 'aria-label': 'Dismiss' } as ToastProps['close']
             :actions="[{ label: 'Undo', color: 'neutral', variant: 'outline' }]"
             :close="dismiss"
             :duration="0"
+            :open="true"
           />
           <UToast
             icon="i-lucide-download"
@@ -96,6 +98,7 @@ const dismiss = { 'aria-label': 'Dismiss' } as ToastProps['close']
             :actions="[{ label: 'Download', color: 'neutral', variant: 'outline' }]"
             :close="dismiss"
             :duration="0"
+            :open="true"
           />
         </UToaster>
       </GalleryOpen>

@@ -56,7 +56,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A size is the `size` prop, `md` by default. A field's control takes its own `size`, or else that of the `UFormField` around it, where the gallery passes it.
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
-- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover or a tooltip open in place with `open` and `:portal="false"`, and its toasts in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
+- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover or a tooltip open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
 
 ## Button
 
@@ -414,7 +414,7 @@ One size. The icon is `icon`, the title `title`, the description `description`, 
 | danger  | `color="error"`                         |
 | neutral | `color="neutral"`, or Nuxt UI's default |
 
-One size, the toaster's column, 24rem wide at most. The icon is `icon`, the title `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary toast draws as the neutral kind. The buttons at the end, `orientation="horizontal"`, keep working. Nuxt UI's bar of the time left, `progress`, is not drawn, as the spec draws none. The gallery's toasts stay until they are dismissed, `:duration="0"`.
+One size, the toaster's column, 24rem wide at most. The icon is `icon`, the title `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary toast draws as the neutral kind. The buttons at the end, `orientation="horizontal"`, keep working. Nuxt UI's bar of the time left, `progress`, is not drawn, as the spec draws none. The gallery holds its toasts open, with `open` and `:duration="0"`.
 
 **Parts:** `bar` is `root::before`, a fill the theme draws inside the edge, along the toast's start. Every other part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button, as the alert's.
 
