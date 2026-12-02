@@ -3,9 +3,12 @@ import { type ByColor, forcedEdge, text } from './shared.ts'
 /*
  * A progress bar: the range's track and fill, which a slider shares, with no thumb. The track
  * is the border color, as decorative as a divider, and the fill up to the value carries it, the
- * interactive color in primary, the solid fill of a status in the others, each at 3:1 or more
- * on the track. Both are as tall as the range's track at each size, round at the ends. The
- * figure over the bar and the names of the steps are labels, in the mono face, the figure in the
+ * interactive color in primary and the system's status fill on a track in the others: the tip,
+ * note and warning fills in success, info and warning, the danger color in error and the text
+ * color in neutral. Each is at 3:1 or more on the track, and they differ from one another and
+ * from primary in both themes: a status's text color is the text color in the light theme, and
+ * the tip color the interactive color in both, so neither would. Both are as tall as the range's
+ * track at each size, round at the ends. The figure over the bar and the names of the steps are labels, in the mono face, the figure in the
  * secondary text and a step in its color. They read the component tier by name, --ws-range-*,
  * so a change of the tier reaches them.
  *
@@ -25,10 +28,10 @@ import { type ByColor, forcedEdge, text } from './shared.ts'
 /** The fill up to the value, in each color. */
 const fill: ByColor = {
   primary: 'bg-(--ws-range-fill-bg-rest)',
-  success: 'bg-tip-text',
-  info: 'bg-note-text',
-  warning: 'bg-warning-text',
-  error: 'bg-danger-text',
+  success: 'bg-tip-fill',
+  info: 'bg-note-fill',
+  warning: 'bg-warning-fill',
+  error: 'bg-danger',
   neutral: 'bg-text',
 }
 
