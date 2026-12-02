@@ -15,7 +15,7 @@ const named = (name: string) => () => name
   <GallerySection
     id="progress"
     title="UProgress"
-    lead="How much of a task is done: the range's track in the border color, which a slider shares, and the fill up to the value in the interactive color, as tall as the track at each size and round at its ends. In the light theme the system gives every status the text color, so the colors other than primary draw alike there, where the dark theme tells them apart: a status is given in text too, as each color's name is here. The system has five sizes, so Nuxt UI's 2xs draws as xs and its 2xl as xl. The figure over the bar and the names of its steps are labels in the mono face. In forced colors the track is the page color with an edge in the text color, and the fill the selection color. With less motion asked for, the fill moves to a new value at once, and an indeterminate one fades in place."
+    lead="How much of a task is done: the range's track in the border color, which a slider shares, and the fill up to the value in the interactive color, or in a status's fill on a track, each at 3:1 or more on it and apart from the others in both themes, as tall as the track at each size and round at its ends. A status is given in text too, as each color's name is here. The system has five sizes, so Nuxt UI's 2xs draws as xs and its 2xl as xl. The figure over the bar and the names of its steps are labels in the mono face. In forced colors the track is the page color with an edge in the text color, and the fill the selection color. With less motion asked for, the fill moves to a new value at once, and an indeterminate one fades in place."
   >
     <GalleryRow label="states">
       <GalleryItem caption="value">
