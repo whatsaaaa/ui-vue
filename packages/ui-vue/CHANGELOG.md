@@ -1,5 +1,22 @@
 # @whatsaaaa/ui-vue
 
+## 0.5.0
+
+### Minor Changes
+
+- [#80](https://github.com/whatsaaaa/ui-vue/pull/80) [`eac495c`](https://github.com/whatsaaaa/ui-vue/commit/eac495c49ae5fe925515794f890aa664ed77fec5) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The drawer is restyled on the design system's tiers, at level 2. The package now follows `@whatsaaaa/design-system` 1.6.0, the release whose overlay specs and tokens its overlays are restyled on, and takes it as its peer, `^1.6.0`, as a release of the package works with one tested minor of the design system.
+
+  The drawer is a window of the overlay, `overlay.window`, as the modal's and the slideover's are: the surface, `overlay.bg.rest`, with no ring and no shadow. Its edge is a border in the overlay's edge color, `overlay.border.rest`, which reads at 3:1, on the sides that face the page: the one across from the screen's edge it comes from, or all four when it is inset. Its corners there have the window's radius, `overlay.window.radius`, and its content has the window's padding. Its title is the modal's minor heading in mono and its description the body's small text in the secondary color. Its handle is a bar in the edge's color, `overlay.border.rest`, at full strength. The page behind it is dimmed in its own color, as the modal's is. For a reader who asks for less motion, it no longer slides in and out but fades where it stands. In forced colors its edge stays a border, and its handle has an edge in the text color.
+
+- [`a6fca0b`](https://github.com/whatsaaaa/ui-vue/commit/a6fca0b65e203c338044a8655fde6e58c3a33a8b) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UPopover`, `UTooltip`, `USlideover` and `UToast` follow their specs in `@whatsaaaa/design-system` 1.6.0 and reach level 3. Each is a panel of the overlay: the surface in the overlay's edge on every side, a border that reads at 3:1 on the panel and on the page and that forced colors keep, with no shadow and no ring.
+
+  - A popover is a panel beside the control that opened it, with a card's corners and `--ws-space-16` of room around what it holds, which an app's content no longer adds itself. It is never wider than the screen less `--ws-space-16` on each side. It fades in, and slides a little away from its trigger unless the reader asks for less motion.
+  - A tooltip is a small tip with a tag's corners, its words in the small label face and the text color, at most 20rem wide, where they wrap and Nuxt UI cuts them off, and the keys of a shortcut after them as key caps, on every screen, with no dot between. It fades in at the fast duration, and nothing moves.
+  - A slideover is the modal's window along a side of the screen, with its header bar, body and footer, over the page dimmed in its own color. It stands `--ws-space-16` in from the screen's edges, `inset` or not, at most 32rem wide. It slides in from its side at the slow duration, or only fades for a reader who asks for less motion.
+  - A toast is an alert on a panel of the overlay: a bar of its status color at its start inside the edge, an icon and a title in the color of its status, the alert's corners and room, and the alert's close button. Its kinds are the alert's, but the outline: Nuxt UI's `error` color is the danger kind, and its default color, primary, draws as the neutral kind. Nuxt UI's bar of the time left is not drawn, as the spec draws none. In forced colors the status bar goes, and each kind keeps its icon and its title.
+
+  Pass each status toast its own icon and name its close button Dismiss, as for an alert, and name a button a tooltip names with the tooltip's words, as the README says. What Nuxt UI and Reka UI still do otherwise, such as a popover being named by its trigger and a toast coming in Nuxt UI's toaster's own motion, is recorded in `docs/specs.md`.
+
 ## 0.4.1
 
 ### Patch Changes
