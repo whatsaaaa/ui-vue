@@ -495,6 +495,56 @@ for (const forcedColors of ['none', 'active'] as const) {
   test.describe(`forced colors: ${forcedColors}`, () => {
     test.use({ forcedColors })
 
+    test("a card's and an empty state's variants take the same room for their edge, drawn or not, so their content stays in place and the empty states are one height; a soft card takes none across, so its lines reach its sides", async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        playground(testInfo) !== 'nuxt',
+        'The cards and the empty states are in the gallery',
+      )
+      await open(page)
+      for (const [kind, panels] of [
+        ['card', page.locator('#card .grid > *')],
+        [
+          'empty state',
+          page
+            .locator('#empty h3', { hasText: /^variants$/ })
+            .locator('xpath=..')
+            .locator('figure > :first-child'),
+        ],
+      ] as const) {
+        const found = await panels.evaluateAll((panels) =>
+          panels.map((panel) => {
+            const round = (pixels: number) => Math.round(pixels * 100) / 100
+            const box = panel.getBoundingClientRect()
+            const content = panel.firstElementChild!.getBoundingClientRect()
+            return {
+              soft: panel.textContent!.includes('The soft variant.'),
+              // where the content starts, and the room the edge takes across and down the panel
+              top: round(content.top - box.top),
+              across: round(box.width - panel.clientWidth),
+              down: round(box.height - panel.clientHeight),
+              height: round(box.height),
+            }
+          }),
+        )
+        // outline, subtle, soft and solid, and the empty state's naked
+        expect(found.length, kind).toBe(kind === 'card' ? 4 : 5)
+        const [outline] = found
+        for (const panel of found) {
+          expect(panel.top, kind).toBe(outline!.top)
+          // the soft card's lines between its parts reach the sides of its fill, so it has an edge
+          // across only in forced colors, where every card is outlined all round
+          const soft = kind === 'card' && panel.soft && forcedColors === 'none'
+          expect(panel.across, kind).toBe(soft ? 0 : outline!.across)
+          expect(panel.down, kind).toBe(outline!.down)
+          // the cards are in a grid, which stretches each to its row; the empty states, whose
+          // content is the same, are as tall as their content makes them
+          if (kind === 'empty state') expect(panel.height, kind).toBe(outline!.height)
+        }
+      }
+    })
+
     test('where two controls of a field group meet, their edges lie over each other as one line, at every size', async ({
       page,
     }, testInfo) => {

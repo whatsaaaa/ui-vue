@@ -535,14 +535,20 @@ for (const colorScheme of ['dark', 'light'] as const) {
       const findings = await page.evaluate(() => {
         const findings: string[] = []
         const text = (near: Element) => window.systemColor(near, 'CanvasText')
-        const panels = [
+        const naked = (panel: Element) =>
+          panel.closest('figure')?.querySelector('figcaption')?.textContent?.trim() === 'naked'
+        const all = [
           ...document.querySelectorAll<HTMLElement>(
             '#banner .banner, #skeleton [aria-busy=true], #empty [data-slot=root]',
           ),
-        ].filter(
-          (panel) =>
-            panel.closest('figure')?.querySelector('figcaption')?.textContent?.trim() !== 'naked',
-        )
+        ]
+        const panels = all.filter((panel) => !naked(panel))
+        // the naked one's border, which keeps it the others' height, is in the page color
+        const nakedOnes = all.filter(naked)
+        if (nakedOnes.length !== 1) findings.push(`${nakedOnes.length} naked empty states`)
+        for (const panel of nakedOnes)
+          if (window.hasBorder(panel) || getComputedStyle(panel).outlineStyle !== 'none')
+            findings.push(`the naked empty state has an edge: ${getComputedStyle(panel).border}`)
         for (const kind of ['#banner', '#skeleton', '#empty'])
           if (!panels.some((panel) => panel.closest(kind))) findings.push(`no panel in ${kind}`)
         for (const panel of panels) {

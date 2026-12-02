@@ -7,6 +7,12 @@ import { forcedEdge } from './shared.ts'
  * other variants keep working on the roles, outside the spec.
  *
  * The edge is a border, not Nuxt UI's ring, so that forced colors keep it, the subtle card's too.
+ * The soft and solid cards, which draw none, have one of the same width in no color: a border
+ * takes room where a ring did not, and without it they would be shorter than the others and their
+ * content a pixel off theirs. The soft card's is on its top and bottom only, so that its lines
+ * between its parts reach the edge of its fill; across, its content sits a pixel nearer its sides
+ * than an outlined card's, which is accepted. In forced colors every card is outlined all round.
+ *
  * The lines between the parts are a divider, which draws one under every part but the last, so
  * the body's line takes its color whether a footer follows it or not.
  *
@@ -29,7 +35,7 @@ export default {
   variants: {
     variant: {
       solid: {
-        root: 'bg-text text-bg',
+        root: 'bg-text text-bg border-(length:--ws-border-width-thin) border-transparent',
         title: 'text-bg',
         description: 'text-bg',
       },
@@ -37,7 +43,7 @@ export default {
         root: 'bg-surface text-text border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none] rounded-lg divide-y-thin divide-border',
       },
       soft: {
-        root: 'bg-raised divide-y-thin divide-border',
+        root: 'bg-raised border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border',
       },
       subtle: {
         root: 'bg-raised border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none] divide-y-thin divide-border',
