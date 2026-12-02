@@ -8,9 +8,9 @@ import { type ByColor, forcedEdge, text } from './shared.ts'
  * color in neutral. Each is at 3:1 or more on the track, and they differ from one another and
  * from primary in both themes: a status's text color is the text color in the light theme, and
  * the tip color the interactive color in both, so neither would. Both are as tall as the range's
- * track at each size, round at the ends. The figure over the bar and the names of the steps are labels, in the mono face, the figure in the
- * secondary text and a step in its color. They read the component tier by name, --ws-range-*,
- * so a change of the tier reaches them.
+ * track at each size, round at the ends. The figure over the bar and the names of the steps are
+ * labels, in the mono face, the figure in the secondary text and a step in its color. They read
+ * the component tier by name, --ws-range-*, so a change of the tier reaches them.
  *
  * Forced colors paint every background in the page color, so the fill would be gone. The track
  * is the page, Canvas, with an edge in the text color, CanvasText, and the fill is in Highlight,
