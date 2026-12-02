@@ -1,5 +1,13 @@
 # @whatsaaaa/ui-vue
 
+## 0.4.1
+
+### Patch Changes
+
+- [#78](https://github.com/whatsaaaa/ui-vue/pull/78) [`6c6fad4`](https://github.com/whatsaaaa/ui-vue/commit/6c6fad4d139527ca1f627ab0b320e9cd40f61b6c) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - A `UCard` and a `UEmpty` keep one height whatever their variant. The outline and subtle variants draw their edge as a 1 px border, which takes room where Nuxt UI's ring did not, so the soft and solid variants, and the empty state's naked one, were 2 px shorter and their content sat 1 px off. They now have a border of the same width in no color. The soft card's is on its top and bottom only, so its lines between its parts reach the edge of its fill. In forced colors every card and the solid and soft empty states keep their edge in the text color, and the naked empty state still shows none: its border is in the page color, `Canvas`.
+
+- [#77](https://github.com/whatsaaaa/ui-vue/pull/77) [`887deee`](https://github.com/whatsaaaa/ui-vue/commit/887deee1620696ad07db627df085c50ba9dfd06f) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The progress bar's status colors take the design system's status fills on a track, from `@whatsaaaa/design-system` 1.5.0: `success` is `color.tip-fill`, `info` `color.note-fill`, `warning` `color.warning-fill`, `error` `color.danger` and `neutral` `color.text`, each at 3:1 or more on the track. They differ from one another and from `primary` in both themes, where in the light theme they all drew in the text color, and in the dark theme `success` drew in the interactive color, as `primary` does. A toast's countdown, which Nuxt UI draws with the progress bar, takes its toast's fill the same way. In forced colors every fill stays the selection color, so a status is still given in text too.
+
 ## 0.4.0
 
 ### Minor Changes
