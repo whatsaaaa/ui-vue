@@ -1,14 +1,22 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { open, playground } from './pages.ts'
 
 /*
  * Motion runs on the design system's tokens, and only for a reader who has not asked for less:
- * colors change at once, and a list that opens fades in place instead of growing.
+ * colors change at once, and a list that opens fades in place instead of growing, as a popover
+ * and a slideover do instead of sliding.
  */
 
 /** A CSS time in milliseconds: the browser can write 120ms as 0.12s. */
 const milliseconds = (time: string) =>
   time.trim().endsWith('ms') ? parseFloat(time) : parseFloat(time) * 1000
+
+/** A motion token of the design system, as the page has it: duration-base is 160ms. */
+const token = (page: Page, name: string) =>
+  page.evaluate(
+    (name) => getComputedStyle(document.documentElement).getPropertyValue(`--ws-motion-${name}`),
+    name,
+  )
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test.describe(`motion: ${reducedMotion}`, () => {
@@ -123,6 +131,68 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         return getComputedStyle(content).animationName
       })
       expect(animation).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
+    })
+
+    test('a popover fades in at the base duration, and slides away from its trigger only with motion', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The popover is in the gallery')
+      await open(page)
+      await page.getByRole('button', { name: 'Rename' }).click()
+      // Reka names the popover by its trigger
+      const popover = page.getByRole('dialog', { name: 'Rename' })
+      await expect(popover).toBeVisible()
+      const motion = await popover.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { name: style.animationName, duration: style.animationDuration }
+      })
+      expect(motion.name).toBe(
+        reducedMotion === 'reduce' ? 'fade-in' : 'slide-in-from-top-and-fade',
+      )
+      expect(milliseconds(motion.duration)).toBe(milliseconds(await token(page, 'duration-base')))
+    })
+
+    test('a tooltip fades in at the fast duration, and nothing moves, with motion or without', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tooltips are in the gallery')
+      await open(page)
+      await page.getByRole('button', { name: 'Copy link' }).hover()
+      const tip = page.locator('[data-slot=content][data-state=delayed-open]')
+      await expect(tip).toBeVisible()
+      const motion = await tip.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { name: style.animationName, duration: style.animationDuration }
+      })
+      expect(motion.name).toBe('fade-in')
+      expect(milliseconds(motion.duration)).toBe(milliseconds(await token(page, 'duration-fast')))
+    })
+
+    test('a slideover slides in from its side at the slow duration, or only fades, over its page fading in', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The slideover is in the gallery')
+      await open(page)
+      await page.getByRole('button', { name: 'Edit all fields' }).click()
+      const slideover = page.getByRole('dialog', { name: 'Edit registration' })
+      await expect(slideover).toBeVisible()
+      const motion = await slideover.evaluate((element) => {
+        const window = getComputedStyle(element)
+        const overlay = getComputedStyle(element.previousElementSibling!)
+        return {
+          window: window.animationName,
+          windowDuration: window.animationDuration,
+          overlay: overlay.animationName,
+          overlayDuration: overlay.animationDuration,
+        }
+      })
+      const slow = milliseconds(await token(page, 'duration-slow'))
+      expect(motion.window).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'slide-in-from-right')
+      expect(motion.overlay).toBe('fade-in')
+      expect([motion.windowDuration, motion.overlayDuration].map(milliseconds)).toEqual([
+        slow,
+        slow,
+      ])
     })
   })
 }

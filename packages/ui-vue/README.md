@@ -2,7 +2,7 @@
 
 # @whatsaaaa/ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: nineteen core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-three core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
 
 ## Install
 

@@ -24,6 +24,10 @@ const sections = [
   { id: 'card', label: 'UCard' },
   { id: 'modal', label: 'UModal' },
   { id: 'drawer', label: 'UDrawer' },
+  { id: 'slideover', label: 'USlideover' },
+  { id: 'popover', label: 'UPopover' },
+  { id: 'tooltip', label: 'UTooltip' },
+  { id: 'toast', label: 'UToast' },
   { id: 'table', label: 'UTable' },
   { id: 'tabs', label: 'UTabs' },
   { id: 'stepper', label: 'UStepper' },
@@ -76,6 +80,10 @@ const sections = [
     <SectionsCardSection />
     <SectionsModalSection />
     <SectionsDrawerSection />
+    <SectionsSlideoverSection />
+    <SectionsPopoverSection />
+    <SectionsTooltipSection />
+    <SectionsToastSection />
     <SectionsTableSection />
     <SectionsTabsSection />
     <SectionsStepperSection />

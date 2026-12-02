@@ -863,5 +863,124 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(await edges(drawers)).toEqual([])
       expect(await icons(drawers)).toEqual([])
     })
+
+    // The parity helper takes an outline for an edge, where these specs keep a border, and reads
+    // no key cap of a tooltip, no fill, no icon drawn as a mask and no focus ring.
+    test('a tooltip, a toast and a popover that opens keep their edges as borders, and a toast its kind without its color', async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        playground(testInfo) !== 'nuxt',
+        'The popovers, tooltips and toasts are in the gallery',
+      )
+      await openWithSystemColors(page)
+      await settle(page)
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const system = (near: Element, name: string) => window.systemColor(near, name)
+        const border = (what: string, element: Element | null) => {
+          if (!element) findings.push(`${what}: not drawn`)
+          else if (!window.hasBorder(element)) {
+            const style = getComputedStyle(element)
+            findings.push(
+              `${what}: the edge is ${style.borderWidth} ${style.borderStyle} ${style.borderColor}`,
+            )
+          }
+        }
+
+        // a tooltip's tip, and each key cap in it, which keeps its own edge
+        const tip = document.querySelector('[data-spec="tooltip.tip.open"] [data-slot=content]')
+        border('tooltip', tip)
+        const caps = [...(tip?.querySelectorAll('kbd') ?? [])]
+        if (caps.length === 0) findings.push('tooltip: no key cap')
+        for (const cap of caps) border(`tooltip's key cap ${cap.textContent}`, cap)
+
+        // each kind of toast in its edge, its bar gone with its fill, and its kind in an icon of
+        // its own and in its title, both in the text color: a mask by its fill, an SVG by its color
+        const images = new Map<string, string>()
+        for (const kind of ['success', 'info', 'warning', 'danger', 'neutral']) {
+          const toast = document.querySelector(`[data-spec="toast.${kind}.open"]`)
+          border(`toast ${kind}`, toast)
+          if (!toast) continue
+          const bar = getComputedStyle(toast, '::before')
+          if (
+            bar.content !== 'none' &&
+            ![system(toast, 'Canvas'), 'rgba(0, 0, 0, 0)'].includes(bar.backgroundColor)
+          )
+            findings.push(`toast ${kind}: the bar is ${bar.backgroundColor}`)
+          const title = toast.querySelector('[data-slot=title]')
+          if (!title) findings.push(`toast ${kind}: no title`)
+          else if (getComputedStyle(title).color !== system(title, 'CanvasText'))
+            findings.push(`toast ${kind}: the title is ${getComputedStyle(title).color}`)
+          const icon = toast.querySelector<HTMLElement>('[data-slot=icon]')
+          if (!icon) {
+            findings.push(`toast ${kind}: no icon`)
+            continue
+          }
+          const style = getComputedStyle(icon)
+          const painted = icon instanceof SVGElement ? style.color : style.backgroundColor
+          if (painted !== system(icon, 'CanvasText'))
+            findings.push(`toast ${kind}: the icon is ${painted}`)
+          if (kind !== 'neutral') images.set(kind, style.maskImage)
+        }
+        if (new Set(images.values()).size !== images.size)
+          findings.push(`the status kinds share an icon: ${[...images.keys()].join(', ')}`)
+        return findings
+      })
+      expect(findings).toEqual([])
+
+      // a popover that opens keeps its edge while the focus is on it, which Nuxt UI hides the
+      // browser's outline of, and the field in it keeps its own
+      await page.getByRole('button', { name: 'Rename' }).click()
+      // Reka names the popover by its trigger
+      const popover = page.getByRole('dialog', { name: 'Rename' })
+      await expect(popover).toBeVisible()
+      await popover.focus()
+      await expect(popover).toBeFocused()
+      await settle(page)
+      expect(await popover.evaluate((element) => window.hasBorder(element))).toBe(true)
+      expect(await fieldEdges(popover)).toEqual([])
+    })
+
+    test("a popover's panel, a slideover's window and its header's line are borders, and its close button keeps its focus ring", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The popover and the slideover are in the gallery')
+      await openWithSystemColors(page, '/open')
+      const panel = page.locator('[data-spec="popover.panel.open"] [data-slot=content]')
+      expect(await panel.evaluate((element) => window.hasBorder(element))).toBe(true)
+      const slideover = page.locator('[data-spec="slideover.window.open"] [role=dialog]')
+      // the close button with the focus, as the gallery draws it: the window held open takes none
+      await slideover
+        .locator('[data-slot=close]')
+        .evaluate((close) => close.classList.add('demo-focus'))
+      await settle(page)
+      const findings = await slideover.evaluate((dialog) => {
+        const findings: string[] = []
+        if (!window.hasBorder(dialog)) findings.push('the window has no border')
+        const header = dialog.querySelector('[data-slot=header]')!
+        const line = getComputedStyle(header)
+        if (
+          parseFloat(line.borderBottomWidth) < 1 ||
+          line.borderBottomStyle !== 'solid' ||
+          line.borderBottomColor === window.systemColor(header, 'Canvas')
+        )
+          findings.push(
+            `the header's line is ${line.borderBottomWidth} ${line.borderBottomStyle} ${line.borderBottomColor}`,
+          )
+        const close = dialog.querySelector('[data-slot=close]')!
+        const ring = getComputedStyle(close)
+        if (
+          parseFloat(ring.outlineWidth) < 1 ||
+          ring.outlineStyle !== 'solid' ||
+          ring.outlineColor === window.systemColor(close, 'Canvas')
+        )
+          findings.push(
+            `the close button's focus ring is ${ring.outlineWidth} ${ring.outlineStyle} ${ring.outlineColor}`,
+          )
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
   })
 }

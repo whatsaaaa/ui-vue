@@ -45,6 +45,8 @@ export const parts = {
   },
   // the key cap, which Nuxt UI marks with no slot: the gallery gives it root
   kbd: {},
+  // the panel is the slot of its name, as every part of the tooltip and the slideover is
+  popover: {},
   'radio-group': {
     required: 'legend::after',
     control: 'base',
@@ -73,6 +75,8 @@ export const parts = {
     search: 'input',
     'search-icon': 'input leadingIcon',
   },
+  // the window, its header, body and footer, and the page behind it, as the modal's
+  slideover: {},
   // the row of steps, inside Nuxt UI's root, which also holds the content under them, and the
   // tick of a done step, which the theme draws before its circle's number
   stepper: { root: 'header', icon: 'indicator::before' },
@@ -83,6 +87,8 @@ export const parts = {
   // a row and a cell of the body, not of the head, and the loading bar under the head
   table: { tr: 'tbody tr', td: 'tbody td', 'loading-bar': 'thead::after' },
   tabs: { 'leading-icon': 'leadingIcon' },
+  // the bar at the start, which the theme draws before the toast's content, inside its edge
+  toast: { bar: 'root::before' },
   // a toggle is a button, with the button's leading icon
   'toggle-group': { 'leading-icon': 'leadingIcon' },
   textarea: {
@@ -91,4 +97,5 @@ export const parts = {
     required: 'label::after',
     'error-icon': 'error::before',
   },
+  tooltip: {},
 } satisfies Record<string, Record<string, string>>

@@ -7,7 +7,7 @@ How ui-vue meets each component spec of the [Whatsaaaa design system](https://gi
 - **Deviations**: where ui-vue does not meet the spec yet, and where that shows in this repository.
 - **Parity**: whether the gallery passes the parity test, `tests/browser/spec.spec.ts`, and against which versions.
 
-Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [badge](#badge), [alert](#alert), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs) and [stepper](#stepper).
+Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [slideover](#slideover), [popover](#popover), [tooltip](#tooltip), [badge](#badge), [alert](#alert), [toast](#toast), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs) and [stepper](#stepper).
 
 ## Parity
 
@@ -30,8 +30,12 @@ Last checked on 2026-12-02, against `@whatsaaaa/design-system` 1.6.0 and `@nuxt/
 | [toggle-group](#toggle-group)     | `UToggleGroup`               | Passes | 2          |
 | [slider](#slider)                 | `USlider`                    | Passes | 2          |
 | [modal](#modal)                   | `UModal`                     | Passes | 1          |
+| [slideover](#slideover)           | `USlideover`                 | Passes | 2          |
+| [popover](#popover)               | `UPopover`                   | Passes | 2          |
+| [tooltip](#tooltip)               | `UTooltip`                   | Passes | 1          |
 | [badge](#badge)                   | `UBadge`                     | Passes | None       |
 | [alert](#alert)                   | `UAlert`                     | Passes | 3          |
+| [toast](#toast)                   | `UToast`, `UToaster`         | Passes | 5          |
 | [kbd](#kbd)                       | `UKbd`                       | Passes | 1          |
 | [card](#card)                     | `UCard`                      | Passes | 1          |
 | [table](#table)                   | `UTable`                     | Passes | 2          |
@@ -52,7 +56,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A size is the `size` prop, `md` by default. A field's control takes its own `size`, or else that of the `UFormField` around it, where the gallery passes it.
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
-- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list or a modal open in place with `open` and `:portal="false"`. An app needs neither.
+- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover or a tooltip open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
 
 ## Button
 
@@ -295,6 +299,62 @@ One size. The title is `title`, the description `description`, and the body and 
 
 **Parity:** passes.
 
+## Slideover
+
+`USlideover`, the modal's window along a side of the screen: its theme takes the modal's window, its parts, its edge and its dimmed page, from the modal's.
+
+| Kind   | Props                                                                    |
+| ------ | ------------------------------------------------------------------------ |
+| window | Nuxt UI's defaults, `side="right"`, with its `overlay`; or `side="left"` |
+
+One size. The title is `title`, the description `description`, and the body and the footer are the `#body` and `#footer` slots. The close button is Nuxt UI's, named Close, with Lucide's `x`. The window stands `--ws-space-16` in from the screen's edges whether Nuxt UI's `inset` is set or not, so its edge is whole and its four corners round. `side="top"` and `side="bottom"`, a sheet the spec leaves to a drawer, keep working outside the spec, as the same window across the screen.
+
+**Parts:** every part is the slot of its name.
+
+**Deviations:**
+
+- The window has no `aria-modal`, as the modal's has none: Reka UI sets no `aria-modal` on a dialog. Not recorded elsewhere in this repository yet.
+- When it opens, the focus goes to the close button, the first control in it, where the spec's goes to the first field of a task: Reka UI moves the focus to the first control in the window, and Nuxt UI draws the close button in the header, before the body. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Popover
+
+`UPopover`, opened by its trigger, the control in its default slot, with what it holds in the `#content` slot.
+
+| Kind  | Props                                                   |
+| ----- | ------------------------------------------------------- |
+| panel | Nuxt UI's defaults: `mode="click"`, without its `arrow` |
+
+One size: as wide as what it holds, and never wider than the screen less `--ws-space-16` on each side. The theme draws the room around what it holds, which an app's content does not add again. Nuxt UI's `arrow` and `mode="hover"`, a popover the pointer resting on its trigger opens, keep working outside the spec, which draws no arrow and opens a popover only from its trigger.
+
+**Parts:** `content` is the slot of its name.
+
+**Deviations:**
+
+- A popover is named by its trigger, where the spec's popover that holds controls is named by its heading or by `aria-label`: Reka UI gives the panel `aria-labelledby` with its trigger's id, over the one an app passes, so name the trigger for what the popover holds. Not recorded elsewhere in this repository yet.
+- When it opens, the focus moves into it, to its first control, or to the panel itself where it holds none, where the spec's stays on its trigger unless the reader opened it to use its controls: Reka UI focuses what it holds as it opens. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Tooltip
+
+`UTooltip`, around its trigger: its words are `text` and the keys of the control's shortcut `kbds`, each a key cap as `UKbd` draws it.
+
+| Kind | Props                                   |
+| ---- | --------------------------------------- |
+| tip  | Nuxt UI's defaults, without its `arrow` |
+
+One size: as wide as its words and keys, and at most 20rem, where the words wrap and Nuxt UI cuts them off. The keys follow the words on every screen, where Nuxt UI shows them from the large screen up, with no dot between the words and the keys. Nuxt UI's `arrow` keeps working outside the spec.
+
+**Parts:** every part is the slot of its name.
+
+**Deviations:**
+
+- The tip describes its trigger and never names it, where the spec's names a trigger that has no words of its own, such as a button with an icon alone: Reka UI ties the two by `aria-describedby` alone. The gallery names such a button with `aria-label`, in the tip's words. Shows in the README, under the things Nuxt UI leaves to the app.
+
+**Parity:** passes.
+
 ## Badge
 
 `UBadge`. The tag is the soft variant, which ui-vue makes the badge's default:
@@ -339,6 +399,32 @@ One size. The icon is `icon`, the title `title`, the description `description`, 
 - A status kind draws its icon only where the app passes it: Nuxt UI draws an alert's icon from `icon` alone, whatever its color, where the spec's status kinds each have their own, Lucide's `circle-check`, `info`, `triangle-alert` and `octagon-alert`. The gallery passes them. Shows in the README, under the things Nuxt UI leaves to the app.
 - The close button is named Close unless the app names it, where the spec's is named Dismiss: the gallery passes `:close="{ 'aria-label': 'Dismiss' }"`. Shows in the README, under the things Nuxt UI leaves to the app.
 - Once the alert is dismissed, the focus is not moved to what came after it. Nuxt UI's close button emits `update:open` and leaves the alert, and the focus, to the app; an app that takes the alert out of the page with it puts the focus where the spec says. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Toast
+
+`UToast`, an alert on a panel of the overlay: its theme takes the alert's message, its icon, title, description, buttons and close button, from the alert's. An app adds a toast with `useToast().add()`, and Nuxt UI's `UToaster`, which `UApp` holds, stacks the toasts at the edge of the screen.
+
+| Kind    | Props                                   |
+| ------- | --------------------------------------- |
+| success | `color="success"`                       |
+| info    | `color="info"`                          |
+| warning | `color="warning"`                       |
+| danger  | `color="error"`                         |
+| neutral | `color="neutral"`, or Nuxt UI's default |
+
+One size, the toaster's column, 24rem wide at most. The icon is `icon`, the title `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary toast draws as the neutral kind. The buttons at the end, `orientation="horizontal"`, keep working. Nuxt UI's bar of the time left, `progress`, is not drawn, as the spec draws none. The gallery holds its toasts open, with `open` and `:duration="0"`.
+
+**Parts:** `bar` is `root::before`, a fill the theme draws inside the edge, along the toast's start. Every other part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button, as the alert's.
+
+**Deviations:**
+
+- A status kind draws its icon only where the app passes it, and the close button is named Close unless the app names it Dismiss, as an alert's: the gallery passes both. Shows in the README, under the things Nuxt UI leaves to the app.
+- Every toast is read out as an alert, where the spec's success, info and neutral toasts are a status: Reka UI reads each one out from an element with the role `alert`, at once for a toast of Nuxt UI's default `type`, `foreground`, and once the screen reader has finished what it is reading for one of `type: 'background'`, which an app passes a toast that is not urgent. Not recorded elsewhere in this repository yet.
+- A toast takes the focus itself, where the spec's takes none: Reka UI gives it `tabindex="0"`, as a stop of the Tab key before its buttons. Not recorded elsewhere in this repository yet.
+- Once a toast the focus was in goes, the focus moves to the list of toasts, where the spec's moves it to the control that had it before or to the next toast: Reka UI focuses its viewport. Not recorded elsewhere in this repository yet.
+- A toast comes and goes as Nuxt UI's toaster moves it, in its 200 ms with its own easing, not in the spec's `motion.duration.base` with `motion.easing.out` and `motion.easing.in`: the toaster puts its motion on each toast's root after the toast's own classes, so the toast's theme cannot replace it, and the package does not theme the toaster, an internal part at level 1 in `packages/ui-vue/levels.ts`. With `prefers-reduced-motion: reduce` it fades in and out where it stands and the others take their places at once, as the spec says, by Nuxt UI's own keyframes. Shows in the toast's theme, `packages/ui-vue/src/theme/toast.ts`.
 
 **Parity:** passes.
 

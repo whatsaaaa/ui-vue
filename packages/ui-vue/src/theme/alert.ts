@@ -34,8 +34,11 @@ const tint: ByColor = {
   neutral: 'bg-(--ws-status-neutral-bg-rest) border-(--ws-status-neutral-border-rest) text-text',
 }
 
-/** The title and the icon on a tint: its label color, the text color in the light theme. */
-const label: ByColor = {
+/**
+ * The title and the icon on a tint: its label color, the text color in the light theme. A toast's
+ * title and icon are in it too, on the overlay's surface.
+ */
+export const statusLabel: ByColor = {
   primary: 'text-(--ws-status-neutral-text-rest)',
   success: 'text-(--ws-status-success-text-rest)',
   info: 'text-(--ws-status-info-text-rest)',
@@ -74,35 +77,48 @@ const outlineLabel: ByColor = {
   neutral: 'text-text',
 }
 
+/**
+ * What an alert and a toast say, and how, as Nuxt UI names their slots alike: an icon on the
+ * title's first line, the title in the mono label face, a sentence under it in the body face, the
+ * buttons for what to do and a close button, the ghost button of a modal's. A toast is an alert on
+ * a panel of the overlay: its theme takes these from here.
+ */
+export const message = {
+  title: 'font-mono text-label font-semibold',
+  description: 'font-sans text-body-sm text-text opacity-100',
+  // on the title's first line: half of what the line is taller than the icon above it
+  icon: `size-icon mt-[calc((var(--ws-text-label-font-size)*var(--ws-text-label-line-height)-var(--ws-size-icon))/2)] ${forcedIcon}`,
+  actions: 'gap-(--ws-space-8)',
+  // as tall as the title's line, by the margins that center it on it, so that it adds no room
+  close: `${closeButton} -my-[calc((var(--ws-control-height-sm)-var(--ws-text-label-font-size)*var(--ws-text-label-line-height))/2)] -me-(--ws-space-8)`,
+}
+
+/** Where the parts of a message go, by Nuxt UI's variants of an alert and a toast alike. */
+export const messageVariants = {
+  orientation: {
+    // the icon and the buttons at the top, on the title's line, where Nuxt UI centers them on
+    // the whole message
+    horizontal: { root: 'items-start' },
+    vertical: { actions: 'mt-(--ws-space-12)' },
+  },
+  title: {
+    true: { description: 'mt-(--ws-space-4)' },
+  },
+}
+
 export default {
   slots: {
     // the bar is a border at the inline start, with the corners on its side square
     root: 'gap-x-(--ws-space-8) gap-y-0 px-(--ws-space-16) py-(--ws-space-14) rounded-s-none rounded-e-lg border-s-thick border-solid text-text',
-    title: 'font-mono text-label font-semibold',
-    description: 'font-sans text-body-sm text-text opacity-100',
-    // on the title's first line: half of what the line is taller than the icon above it
-    icon: `size-icon mt-[calc((var(--ws-text-label-font-size)*var(--ws-text-label-line-height)-var(--ws-size-icon))/2)] ${forcedIcon}`,
-    actions: 'gap-(--ws-space-8)',
-    // as tall as the title's line, by the margins that center it on it, so that it adds no room
-    close: `${closeButton} -my-[calc((var(--ws-control-height-sm)-var(--ws-text-label-font-size)*var(--ws-text-label-line-height))/2)] -me-(--ws-space-8)`,
+    ...message,
   },
-  variants: {
-    orientation: {
-      // the icon and the buttons at the top, on the title's line, where Nuxt UI centers them on
-      // the whole message
-      horizontal: { root: 'items-start' },
-      vertical: { actions: 'mt-(--ws-space-12)' },
-    },
-    title: {
-      true: { description: 'mt-(--ws-space-4)' },
-    },
-  },
+  variants: messageVariants,
   compoundVariants: [
     // no ring, which Nuxt UI draws as the edge of the outlined and the subtle alert
     { class: { root: 'ring-0 [box-shadow:none]' } },
     ...byColor(tint, { variant: ['soft', 'subtle'] }, 'root'),
-    ...byColor(label, { variant: ['soft', 'subtle'] }, 'title'),
-    ...byColor(label, { variant: ['soft', 'subtle'] }, 'icon'),
+    ...byColor(statusLabel, { variant: ['soft', 'subtle'] }, 'title'),
+    ...byColor(statusLabel, { variant: ['soft', 'subtle'] }, 'icon'),
     ...byColor(solid, { variant: 'solid' }, 'root'),
     {
       variant: 'solid',
