@@ -47,18 +47,8 @@ const outline: ByColor = {
   neutral: 'ring-0 bg-transparent border-border text-(--ws-tag-outline-text-rest)',
 }
 
-/**
- * The outlined tag's edge, and its room at each size: the edge is outside its padding-inline and
- * inside its padding-block.
- */
+/** The outlined tag's edge, a border: a blog post on a raised panel gives its badge one too. */
 export const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
-export const outlineTagSizes = {
-  xs: 'px-(--ws-tag-outline-padding-inline-xs) py-[calc(var(--ws-tag-outline-padding-block-xs)_-_var(--ws-border-width-thin))]',
-  sm: 'px-(--ws-tag-outline-padding-inline-sm) py-[calc(var(--ws-tag-outline-padding-block-sm)_-_var(--ws-border-width-thin))]',
-  md: 'px-(--ws-tag-outline-padding-inline-md) py-[calc(var(--ws-tag-outline-padding-block-md)_-_var(--ws-border-width-thin))]',
-  lg: 'px-(--ws-tag-outline-padding-inline-lg) py-[calc(var(--ws-tag-outline-padding-block-lg)_-_var(--ws-border-width-thin))]',
-  xl: 'px-(--ws-tag-outline-padding-inline-xl) py-[calc(var(--ws-tag-outline-padding-block-xl)_-_var(--ws-border-width-thin))]',
-}
 
 /** The edge of a subtle badge, over its tint. */
 const subtleRing: ByColor = {
@@ -111,13 +101,39 @@ export default {
       class:
         'forced-colors:in-data-[selected=true]:bg-[Canvas] forced-colors:in-data-[selected=true]:text-[CanvasText]',
     },
-    // the outlined tag's edge, and its room at each size
+    // the outlined tag's edge, and its room: the edge is outside its padding-inline and inside its
+    // padding-block
     { variant: 'outline', class: outlineTagEdge },
-    ...Object.entries(outlineTagSizes).map(([size, room]) => ({
+    {
       variant: 'outline',
-      size,
-      class: room,
-    })),
+      size: 'xs',
+      class:
+        'px-(--ws-tag-outline-padding-inline-xs) py-[calc(var(--ws-tag-outline-padding-block-xs)_-_var(--ws-border-width-thin))]',
+    },
+    {
+      variant: 'outline',
+      size: 'sm',
+      class:
+        'px-(--ws-tag-outline-padding-inline-sm) py-[calc(var(--ws-tag-outline-padding-block-sm)_-_var(--ws-border-width-thin))]',
+    },
+    {
+      variant: 'outline',
+      size: 'md',
+      class:
+        'px-(--ws-tag-outline-padding-inline-md) py-[calc(var(--ws-tag-outline-padding-block-md)_-_var(--ws-border-width-thin))]',
+    },
+    {
+      variant: 'outline',
+      size: 'lg',
+      class:
+        'px-(--ws-tag-outline-padding-inline-lg) py-[calc(var(--ws-tag-outline-padding-block-lg)_-_var(--ws-border-width-thin))]',
+    },
+    {
+      variant: 'outline',
+      size: 'xl',
+      class:
+        'px-(--ws-tag-outline-padding-inline-xl) py-[calc(var(--ws-tag-outline-padding-block-xl)_-_var(--ws-border-width-thin))]',
+    },
     { size: ['xs', 'sm'], square: true, class: 'p-0.5' },
     { size: ['md', 'lg', 'xl'], square: true, class: 'p-1' },
   ],

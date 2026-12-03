@@ -583,35 +583,53 @@ for (const colorScheme of ['dark', 'light'] as const) {
     })
 
     // a tag is a shape: on what it lies on, it shows by a fill of another color or by an edge
-    test("a blog post's badge stands apart from what it lies on, in every variant, and keeps the color it is given", async ({
+    test("a blog post's badge and its authors' pictures stand apart from what they lie on, in every variant, and keep the color and the size they are given", async ({
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
       await open(page)
-      const badges = page.locator('#blog-post [data-slot=badge]')
-      expect(await badges.count()).toBeGreaterThan(0)
-      const unseen = await badges.evaluateAll((badges) =>
-        badges.flatMap((badge) => {
+      const { unseen, pictures, badges, widths } = await page
+        .locator('#blog-post')
+        .evaluate((section) => {
           const clear = (color: string) =>
             color === 'transparent' || /^rgba\((?:[^,]+,){3}\s*0\)$|\/\s*0\)$/.test(color)
-          let behind = 'rgba(0, 0, 0, 0)'
-          for (let part = badge.parentElement; part && clear(behind); part = part.parentElement)
-            behind = getComputedStyle(part).backgroundColor
-          const style = getComputedStyle(badge)
-          const filled = !clear(style.backgroundColor) && style.backgroundColor !== behind
-          const edged =
-            parseFloat(style.borderTopWidth) > 0 &&
-            !clear(style.borderTopColor) &&
-            style.borderTopColor !== behind
-          if (filled || edged) return []
-          const post = badge.closest('article')!
-          return [
-            `${post.className.match(/bg-\S+/)?.[0] ?? 'no fill'}: ${style.backgroundColor} on ${behind}, border ${style.borderTopWidth}`,
+          // a picture without an image is the circle around its initials
+          const pictures = [...section.querySelectorAll('[data-slot=fallback]')].map(
+            (initials) => initials.parentElement!,
+          )
+          const badges = [...section.querySelectorAll('[data-slot=badge]')]
+          const unseen = [...badges, ...pictures].flatMap((part) => {
+            let behind = 'rgba(0, 0, 0, 0)'
+            for (
+              let under = part.parentElement;
+              under && clear(behind);
+              under = under.parentElement
+            )
+              behind = getComputedStyle(under).backgroundColor
+            const style = getComputedStyle(part)
+            const filled = !clear(style.backgroundColor) && style.backgroundColor !== behind
+            const edged =
+              parseFloat(style.borderTopWidth) > 0 &&
+              !clear(style.borderTopColor) &&
+              style.borderTopColor !== behind
+            if (filled || edged) return []
+            const post = part.closest('article')!
+            return [
+              `${part.textContent?.trim()} on ${post.className.match(/bg-\S+/)?.[0] ?? 'no fill'}: ${style.backgroundColor} on ${behind}, border ${style.borderTopWidth}`,
+            ]
+          })
+          const widths = [
+            ...new Set(pictures.map((picture) => (picture as HTMLElement).offsetWidth)),
           ]
-        }),
-      )
+          return { unseen, pictures: pictures.length, badges: badges.length, widths }
+        })
+      expect(badges).toBeGreaterThan(0)
+      expect(pictures).toBeGreaterThan(0)
       expect(unseen).toEqual([])
-      // on a raised panel, a badge given a color is that color's tag, under the edge it gains
+      // every picture is the size it is given, the same with an edge on a raised panel or without
+      expect(widths).toHaveLength(1)
+      // on a raised panel, a badge given a color and a size is that color's tag, in that size's
+      // room, inside the edge it gains
       const release = page.locator('#blog-post [data-slot=badge]', { hasText: 'Release' })
       await expect(release).toHaveCSS(
         'background-color',
@@ -620,6 +638,15 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await expect(release).toHaveCSS(
         'color',
         await resolveColor(page, 'var(--ws-tag-primary-text-rest)'),
+      )
+      await expect(release).toHaveCSS(
+        'padding-inline',
+        `${await resolveLength(page, 'var(--ws-tag-padding-inline-xs)')}px`,
+      )
+      await expect(release).toHaveCSS('padding-block', '0px')
+      await expect(release).toHaveCSS(
+        'border-top-width',
+        `${await resolveLength(page, 'var(--ws-border-width-thin)')}px`,
       )
     })
 
