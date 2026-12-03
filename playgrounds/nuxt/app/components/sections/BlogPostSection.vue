@@ -37,7 +37,7 @@ const notesBesideImage = {
   <GallerySection
     id="blog-post"
     title="UBlogPost"
-    lead="A post of a blog, on a panel of the system as a card is: outline, the default, is the surface in a border of the border color, with no ring and no shadow. Ghost and naked have no panel, and their image has the border where Nuxt UI lifts it with a shadow. Its title is a subsection heading in mono, its date a caption. A post that is a link underlines its title under the pointer and keeps its fill, and its image grows a little, which rests for a reader who asks for less motion. In forced colors every panel has an edge."
+    lead="A post of a blog, on a panel of the system as a card is: outline, the default, is the surface in a border of the border color, with no ring and no shadow. Ghost and naked have no panel, and their image has the border where Nuxt UI lifts it with a shadow. Its title is a subsection heading in mono, its date a caption. Its badge is the tag, outlined on the subtle and soft panels, whose raised color is the tag's own tint. A post that is a link underlines its title under the pointer and keeps its fill, and its image grows a little, which rests for a reader who asks for less motion. In forced colors every panel has an edge."
   >
     <GalleryRow label="states" align="start">
       <GalleryItem caption="rest">

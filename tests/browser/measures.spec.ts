@@ -582,6 +582,37 @@ for (const colorScheme of ['dark', 'light'] as const) {
         expect(contrast).toBeGreaterThanOrEqual(4.5)
     })
 
+    // a tag is a shape: on what it lies on, it shows by a fill of another color or by an edge
+    test("a blog post's badge stands apart from what it lies on, in every variant", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
+      await open(page)
+      const badges = page.locator('#blog-post [data-slot=badge]')
+      expect(await badges.count()).toBeGreaterThan(0)
+      const unseen = await badges.evaluateAll((badges) =>
+        badges.flatMap((badge) => {
+          const clear = (color: string) =>
+            color === 'transparent' || /^rgba\((?:[^,]+,){3}\s*0\)$|\/\s*0\)$/.test(color)
+          let behind = 'rgba(0, 0, 0, 0)'
+          for (let part = badge.parentElement; part && clear(behind); part = part.parentElement)
+            behind = getComputedStyle(part).backgroundColor
+          const style = getComputedStyle(badge)
+          const filled = !clear(style.backgroundColor) && style.backgroundColor !== behind
+          const edged =
+            parseFloat(style.borderTopWidth) > 0 &&
+            !clear(style.borderTopColor) &&
+            style.borderTopColor !== behind
+          if (filled || edged) return []
+          const post = badge.closest('article')!
+          return [
+            `${post.className.match(/bg-\S+/)?.[0] ?? 'no fill'}: ${style.backgroundColor} on ${behind}, border ${style.borderTopWidth}`,
+          ]
+        }),
+      )
+      expect(unseen).toEqual([])
+    })
+
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({
       page,
     }, testInfo) => {
