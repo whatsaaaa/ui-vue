@@ -1,18 +1,24 @@
 import alert from './alert.ts'
+import authForm from './auth-form.ts'
 import badge from './badge.ts'
 import banner from './banner.ts'
+import blogPost from './blog-post.ts'
 import button from './button.ts'
 import card from './card.ts'
+import changelogVersion from './changelog-version.ts'
 import checkboxGroup from './checkbox-group.ts'
 import checkbox from './checkbox.ts'
 import commandPalette from './command-palette.ts'
+import container from './container.ts'
 import contextMenu from './context-menu.ts'
 import drawer from './drawer.ts'
 import dropdownMenu from './dropdown-menu.ts'
 import empty from './empty.ts'
+import error from './error.ts'
 import fieldGroup from './field-group.ts'
 import fileUpload from './file-upload.ts'
 import formField from './form-field.ts'
+import header from './header.ts'
 import inputDate from './input-date.ts'
 import inputMenu from './input-menu.ts'
 import inputNumber from './input-number.ts'
@@ -32,6 +38,8 @@ import pageLinks from './page-links.ts'
 import pageSection from './page-section.ts'
 import pinInput from './pin-input.ts'
 import popover from './popover.ts'
+import pricingPlan from './pricing-plan.ts'
+import pricingTable from './pricing-table.ts'
 import progress from './progress.ts'
 import radioGroup from './radio-group.ts'
 import selectMenu from './select-menu.ts'
@@ -145,20 +153,26 @@ export const ui = {
     },
   },
   alert,
+  authForm,
   badge,
   banner,
+  blogPost,
   button,
   card,
+  changelogVersion,
   checkbox,
   checkboxGroup,
   commandPalette,
+  container,
   contextMenu,
   drawer,
   dropdownMenu,
   empty,
+  error,
   fieldGroup,
   fileUpload,
   formField,
+  header,
   input,
   inputDate,
   inputMenu,
@@ -178,6 +192,8 @@ export const ui = {
   pageSection,
   pinInput,
   popover,
+  pricingPlan,
+  pricingTable,
   progress,
   radioGroup,
   select,

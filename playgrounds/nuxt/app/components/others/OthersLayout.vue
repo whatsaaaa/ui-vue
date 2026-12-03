@@ -20,29 +20,7 @@ const panes = [
 </script>
 
 <template>
-  <OthersSample name="UContainer">
-    <div class="w-full rounded-lg border-thin border-dashed border-field-border">
-      <UContainer>
-        <p class="bg-raised py-4 text-center text-body-sm">
-          As wide as the container, with its padding at the sides
-        </p>
-      </UContainer>
-    </div>
-  </OthersSample>
-
-  <OthersSample name="UError">
-    <UError
-      class="min-h-0 w-full py-10"
-      :error="{
-        statusCode: 404,
-        statusMessage: 'Page not found',
-        message: 'The talk you are looking for has moved.',
-      }"
-      redirect="/others"
-    />
-  </OthersSample>
-
-  <OthersSample name="UHeader" :with="['UMain', 'UFooter']">
+  <OthersSample name="UMain" :with="['UFooter']">
     <OthersScreen>
       <UHeader title="Sava Conf" to="#layout" :toggle="false">
         <UNavigationMenu :items="links" />

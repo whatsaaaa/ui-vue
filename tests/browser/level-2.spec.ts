@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type FileChooser, type Locator, type Page } from '@playwright/test'
 import { type ComponentLevels, components } from '../../packages/ui-vue/levels.ts'
 import { alike, openWithSystemColors } from './forced.ts'
-import { open, playground } from './pages.ts'
+import { open, playground, resolveColor } from './pages.ts'
 
 /*
  * Level 2 of packages/ui-vue/levels.ts, as tests over the gallery, for every component at level 2
@@ -40,8 +40,14 @@ test('the levels file has components at level 2', () => {
  * sizes.
  */
 const unsized: Record<string, string> = {
+  UAuthForm: 'As wide as its place, its fields and buttons at their default size',
   UBanner: 'As wide as the page, at one height',
+  UBlogPost: 'As wide as its place in a list of posts',
+  UChangelogVersion: 'As wide as its place in a changelog',
+  UContainer: 'As wide as the frame at most, which is its one size',
   UDrawer: 'As large as what it holds, along its side of the screen',
+  UError: 'As large as the screen under the header',
+  UHeader: 'As wide as the page, at the height of the header',
   UPageAnchors: 'Its links are as large as their labels, in the one type of a link beside the page',
   UPageCTA: 'As wide as its column, as tall as what it holds',
   UPageCard: 'As wide as its column, as tall as what it holds',
@@ -50,6 +56,8 @@ const unsized: Record<string, string> = {
   UPageHero: 'As wide as the page, its title in the display type',
   UPageLinks: 'Its links are as large as their labels, in the one type of a link beside the page',
   UPageSection: 'As wide as the page, its title in the type of a section heading',
+  UPricingPlan: 'As wide as its place among the plans',
+  UPricingTable: 'As wide as its place, a column for each plan',
   USkeleton: 'As large as what it stands for, which its class sets',
 }
 
@@ -234,15 +242,83 @@ function statePairs(page: Page, sections: string[]) {
  * of its own.
  */
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
+  UContainer: 'none',
   UEmpty: 'none',
+  UError: 'none',
   UFieldGroup: 'none',
   UPageCTA: 'none',
   UPageHeader: 'none',
   UPageHero: 'none',
   UPageSection: 'none',
+  UPricingPlan: 'none',
+  UPricingTable: 'none',
   UProgress: 'none',
   USeparator: 'none',
   USkeleton: 'none',
+
+  async UAuthForm(page) {
+    // Enter in a field sends the form
+    const form = page.getByTestId('auth-form')
+    await form.getByLabel('Email address').fill('milica@example.rs')
+    const password = form.getByLabel('Password', { exact: true })
+    await password.fill('sava-2027')
+    await password.press('Enter')
+    await expect(page.getByRole('status').filter({ hasText: 'Signed in as' })).toHaveText(
+      'Signed in as milica@example.rs.',
+    )
+  },
+
+  async UBlogPost(page) {
+    // the post that is a link takes the focus, and Enter follows it
+    const link = page.locator('#blog-post [data-slot=root] > a').first()
+    await link.focus()
+    await expect(link).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#blog-post$/)
+  },
+
+  async UChangelogVersion(page) {
+    // the version that is a link takes the focus on its title, and Enter follows it
+    const link = page.locator('#changelog-version [data-slot=title] > a').first()
+    await link.focus()
+    await expect(link).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#changelog-version$/)
+    // Tab goes on from the title of a version with an image to the image, a link too, which
+    // shows the system's focus ring, two pixels of the interactive color three pixels out, for a
+    // reader who asks for less motion as for one who does not
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const withImage = page
+      .locator('#changelog-version article')
+      .filter({ has: page.locator('[data-slot=imageWrapper]') })
+      .first()
+    await withImage.locator('[data-slot=title] > a').focus()
+    await page.keyboard.press('Tab')
+    await expect(withImage.locator('[data-slot=imageWrapper] > a')).toBeFocused()
+    const ringed = withImage.locator('[data-slot=imageWrapper]')
+    await expect(ringed).toHaveCSS('outline-style', 'solid')
+    await expect(ringed).toHaveCSS('outline-width', '2px')
+    await expect(ringed).toHaveCSS('outline-offset', '3px')
+    await expect(ringed).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
+  },
+
+  async UHeader(page) {
+    // below 64rem, Enter on the menu button opens the menu, and Escape closes it and gives the
+    // focus back to the button
+    await page.setViewportSize({ width: 390, height: 844 })
+    const toggle = page.getByTestId('header').getByRole('button', { name: 'Open menu' })
+    await toggle.focus()
+    await page.keyboard.press('Enter')
+    const menu = page.getByRole('dialog')
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('link', { name: 'Program' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(toggle).toBeFocused()
+  },
 
   async UBanner(page) {
     // the first banner with a close button: Enter on it dismisses the banner

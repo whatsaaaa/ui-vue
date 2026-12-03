@@ -47,6 +47,9 @@ const outline: ByColor = {
   neutral: 'ring-0 bg-transparent border-border text-(--ws-tag-outline-text-rest)',
 }
 
+/** The outlined tag's edge, a border: a blog post on a raised panel gives its badge one too. */
+export const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
+
 /** The edge of a subtle badge, over its tint. */
 const subtleRing: ByColor = {
   primary: 'ring ring-inset ring-interactive/50',
@@ -100,7 +103,7 @@ export default {
     },
     // the outlined tag's edge, and its room: the edge is outside its padding-inline and inside its
     // padding-block
-    { variant: 'outline', class: 'border-(length:--ws-border-width-thin) border-solid' },
+    { variant: 'outline', class: outlineTagEdge },
     {
       variant: 'outline',
       size: 'xs',

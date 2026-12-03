@@ -13,6 +13,14 @@ import { expectDrawn, playground, waitForNoFindings } from './pages.ts'
 type Findings = string[]
 
 /**
+ * The search at the top of a list: the input slot right inside a listbox's or a command palette's
+ * root, a select menu's focus scope or a dropdown menu's content. An auth form's fields are in an
+ * input slot too, but inside their form fields, and are fields as any other is.
+ */
+const SEARCHES =
+  ':is([data-slot=root], [data-slot=focusScope], [data-slot=content]) > [data-slot=input]'
+
+/**
  * Every field has an edge: a text field, the trigger of a select or a select menu, a field whose
  * text field is inside it, as a tag field's is, a date field and a file upload's area. A field
  * draws it as a border, not a ring, so the parts with a ring leave it out. The button that opens
@@ -22,9 +30,9 @@ type Findings = string[]
  * is the line under it, which parts it from the list's options, a border too.
  */
 function fieldEdges(within: Locator): Promise<Findings> {
-  return within.evaluate((root) => {
+  return within.evaluate((root, searches) => {
     const findings: string[] = []
-    for (const search of root.querySelectorAll<HTMLElement>('[data-slot=input]:has(> input)')) {
+    for (const search of root.querySelectorAll<HTMLElement>(`${searches}:has(> input)`)) {
       if (!search.checkVisibility()) continue
       const style = getComputedStyle(search)
       if (
@@ -37,7 +45,7 @@ function fieldEdges(within: Locator): Promise<Findings> {
         )
     }
     const parts = root.querySelectorAll<HTMLElement>(
-      'input:not([type=checkbox], [type=radio], [type=hidden], [data-slot=input] > input), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]',
+      `input:not([type=checkbox], [type=radio], [type=hidden], ${searches} > input), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]`,
     )
     // the field a text field is in, where the field draws the edge around it and its tags
     const fields = [...parts].map((part) =>
@@ -57,7 +65,7 @@ function fieldEdges(within: Locator): Promise<Findings> {
       }
     }
     return findings
-  })
+  }, SEARCHES)
 }
 
 /**
@@ -672,6 +680,102 @@ for (const colorScheme of ['dark', 'light'] as const) {
           const line = getComputedStyle(link).textDecorationLine
           if ((index === 0) !== (line === 'underline'))
             findings.push(`page link ${index}: its line is ${line}`)
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
+    test('the panels of a pricing page and a blog keep their edges, a highlighted plan stands apart, and a header and a changelog version keep their lines', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await openWithSystemColors(page)
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const text = (near: Element) => window.systemColor(near, 'CanvasText')
+        const captionOf = (part: Element) =>
+          part.closest('figure')?.querySelector('figcaption')?.textContent?.trim() ?? ''
+        const edged = (part: HTMLElement, name: string) => {
+          const style = getComputedStyle(part)
+          if (!window.hasBorder(part) || style.borderTopColor !== text(part))
+            findings.push(
+              `${name}: the edge is ${style.borderWidth} ${style.borderStyle} ${style.borderColor}`,
+            )
+        }
+
+        // every plan and every post with a panel, in each variant: the soft ones too, whose
+        // fill is gone
+        const plans = [
+          ...document.querySelectorAll<HTMLElement>(
+            '#pricing-plan [data-slot=root]:has(> [data-slot=body])',
+          ),
+        ]
+        if (plans.length < 8) findings.push(`${plans.length} plans`)
+        for (const plan of plans) edged(plan, `plan ${captionOf(plan)}`)
+        const posts = [
+          ...document.querySelectorAll<HTMLElement>(
+            '#blog-post [data-slot=root]:has(> [data-slot=body])',
+          ),
+        ]
+        const bare = (post: Element) => ['ghost', 'naked'].includes(captionOf(post))
+        if (posts.filter(bare).length !== 3)
+          findings.push(`${posts.filter(bare).length} bare posts`)
+        for (const post of posts)
+          if (!bare(post)) edged(post, `post ${captionOf(post)}`)
+          else {
+            // a post with no panel has none, and the image of one has an edge
+            if (window.hasBorder(post)) findings.push(`post ${captionOf(post)} has an edge`)
+            const image = post.querySelector<HTMLElement>('[data-slot=header]')
+            if (image) edged(image, `the image of the post ${captionOf(post)}`)
+          }
+
+        // a highlighted plan, and only it, is outlined inside its edge, two pixels wide: the
+        // stylesheet gives an outline of no width to the others, whose ring is taken off
+        for (const plan of plans) {
+          const style = getComputedStyle(plan)
+          const outlined = style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 2
+          const highlighted = captionOf(plan).startsWith('highlighted')
+          if (outlined !== highlighted)
+            findings.push(
+              `plan ${captionOf(plan)}: outlined ${style.outlineWidth} ${style.outlineStyle}, highlighted ${highlighted}`,
+            )
+        }
+
+        // a highlighted tier of the pricing table has an edge at its sides, which the others do
+        // not, and the lines between the rows are in the text color
+        const tiers = [
+          ...document.querySelectorAll<HTMLElement>('#pricing-table th[data-slot=tier]'),
+        ]
+        const sides = tiers.map((tier) => parseFloat(getComputedStyle(tier).borderLeftWidth) >= 1)
+        if (sides.join() !== 'false,true,false') findings.push(`the tiers' sides: ${sides.join()}`)
+        for (const cell of document.querySelectorAll<HTMLElement>(
+          '#pricing-table td[data-slot=td]',
+        )) {
+          const style = getComputedStyle(cell)
+          if (parseFloat(style.borderBottomWidth) < 1 || style.borderBottomColor !== text(cell)) {
+            findings.push(`a cell's line: ${style.borderBottom}`)
+            break
+          }
+        }
+
+        // a header's line under it
+        for (const header of document.querySelectorAll<HTMLElement>('#header header')) {
+          const style = getComputedStyle(header)
+          if (parseFloat(style.borderBottomWidth) < 1 || style.borderBottomColor !== text(header))
+            findings.push(`header: the line is ${style.borderBottom}`)
+        }
+
+        // a changelog version's dot: its edge, and the dot in it in the text color
+        const dots = [
+          ...document.querySelectorAll<HTMLElement>('#changelog-version [data-slot=dot]'),
+        ]
+        if (dots.length < 4) findings.push(`${dots.length} dots`)
+        for (const dot of dots) {
+          edged(dot, 'a dot')
+          const inner = dot.querySelector('[data-slot=dotInner]')!
+          if (getComputedStyle(inner).backgroundColor !== text(inner))
+            findings.push(`a dot's inside is ${getComputedStyle(inner).backgroundColor}`)
         }
         return findings
       })

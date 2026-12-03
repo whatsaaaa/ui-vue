@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <!-- A form on a desk: an illustration for the blog posts of the gallery. -->
+  <rect width="1600" height="900" fill="#faf4ed"/>
+  <rect x="460" y="120" width="680" height="660" rx="24" fill="#fffaf3" stroke="#cecacd" stroke-width="6"/>
+  <rect x="540" y="210" width="300" height="28" rx="6" fill="#575279"/>
+  <rect x="540" y="290" width="520" height="72" rx="12" fill="#f2e9e1" stroke="#9893a5" stroke-width="4"/>
+  <rect x="540" y="420" width="520" height="72" rx="12" fill="#f2e9e1" stroke="#9893a5" stroke-width="4"/>
+  <rect x="540" y="550" width="36" height="36" rx="8" fill="#286983"/>
+  <rect x="600" y="556" width="220" height="24" rx="6" fill="#797593"/>
+  <rect x="540" y="640" width="200" height="72" rx="12" fill="#286983"/>
+</svg>

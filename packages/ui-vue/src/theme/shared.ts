@@ -40,6 +40,27 @@ export const forcedControlEdge =
 export const forcedEdge = 'forced-colors:border forced-colors:border-[CanvasText]'
 
 /**
+ * The edge of a panel, a card's: a thin border in the border color, where Nuxt UI draws a ring,
+ * with its ring and shadow taken off. A border, so that forced colors keep it.
+ */
+export const panelEdge =
+  'border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none]'
+
+/**
+ * The edge of a panel that draws none, as a soft one on its fill: a border of the same width in
+ * no color, so that it is as tall as an outlined panel and its content on the same pixel, and in
+ * forced colors, where its fill is gone, one in the text color.
+ */
+export const panelNoEdge = `border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`
+
+/**
+ * The edge of what has no panel at all, as a naked one: a border of the same width in no color,
+ * for the same height, and in the page color in forced colors, which would paint one in no color.
+ */
+export const noPanelEdge =
+  'border-(length:--ws-border-width-thin) border-transparent forced-colors:border-[Canvas]'
+
+/**
  * A checked control's fill: the selection's colors, gray in a disabled control, kept as they are,
  * so that its mark, painted in the text color, keeps the fill's text color.
  */
