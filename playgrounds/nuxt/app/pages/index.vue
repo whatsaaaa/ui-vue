@@ -36,13 +36,21 @@ const sections = [
   { id: 'separator', label: 'USeparator' },
   { id: 'skeleton', label: 'USkeleton' },
   { id: 'empty', label: 'UEmpty' },
+  { id: 'page-hero', label: 'UPageHero' },
+  { id: 'page-header', label: 'UPageHeader' },
+  { id: 'page-section', label: 'UPageSection' },
+  { id: 'page-cta', label: 'UPageCTA' },
+  { id: 'page-card', label: 'UPageCard' },
+  { id: 'page-feature', label: 'UPageFeature' },
+  { id: 'page-links', label: 'UPageLinks' },
+  { id: 'page-anchors', label: 'UPageAnchors' },
 ]
 </script>
 
 <template>
   <GalleryFrame
     title="Nuxt UI on the design system"
-    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields, the progress bar, the banner, the separator, the skeleton, the empty state and the drawer restyled on its tiers."
+    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields, the progress bar, the banner, the separator, the skeleton, the empty state, the drawer and the blocks of a landing page restyled on its tiers."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -92,6 +100,14 @@ const sections = [
     <SectionsSeparatorSection />
     <SectionsSkeletonSection />
     <SectionsEmptySection />
+    <SectionsPageHeroSection />
+    <SectionsPageHeaderSection />
+    <SectionsPageSectionSection />
+    <SectionsPageCtaSection />
+    <SectionsPageCardSection />
+    <SectionsPageFeatureSection />
+    <SectionsPageLinksSection />
+    <SectionsPageAnchorsSection />
     <SectionsThemePartSection />
   </GalleryFrame>
 </template>

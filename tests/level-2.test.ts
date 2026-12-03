@@ -20,12 +20,15 @@ const NUXT_UI_THEMES = join(import.meta.dirname, '../playgrounds/nuxt/.nuxt/ui')
 const entries = Object.entries(components) as [string, ComponentLevels][]
 const levelTwo = entries.filter(([, { today }]) => today === 2).map(([name]) => name)
 
-/** The key of a component in the config, and the file of its theme: pinInput, pin-input. */
+/**
+ * The key of a component in the config, and the file of its theme: pinInput, pin-input, and
+ * pageCTA, page-cta, whose capitals in a row are one word.
+ */
 const keyOf = (name: string) => `${name[1]!.toLowerCase()}${name.slice(2)}`
 const fileOf = (name: string) =>
   name
     .slice(1)
-    .replaceAll(/(?<!^)([A-Z])/g, '-$1')
+    .replaceAll(/(?<=[a-z])([A-Z])/g, '-$1')
     .toLowerCase()
 
 /**

@@ -19,15 +19,38 @@ import { forcedEdge } from './shared.ts'
  * The padding is the spec's from 64rem up; below it, as the frame's paddings narrow there too, it
  * is --ws-space-16, and --ws-space-12 for the header's and the footer's padding-block. It is
  * restated at sm: to cancel Nuxt UI's wider one there.
+ *
+ * The panel, its edges, its title and its description are exported for the other panels drawn
+ * as a card, the page card and the page's call to action.
  */
+
+/** The card's edge: a border of the border color, with no ring and no shadow. */
+export const cardEdge =
+  'border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none]'
+
+/** An edge of the same width in no color, for a panel that draws none: it keeps the same size. */
+export const cardNoEdge = 'border-(length:--ws-border-width-thin) border-transparent'
+
+/** The panel of the spec: the surface in the card's edge, with the large radius. */
+export const cardPanel = `bg-surface text-text ${cardEdge} rounded-lg`
+
+/** The solid panel, outside the spec: the text color, its words in the page color. */
+export const cardSolid = `bg-text text-bg ${cardNoEdge}`
+
+/** The title: a minor heading in mono. */
+export const cardTitle = 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text'
+
+/** The description: the body's small text in the secondary color. */
+export const cardDescription = 'font-sans text-body-sm text-text-secondary'
+
 export default {
   slots: {
     // in forced colors every card is outlined
     root: forcedEdge,
     header:
       'px-(--ws-space-16) py-(--ws-space-12) sm:px-(--ws-space-16) lg:px-(--ws-space-20) lg:py-(--ws-space-16)',
-    title: 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text',
-    description: 'font-sans text-body-sm text-text-secondary',
+    title: cardTitle,
+    description: cardDescription,
     body: 'border-border p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-space-20)',
     footer:
       'px-(--ws-space-16) py-(--ws-space-12) sm:px-(--ws-space-16) lg:px-(--ws-space-20) lg:py-(--ws-space-16)',
@@ -35,18 +58,18 @@ export default {
   variants: {
     variant: {
       solid: {
-        root: 'bg-text text-bg border-(length:--ws-border-width-thin) border-transparent',
+        root: cardSolid,
         title: 'text-bg',
         description: 'text-bg',
       },
       outline: {
-        root: 'bg-surface text-text border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none] rounded-lg divide-y-thin divide-border',
+        root: `${cardPanel} divide-y-thin divide-border`,
       },
       soft: {
         root: 'bg-raised border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border',
       },
       subtle: {
-        root: 'bg-raised border-(length:--ws-border-width-thin) border-border ring-0 [box-shadow:none] divide-y-thin divide-border',
+        root: `bg-raised ${cardEdge} divide-y-thin divide-border`,
       },
     },
   },

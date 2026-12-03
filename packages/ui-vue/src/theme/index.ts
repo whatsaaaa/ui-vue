@@ -18,6 +18,14 @@ import inputTime from './input-time.ts'
 import input from './input.ts'
 import kbd from './kbd.ts'
 import modal from './modal.ts'
+import pageAnchors from './page-anchors.ts'
+import pageCard from './page-card.ts'
+import pageCTA from './page-cta.ts'
+import pageFeature from './page-feature.ts'
+import pageHeader from './page-header.ts'
+import pageHero from './page-hero.ts'
+import pageLinks from './page-links.ts'
+import pageSection from './page-section.ts'
 import pinInput from './pin-input.ts'
 import popover from './popover.ts'
 import progress from './progress.ts'
@@ -151,6 +159,14 @@ export const ui = {
   inputTime,
   kbd,
   modal,
+  pageAnchors,
+  pageCard,
+  pageCTA,
+  pageFeature,
+  pageHeader,
+  pageHero,
+  pageLinks,
+  pageSection,
   pinInput,
   popover,
   progress,

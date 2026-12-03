@@ -148,3 +148,28 @@ export function byColor<Conditions extends object>(
     class: slot ? { [slot]: classes[color] } : classes[color],
   }))
 }
+
+/*
+ * The blocks of a page: a hero, a header, a section and a call to action. Their titles are the
+ * system's headings in mono, each its compact size below 64rem, the system's one breakpoint for
+ * type. Nuxt UI sets them tight and bold: the weight and the letter spacing are the style's.
+ */
+
+/** The overline: mono, bold, in capitals and spaced out, as a heading over a group is. */
+export const overline = 'font-mono font-(--ws-text-overline-font-weight) text-overline uppercase'
+
+/** The line over a title: the overline, in the brand's text color, an accent. */
+export const headline = `${overline} text-brand-text`
+
+/**
+ * A section's title, and a call to action's: a section heading. Nuxt UI's sizes change at sm:
+ * and lg:, where the heading is written again so that it replaces them.
+ */
+export const sectionTitle =
+  'font-mono text-h2-compact sm:text-h2-compact lg:text-h2 font-(--ws-text-h2-compact-font-weight) lg:font-(--ws-text-h2-font-weight) tracking-(--ws-text-h2-compact-letter-spacing) lg:tracking-(--ws-text-h2-letter-spacing) text-text'
+
+/** The words under a section's title: the lead, the body's opening paragraph. */
+export const sectionDescription = 'font-sans text-lead sm:text-lead text-text-secondary'
+
+/** An icon that marks a block or a feature: a graphic at the large icon size, in brand. */
+export const markIcon = 'size-icon-lg text-brand'
