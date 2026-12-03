@@ -26,8 +26,10 @@ import inputTags from './input-tags.ts'
 import inputTime from './input-time.ts'
 import input from './input.ts'
 import kbd from './kbd.ts'
+import link from './link.ts'
 import listbox from './listbox.ts'
 import modal from './modal.ts'
+import navigationMenu from './navigation-menu.ts'
 import pageAnchors from './page-anchors.ts'
 import pageCard from './page-card.ts'
 import pageCTA from './page-cta.ts'
@@ -36,6 +38,7 @@ import pageHeader from './page-header.ts'
 import pageHero from './page-hero.ts'
 import pageLinks from './page-links.ts'
 import pageSection from './page-section.ts'
+import pagination from './pagination.ts'
 import pinInput from './pin-input.ts'
 import popover from './popover.ts'
 import pricingPlan from './pricing-plan.ts'
@@ -180,8 +183,10 @@ export const ui = {
   inputTags,
   inputTime,
   kbd,
+  link,
   listbox,
   modal,
+  navigationMenu,
   pageAnchors,
   pageCard,
   pageCTA,
@@ -190,6 +195,7 @@ export const ui = {
   pageHero,
   pageLinks,
   pageSection,
+  pagination,
   pinInput,
   popover,
   pricingPlan,

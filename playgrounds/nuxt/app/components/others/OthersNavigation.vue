@@ -22,19 +22,6 @@ const columns = [
     ],
   },
 ]
-
-const menu = [
-  { label: 'Program', icon: 'i-lucide-calendar', to: '#navigation', active: true },
-  {
-    label: 'Workshops',
-    icon: 'i-lucide-presentation',
-    children: [
-      { label: 'Forms', description: 'Fields that check themselves', to: '#navigation' },
-      { label: 'Tables', description: 'Rows, sorting and paging', to: '#navigation' },
-    ],
-  },
-  { label: 'Speakers', icon: 'i-lucide-mic', to: '#navigation', badge: '20' },
-]
 </script>
 
 <template>
@@ -44,20 +31,5 @@ const menu = [
 
   <OthersSample name="UFooterColumns">
     <UFooterColumns :columns="columns" class="w-full max-w-md" />
-  </OthersSample>
-
-  <OthersSample name="ULink">
-    <ULink to="#navigation" class="text-body">See the program</ULink>
-    <ULink to="#navigation" active class="text-body">The page you are on</ULink>
-    <ULink disabled class="text-body">Registration is closed</ULink>
-  </OthersSample>
-
-  <OthersSample name="UNavigationMenu">
-    <UNavigationMenu :items="menu" class="w-full" />
-    <UNavigationMenu :items="menu" orientation="vertical" class="w-56" />
-  </OthersSample>
-
-  <OthersSample name="UPagination">
-    <UPagination :total="100" :default-page="3" />
   </OthersSample>
 </template>

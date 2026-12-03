@@ -48,6 +48,8 @@ const unsized: Record<string, string> = {
   UDrawer: 'As large as what it holds, along its side of the screen',
   UError: 'As large as the screen under the header',
   UHeader: 'As wide as the page, at the height of the header',
+  ULink: 'It takes the type of the text it is in',
+  UNavigationMenu: 'Its links are as tall as a control, in the label type',
   UPageAnchors: 'Its links are as large as their labels, in the one type of a link beside the page',
   UPageCTA: 'As wide as its column, as tall as what it holds',
   UPageCard: 'As wide as its column, as tall as what it holds',
@@ -182,6 +184,7 @@ function statePairs(page: Page, sections: string[]) {
       ['aria-pressed', 'true'],
       ['aria-selected', 'true'],
       ['aria-current', 'true'],
+      ['aria-current', 'page'],
       ['data-state', 'active'],
     ] as const
     const kindOf = (part: Element) =>
@@ -192,7 +195,7 @@ function statePairs(page: Page, sections: string[]) {
     }
     const words = (part: Element) =>
       part.querySelector<HTMLElement>(
-        '[data-slot=itemLabel], [data-slot=itemText], [data-slot=tagsItemText]',
+        '[data-slot=itemLabel], [data-slot=itemText], [data-slot=tagsItemText], [data-slot=label]',
       )
     const pairs: { name: string; on: string; off: string }[] = []
     let count = 0
@@ -351,6 +354,50 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
 
   async UPageFeature(page) {
     await followsLink(page, page.getByTestId('page-feature-link'), '#page-feature')
+  },
+
+  async ULink(page) {
+    await followsLink(page, page.getByTestId('link'), '#link')
+  },
+
+  async UPagination(page) {
+    // Enter and Space on a place or an arrow go to its page, which becomes the current one
+    const pagination = page.getByTestId('pagination')
+    const place = (number: number) =>
+      pagination.getByRole('button', { name: `Page ${number}`, exact: true })
+    await expect(place(3)).toHaveAttribute('aria-current', 'page')
+    await place(4).focus()
+    await page.keyboard.press('Enter')
+    await expect(place(4)).toHaveAttribute('aria-current', 'page')
+    await expect(place(3)).not.toHaveAttribute('aria-current')
+    await pagination.getByRole('button', { name: 'Next page' }).focus()
+    await page.keyboard.press('Space')
+    await expect(place(5)).toHaveAttribute('aria-current', 'page')
+  },
+
+  async UNavigationMenu(page) {
+    // the example whose flyout is open: Enter on its link closes it and opens it again, the
+    // arrow down moves into it and through its links, and Escape closes it and gives the focus
+    // back to its link
+    const menu = page.getByTestId('navigation-menu')
+    const workshops = menu.getByRole('button', { name: 'Workshops' })
+    const flyout = menu.locator('[data-slot=viewport]')
+    await expect(workshops).toHaveAttribute('aria-expanded', 'true')
+    await workshops.focus()
+    await page.keyboard.press('Enter')
+    await expect(workshops).toHaveAttribute('aria-expanded', 'false')
+    // gone once it has faded out: Reka opens a flyout again in the middle of its fade without
+    // the Escape key, as a reader could not
+    await expect(flyout).toBeHidden()
+    await page.keyboard.press('Enter')
+    await expect(workshops).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('ArrowDown')
+    await expect(flyout.getByRole('link', { name: /Forms/ })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(flyout.getByRole('link', { name: /Tables/ })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(workshops).toHaveAttribute('aria-expanded', 'false')
+    await expect(workshops).toBeFocused()
   },
 
   async UPageLinks(page) {

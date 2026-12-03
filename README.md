@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirty-six more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -126,7 +126,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Element        | 19         | 6             | 5             | 8             | 18                       | 1                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 7             | 3             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 2             | 7             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
-| Navigation     | 8          | 2             | 1             | 5             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
+| Navigation     | 8          | 2             | 4             | 2             | 8                        | 0                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 6             | 2             | 0             | 8                        | 0                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 3             | 6             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 13            | 10            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
@@ -138,7 +138,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 26            | 33            | 127           | 174                      | 5                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 26            | 36            | 124           | 175                      | 4                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -150,7 +150,6 @@ The components that do not pass level 1 yet, with each check they fail:
 | -------------------- | ----- | --------- | -------------- | ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
 | `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio   | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
-| `UPagination`        | 1     | 2         | overflow       | dark, light | root    | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
 | `UContentNavigation` | 1     | 1         | overflow       | dark, light | root    | Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it |
 | `UContentToc`        | 1     | 1         | overflow       | dark, light | root    | It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it                                  |
 
@@ -213,9 +212,9 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UBreadcrumb`               | Navigation     | 1     | 3         | Others               | Yes                                   |
 | `UCommandPalette`           | Navigation     | 2     | 2         | Gallery              | Yes                                   |
 | `UFooterColumns`            | Navigation     | 1     | 1         | Others               | Yes                                   |
-| `ULink`                     | Navigation     | 1     | 2         | Others               | Yes                                   |
-| `UNavigationMenu`           | Navigation     | 1     | 2         | Others               | Yes                                   |
-| `UPagination`               | Navigation     | 1     | 2         | Others               | No: overflow                          |
+| `ULink`                     | Navigation     | 2     | 2         | Gallery              | Yes                                   |
+| `UNavigationMenu`           | Navigation     | 2     | 2         | Gallery              | Yes                                   |
+| `UPagination`               | Navigation     | 2     | 2         | Gallery              | Yes                                   |
 | `UStepper`                  | Navigation     | 3     | 3         | Gallery              | Yes                                   |
 | `UTabs`                     | Navigation     | 3     | 3         | Gallery              | Yes                                   |
 | `UContextMenu`              | Overlay        | 2     | 2         | Gallery              | Yes                                   |
