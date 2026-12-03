@@ -15,7 +15,7 @@ import { forcedEdge, panelEdge, panelNoEdge } from './shared.ts'
  * price before a discount a subsection heading struck through. Its features are
  * the body's small text, each after a tick at the system's icon size in the tip's color, and the
  * line over its button a label. Its badge is the tag, a tint of its color under its text, the
- * badge's soft kind, where Nuxt UI rings it.
+ * badge's subtle kind, which Nuxt UI draws it as, without its ring.
  *
  * A highlighted plan is outlined inside its edge in the interactive color, two pixels wide, as
  * Nuxt UI rings it: an outline takes no room, so its content stays on the pixel of the others',
