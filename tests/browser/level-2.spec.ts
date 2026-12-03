@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type FileChooser, type Locator, type Page } from '@playwright/test'
 import { type ComponentLevels, components } from '../../packages/ui-vue/levels.ts'
 import { alike, openWithSystemColors } from './forced.ts'
-import { open, playground } from './pages.ts'
+import { open, playground, resolveColor } from './pages.ts'
 
 /*
  * Level 2 of packages/ui-vue/levels.ts, as tests over the gallery, for every component at level 2
@@ -284,6 +284,25 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
     await expect(link).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/#changelog-version$/)
+    // Tab goes on from the title of a version with an image to the image, a link too, which
+    // shows the system's focus ring, two pixels of the interactive color three pixels out, for a
+    // reader who asks for less motion as for one who does not
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const withImage = page
+      .locator('#changelog-version article')
+      .filter({ has: page.locator('[data-slot=imageWrapper]') })
+      .first()
+    await withImage.locator('[data-slot=title] > a').focus()
+    await page.keyboard.press('Tab')
+    await expect(withImage.locator('[data-slot=imageWrapper] > a')).toBeFocused()
+    const ringed = withImage.locator('[data-slot=imageWrapper]')
+    await expect(ringed).toHaveCSS('outline-style', 'solid')
+    await expect(ringed).toHaveCSS('outline-width', '2px')
+    await expect(ringed).toHaveCSS('outline-offset', '3px')
+    await expect(ringed).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
   },
 
   async UHeader(page) {

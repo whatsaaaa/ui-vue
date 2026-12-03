@@ -14,9 +14,14 @@ import { transition } from './shared.ts'
  * Its dot has an edge of the border color, a border where Nuxt UI rings it, round a dot of the
  * interactive color, which forced colors paint in the text color, as they would otherwise lose
  * it with its fill. A version that is a link underlines its title under the pointer, and the
- * focus ring is the system's, around the title; its image grows a little under the pointer, only
- * for a reader who has not asked for less motion.
+ * focus ring is the system's, around the title and around its image, which is a link too; its
+ * image grows a little under the pointer or the focus, only for a reader who has not asked for
+ * less motion, so the ring shows the image's focus with or without it.
  */
+
+/** The system's focus ring around a part, as the link inside it has the focus. */
+const ringed =
+  'outline-interactive has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3'
 
 /** An image that grows under the pointer or the focus, only with motion. */
 const grows =
@@ -43,7 +48,8 @@ export default {
     },
     to: {
       true: {
-        title: `outline-interactive has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-3 hover:underline ${transition}`,
+        title: `${ringed} hover:underline ${transition}`,
+        imageWrapper: ringed,
         image: grows,
       },
     },
