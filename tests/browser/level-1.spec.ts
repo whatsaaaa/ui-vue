@@ -275,11 +275,6 @@ interface Opening {
 
 const openings: Opening[] = [
   {
-    name: 'UContextMenu',
-    open: (page) => page.getByTestId('open-UContextMenu').click({ button: 'right' }),
-    opened: '[role=menu]',
-  },
-  {
     name: 'UDashboardSearch',
     open: (page) => page.getByTestId('open-UDashboardSearch').click(),
     opened: DIALOG,

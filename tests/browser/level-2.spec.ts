@@ -85,6 +85,8 @@ for (const theme of ['dark', 'light'] as const) {
       test(`axe finds nothing on the sections of the components at level 2, on ${path}`, async ({
         page,
       }) => {
+        // a run of axe over most of the gallery, as the contrast tests of level 1 are
+        test.slow()
         await open(page, path)
         // the window grows with its content, as on a phone: axe takes what it scrolls out of
         // view for hidden. An open list held in place is checked as it would be open in an app.
@@ -322,19 +324,21 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
 
   async UInputMenu(page) {
     const input = page.getByTestId('input-menu')
+    // the list that opens over the page, apart from the listboxes the gallery lays on it
+    const list = page.locator('[data-reka-popper-content-wrapper]').getByRole('listbox')
     await input.focus()
     await page.keyboard.press('ControlOrMeta+a')
     // typing opens the list on the cities it finds, and Enter chooses the one highlighted
     await page.keyboard.type('Sub')
-    await expect(page.getByRole('option')).toHaveText(['Subotica'])
+    await expect(list.getByRole('option')).toHaveText(['Subotica'])
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('listbox')).toBeHidden()
+    await expect(list).toBeHidden()
     await expect(input).toHaveValue('Subotica')
     // the arrow keys open it and move through it, and Escape closes it as it was
     await page.keyboard.press('ArrowDown')
-    await expect(page.getByRole('listbox')).toBeVisible()
+    await expect(list).toBeVisible()
     await page.keyboard.press('Escape')
-    await expect(page.getByRole('listbox')).toBeHidden()
+    await expect(list).toBeHidden()
     await expect(input).toHaveValue('Subotica')
   },
 
@@ -363,6 +367,83 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
     await expect(segments.nth(1)).toBeFocused()
     await page.keyboard.press('ArrowDown')
     await expect(segments).toHaveText(['10', '29', 'AM'])
+  },
+
+  async UContextMenu(page) {
+    // a right click opens the menu where the pointer is, and the arrow keys move through its
+    // items, past a disabled one; Escape closes it
+    await page.getByTestId('open-context-menu').click({ button: 'right' })
+    const menu = page.getByRole('menu')
+    await expect(menu).toBeVisible()
+    const item = (name: string) => menu.locator('[role^=menuitem]', { hasText: name })
+    await page.keyboard.press('ArrowDown')
+    await expect(item('Rename')).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(item('Duplicate')).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(item('Show cancelled')).toBeFocused()
+    await expect(item('Show cancelled')).toHaveAttribute('aria-checked', 'true')
+    await page.keyboard.press('End')
+    await expect(item('Delete')).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+  },
+
+  async UListbox(page) {
+    const list = page.getByTestId('listbox').getByRole('listbox')
+    const option = (name: string) => list.getByRole('option', { name })
+    await list.focus()
+    // the arrow keys move from the chosen option, past a disabled one, and Enter chooses
+    await expect(option('Design systems')).toHaveAttribute('data-highlighted')
+    await page.keyboard.press('ArrowDown')
+    await expect(option('Forms')).toHaveAttribute('data-highlighted')
+    await page.keyboard.press('Enter')
+    await expect(option('Forms')).toHaveAttribute('aria-selected', 'true')
+    await expect(option('Design systems')).toHaveAttribute('aria-selected', 'false')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await expect(option('Accessibility')).toHaveAttribute('data-highlighted')
+    await expect(option('Tooling')).not.toHaveAttribute('data-highlighted')
+  },
+
+  async UCommandPalette(page) {
+    const palette = page.getByTestId('command-palette')
+    const result = (name: string) => palette.getByRole('option', { name })
+    await palette.getByRole('textbox').focus()
+    // what is typed narrows the results
+    await page.keyboard.type('Ana')
+    await expect(palette.getByRole('option')).toHaveCount(1)
+    await expect(result('Ana Đorđević')).toHaveAttribute('data-highlighted')
+    await page.keyboard.press('ControlOrMeta+a')
+    await page.keyboard.press('Backspace')
+    await expect(palette.getByRole('option')).toHaveCount(7)
+    // the arrow keys move from the first result, past a disabled one
+    await expect(result('Program')).toHaveAttribute('data-highlighted')
+    await page.keyboard.press('ArrowDown')
+    await expect(result('Registrations')).toHaveAttribute('data-highlighted')
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await expect(result('Jelena Petrović')).toHaveAttribute('data-highlighted')
+  },
+
+  async UTree(page) {
+    const tree = page.getByTestId('tree')
+    const row = (name: string) => tree.getByRole('treeitem', { name, exact: true })
+    await row('app').focus()
+    // the arrows up and down move from row to row, left closes a folder and right opens it
+    await page.keyboard.press('ArrowDown')
+    await expect(row('pages')).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(row('pages')).toHaveAttribute('aria-expanded', 'false')
+    await expect(row('index.vue')).toBeHidden()
+    await page.keyboard.press('ArrowRight')
+    await expect(row('pages')).toHaveAttribute('aria-expanded', 'true')
+    await page.keyboard.press('ArrowDown')
+    await expect(row('index.vue')).toBeFocused()
+    // Enter chooses the row
+    await page.keyboard.press('Enter')
+    await expect(row('index.vue')).toHaveAttribute('aria-selected', 'true')
+    await expect(row('program.vue')).toHaveAttribute('aria-selected', 'false')
   },
 
   async UFileUpload(page) {

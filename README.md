@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twenty-one more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twenty-five more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -124,10 +124,10 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
 | Element        | 19         | 6             | 5             | 8             | 18                       | 1                    | 0                  | 6                 | 10                | 3                 |
-| Form           | 21         | 11            | 6             | 4             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
-| Data           | 10         | 1             | 1             | 8             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
-| Navigation     | 8          | 2             | 0             | 6             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
-| Overlay        | 8          | 6             | 1             | 1             | 7                        | 1                    | 0                  | 6                 | 2                 | 0                 |
+| Form           | 21         | 11            | 7             | 3             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
+| Data           | 10         | 1             | 2             | 7             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
+| Navigation     | 8          | 2             | 1             | 5             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
+| Overlay        | 8          | 6             | 2             | 0             | 8                        | 0                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 8             | 15            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
 | Dashboard      | 10         | 0             | 0             | 10            | 10                       | 0                    | 0                  | 0                 | 0                 | 10                |
@@ -138,7 +138,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 26            | 21            | 139           | 173                      | 6                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 26            | 25            | 135           | 174                      | 5                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -151,7 +151,6 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
 | `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio   | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
 | `UPagination`        | 1     | 2         | overflow       | dark, light | root    | The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it                                                      |
-| `UContextMenu`       | 1     | 2         | forced-edge    | dark, light | content | Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its restyling draws the edge as a border                                                            |
 | `UContentNavigation` | 1     | 1         | overflow       | dark, light | root    | Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it |
 | `UContentToc`        | 1     | 1         | overflow       | dark, light | root    | It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it                                  |
 
@@ -159,194 +158,194 @@ The components that do not pass level 1 yet, with each check they fail:
 
 <summary>Every component</summary>
 
-| Component                   | Family         | Today | For 1.0.0 | In the gallery       | Passes level 1                                   |
-| --------------------------- | -------------- | ----- | --------- | -------------------- | ------------------------------------------------ |
-| `UAlert`                    | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UAvatar`                   | Element        | 1     | 2         | Others               | Yes                                              |
-| `UAvatarGroup`              | Element        | 1     | 2         | Others               | Yes                                              |
-| `UBadge`                    | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UBanner`                   | Element        | 2     | 2         | Gallery              | Yes                                              |
-| `UButton`                   | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UCalendar`                 | Element        | 1     | 2         | Others               | Yes                                              |
-| `UCard`                     | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UChip`                     | Element        | 1     | 2         | Others               | Yes                                              |
-| `UCollapsible`              | Element        | 1     | 1         | Others               | Yes                                              |
-| `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                              |
-| `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                              |
-| `UKbd`                      | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                              |
-| `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                              |
-| `USeparator`                | Element        | 2     | 2         | Gallery              | Yes                                              |
-| `USkeleton`                 | Element        | 2     | 2         | Gallery              | Yes                                              |
-| `UToggle`                   | Element        | 1     | 2         | Others               | No: forced-state                                 |
-| `UToggleGroup`              | Element        | 3     | 3         | Gallery              | Yes                                              |
-| `UCheckbox`                 | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UCheckboxGroup`            | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UColorPicker`              | Form           | 1     | 1         | Others               | Yes                                              |
-| `UFileUpload`               | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `UForm`                     | Form           | 1     | 1         | Others               | Yes                                              |
-| `UFormField`                | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UInput`                    | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UInputDate`                | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `UInputMenu`                | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `UInputNumber`              | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UInputRating`              | Form           | 1     | 1         | Others               | No: forced-state                                 |
-| `UInputTags`                | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `UInputTime`                | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `UListbox`                  | Form           | 1     | 2         | Others               | Yes                                              |
-| `UPinInput`                 | Form           | 2     | 2         | Gallery              | Yes                                              |
-| `URadioGroup`               | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `USelect`                   | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `USelectMenu`               | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `USlider`                   | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `USwitch`                   | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UTextarea`                 | Form           | 3     | 3         | Gallery              | Yes                                              |
-| `UAccordion`                | Data           | 1     | 3         | Others               | Yes                                              |
-| `UCarousel`                 | Data           | 1     | 1         | Others               | Yes                                              |
-| `UChart`                    | Data           | 1     | 1         | Others               | Yes                                              |
-| `UEmpty`                    | Data           | 2     | 2         | Gallery              | Yes                                              |
-| `UMarquee`                  | Data           | 1     | 1         | Others               | Yes                                              |
-| `UScrollArea`               | Data           | 1     | 1         | Others               | Yes                                              |
-| `UTable`                    | Data           | 3     | 3         | Gallery              | Yes                                              |
-| `UTimeline`                 | Data           | 1     | 2         | Others               | Yes                                              |
-| `UTree`                     | Data           | 1     | 2         | Others               | Yes                                              |
-| `UUser`                     | Data           | 1     | 2         | Others               | Yes                                              |
-| `UBreadcrumb`               | Navigation     | 1     | 3         | Others               | Yes                                              |
-| `UCommandPalette`           | Navigation     | 1     | 2         | Others               | Yes                                              |
-| `UFooterColumns`            | Navigation     | 1     | 1         | Others               | Yes                                              |
-| `ULink`                     | Navigation     | 1     | 2         | Others               | Yes                                              |
-| `UNavigationMenu`           | Navigation     | 1     | 2         | Others               | Yes                                              |
-| `UPagination`               | Navigation     | 1     | 2         | Others               | No: overflow                                     |
-| `UStepper`                  | Navigation     | 3     | 3         | Gallery              | Yes                                              |
-| `UTabs`                     | Navigation     | 3     | 3         | Gallery              | Yes                                              |
-| `UContextMenu`              | Overlay        | 1     | 2         | Others               | No: forced-edge                                  |
-| `UDrawer`                   | Overlay        | 2     | 2         | Gallery              | Yes                                              |
-| `UDropdownMenu`             | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `UModal`                    | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `UPopover`                  | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `USlideover`                | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `UToast`                    | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `UTooltip`                  | Overlay        | 3     | 3         | Gallery              | Yes                                              |
-| `UApp`                      | Layout         | 1     | 1         | No: draws nothing    | Not checked: draws nothing                       |
-| `UContainer`                | Layout         | 1     | 2         | Others               | Yes                                              |
-| `UError`                    | Layout         | 1     | 2         | Others               | Yes                                              |
-| `UFooter`                   | Layout         | 1     | 1         | Others               | Yes                                              |
-| `UHeader`                   | Layout         | 1     | 2         | Others               | Yes                                              |
-| `UMain`                     | Layout         | 1     | 1         | Others               | Yes                                              |
-| `USidebar`                  | Layout         | 1     | 1         | Others               | Yes                                              |
-| `USplitter`                 | Layout         | 1     | 1         | Others               | Yes                                              |
-| `UTheme`                    | Layout         | 1     | 1         | Others               | Yes                                              |
-| `UAuthForm`                 | Page           | 1     | 2         | Others               | Yes                                              |
-| `UBlogPost`                 | Page           | 1     | 2         | Others               | Yes                                              |
-| `UBlogPosts`                | Page           | 1     | 1         | Others               | Yes                                              |
-| `UChangelogVersion`         | Page           | 1     | 2         | Others               | Yes                                              |
-| `UChangelogVersions`        | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPage`                     | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageAnchors`              | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageAside`                | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageBody`                 | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageCTA`                  | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageCard`                 | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageColumns`              | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageFeature`              | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageGrid`                 | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageHeader`               | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageHero`                 | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageLinks`                | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPageList`                 | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageLogos`                | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPageSection`              | Page           | 2     | 2         | Gallery              | Yes                                              |
-| `UPricingPlan`              | Page           | 1     | 2         | Others               | Yes                                              |
-| `UPricingPlans`             | Page           | 1     | 1         | Others               | Yes                                              |
-| `UPricingTable`             | Page           | 1     | 2         | Others               | Yes                                              |
-| `UDashboardGroup`           | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardNavbar`          | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardPanel`           | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardResizeHandle`    | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardSearch`          | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardSearchButton`    | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardSidebar`         | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardSidebarCollapse` | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardSidebarToggle`   | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UDashboardToolbar`         | Dashboard      | 1     | 1         | Others               | Yes                                              |
-| `UChatAttachment`           | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatMessage`              | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatMessages`             | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatPalette`              | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatPrompt`               | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatPromptSubmit`         | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatReasoning`            | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatShimmer`              | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UChatTool`                 | Chat           | 1     | 1         | Others               | Yes                                              |
-| `UEditor`                   | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UEditorDragHandle`         | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UEditorEmojiMenu`          | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UEditorMentionMenu`        | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UEditorSuggestionMenu`     | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UEditorToolbar`            | Editor         | 1     | 1         | Others               | Yes                                              |
-| `UContentNavigation`        | Content        | 1     | 1         | Others               | No: overflow                                     |
-| `UContentSearch`            | Content        | 1     | 1         | Others               | Yes                                              |
-| `UContentSearchButton`      | Content        | 1     | 1         | Others               | Yes                                              |
-| `UContentSurround`          | Content        | 1     | 1         | Others               | Yes                                              |
-| `UContentToc`               | Content        | 1     | 1         | Others               | No: overflow                                     |
-| `UColorModeAvatar`          | Color mode     | 1     | 1         | Others               | Yes                                              |
-| `UColorModeButton`          | Color mode     | 1     | 1         | Others               | Yes                                              |
-| `UColorModeImage`           | Color mode     | 1     | 1         | Others               | Yes                                              |
-| `UColorModeSelect`          | Color mode     | 1     | 1         | Others               | Yes                                              |
-| `UColorModeSwitch`          | Color mode     | 1     | 1         | Others               | Yes                                              |
-| `ULocaleSelect`             | Locale         | 1     | 1         | Others               | Yes                                              |
-| `ProseA`                    | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseAccordion`            | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseAccordionItem`        | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseBadge`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseBlockquote`           | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCallout`              | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCard`                 | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCardGroup`            | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCaution`              | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCode`                 | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCodeCollapse`         | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCodeGroup`            | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCodeIcon`             | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCodePreview`          | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCodeTree`             | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseCollapsible`          | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseEm`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseField`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseFieldGroup`           | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseH1`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseH2`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseH3`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseH4`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseHr`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseIcon`                 | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseImg`                  | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseKbd`                  | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseLi`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseNote`                 | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseOl`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseP`                    | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProsePre`                  | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProsePrompt`               | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseScript`               | Prose          | 1     | 1         | No: draws nothing    | Not checked: draws nothing                       |
-| `ProseSteps`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseStrong`               | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTable`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTabs`                 | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTabsItem`             | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTbody`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTd`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTh`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseThead`                | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTip`                  | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseTr`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseUl`                   | Prose          | 1     | 1         | Others               | Yes                                              |
-| `ProseWarning`              | Prose          | 1     | 1         | Others               | Yes                                              |
-| `UContextMenuContent`       | Internal parts | 1     | 2         | No: an internal part | No: forced-edge (checked through `UContextMenu`) |
-| `UDropdownMenuContent`      | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UDropdownMenu`)            |
-| `ULinkBase`                 | Internal parts | 1     | 1         | No: an internal part | Yes (checked through `ULink`)                    |
-| `UOverlayProvider`          | Internal parts | 1     | 1         | No: draws nothing    | Not checked: draws nothing                       |
-| `UToaster`                  | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UToast`)                   |
+| Component                   | Family         | Today | For 1.0.0 | In the gallery       | Passes level 1                        |
+| --------------------------- | -------------- | ----- | --------- | -------------------- | ------------------------------------- |
+| `UAlert`                    | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UAvatar`                   | Element        | 1     | 2         | Others               | Yes                                   |
+| `UAvatarGroup`              | Element        | 1     | 2         | Others               | Yes                                   |
+| `UBadge`                    | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UBanner`                   | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `UButton`                   | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UCalendar`                 | Element        | 1     | 2         | Others               | Yes                                   |
+| `UCard`                     | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UChip`                     | Element        | 1     | 2         | Others               | Yes                                   |
+| `UCollapsible`              | Element        | 1     | 1         | Others               | Yes                                   |
+| `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                   |
+| `UKbd`                      | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UProgress`                 | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                   |
+| `USeparator`                | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `USkeleton`                 | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `UToggle`                   | Element        | 1     | 2         | Others               | No: forced-state                      |
+| `UToggleGroup`              | Element        | 3     | 3         | Gallery              | Yes                                   |
+| `UCheckbox`                 | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UCheckboxGroup`            | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UColorPicker`              | Form           | 1     | 1         | Others               | Yes                                   |
+| `UFileUpload`               | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UForm`                     | Form           | 1     | 1         | Others               | Yes                                   |
+| `UFormField`                | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UInput`                    | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UInputDate`                | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UInputMenu`                | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UInputNumber`              | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UInputRating`              | Form           | 1     | 1         | Others               | No: forced-state                      |
+| `UInputTags`                | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UInputTime`                | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UListbox`                  | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `UPinInput`                 | Form           | 2     | 2         | Gallery              | Yes                                   |
+| `URadioGroup`               | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `USelect`                   | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `USelectMenu`               | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `USlider`                   | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `USwitch`                   | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UTextarea`                 | Form           | 3     | 3         | Gallery              | Yes                                   |
+| `UAccordion`                | Data           | 1     | 3         | Others               | Yes                                   |
+| `UCarousel`                 | Data           | 1     | 1         | Others               | Yes                                   |
+| `UChart`                    | Data           | 1     | 1         | Others               | Yes                                   |
+| `UEmpty`                    | Data           | 2     | 2         | Gallery              | Yes                                   |
+| `UMarquee`                  | Data           | 1     | 1         | Others               | Yes                                   |
+| `UScrollArea`               | Data           | 1     | 1         | Others               | Yes                                   |
+| `UTable`                    | Data           | 3     | 3         | Gallery              | Yes                                   |
+| `UTimeline`                 | Data           | 1     | 2         | Others               | Yes                                   |
+| `UTree`                     | Data           | 2     | 2         | Gallery              | Yes                                   |
+| `UUser`                     | Data           | 1     | 2         | Others               | Yes                                   |
+| `UBreadcrumb`               | Navigation     | 1     | 3         | Others               | Yes                                   |
+| `UCommandPalette`           | Navigation     | 2     | 2         | Gallery              | Yes                                   |
+| `UFooterColumns`            | Navigation     | 1     | 1         | Others               | Yes                                   |
+| `ULink`                     | Navigation     | 1     | 2         | Others               | Yes                                   |
+| `UNavigationMenu`           | Navigation     | 1     | 2         | Others               | Yes                                   |
+| `UPagination`               | Navigation     | 1     | 2         | Others               | No: overflow                          |
+| `UStepper`                  | Navigation     | 3     | 3         | Gallery              | Yes                                   |
+| `UTabs`                     | Navigation     | 3     | 3         | Gallery              | Yes                                   |
+| `UContextMenu`              | Overlay        | 2     | 2         | Gallery              | Yes                                   |
+| `UDrawer`                   | Overlay        | 2     | 2         | Gallery              | Yes                                   |
+| `UDropdownMenu`             | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `UModal`                    | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `UPopover`                  | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `USlideover`                | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `UToast`                    | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `UTooltip`                  | Overlay        | 3     | 3         | Gallery              | Yes                                   |
+| `UApp`                      | Layout         | 1     | 1         | No: draws nothing    | Not checked: draws nothing            |
+| `UContainer`                | Layout         | 1     | 2         | Others               | Yes                                   |
+| `UError`                    | Layout         | 1     | 2         | Others               | Yes                                   |
+| `UFooter`                   | Layout         | 1     | 1         | Others               | Yes                                   |
+| `UHeader`                   | Layout         | 1     | 2         | Others               | Yes                                   |
+| `UMain`                     | Layout         | 1     | 1         | Others               | Yes                                   |
+| `USidebar`                  | Layout         | 1     | 1         | Others               | Yes                                   |
+| `USplitter`                 | Layout         | 1     | 1         | Others               | Yes                                   |
+| `UTheme`                    | Layout         | 1     | 1         | Others               | Yes                                   |
+| `UAuthForm`                 | Page           | 1     | 2         | Others               | Yes                                   |
+| `UBlogPost`                 | Page           | 1     | 2         | Others               | Yes                                   |
+| `UBlogPosts`                | Page           | 1     | 1         | Others               | Yes                                   |
+| `UChangelogVersion`         | Page           | 1     | 2         | Others               | Yes                                   |
+| `UChangelogVersions`        | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPage`                     | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageAnchors`              | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageAside`                | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageBody`                 | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageCTA`                  | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageCard`                 | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageColumns`              | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageFeature`              | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageGrid`                 | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageHeader`               | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageHero`                 | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageLinks`                | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPageList`                 | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageLogos`                | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPageSection`              | Page           | 2     | 2         | Gallery              | Yes                                   |
+| `UPricingPlan`              | Page           | 1     | 2         | Others               | Yes                                   |
+| `UPricingPlans`             | Page           | 1     | 1         | Others               | Yes                                   |
+| `UPricingTable`             | Page           | 1     | 2         | Others               | Yes                                   |
+| `UDashboardGroup`           | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardNavbar`          | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardPanel`           | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardResizeHandle`    | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardSearch`          | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardSearchButton`    | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardSidebar`         | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardSidebarCollapse` | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardSidebarToggle`   | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UDashboardToolbar`         | Dashboard      | 1     | 1         | Others               | Yes                                   |
+| `UChatAttachment`           | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatMessage`              | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatMessages`             | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatPalette`              | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatPrompt`               | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatPromptSubmit`         | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatReasoning`            | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatShimmer`              | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UChatTool`                 | Chat           | 1     | 1         | Others               | Yes                                   |
+| `UEditor`                   | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UEditorDragHandle`         | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UEditorEmojiMenu`          | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UEditorMentionMenu`        | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UEditorSuggestionMenu`     | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UEditorToolbar`            | Editor         | 1     | 1         | Others               | Yes                                   |
+| `UContentNavigation`        | Content        | 1     | 1         | Others               | No: overflow                          |
+| `UContentSearch`            | Content        | 1     | 1         | Others               | Yes                                   |
+| `UContentSearchButton`      | Content        | 1     | 1         | Others               | Yes                                   |
+| `UContentSurround`          | Content        | 1     | 1         | Others               | Yes                                   |
+| `UContentToc`               | Content        | 1     | 1         | Others               | No: overflow                          |
+| `UColorModeAvatar`          | Color mode     | 1     | 1         | Others               | Yes                                   |
+| `UColorModeButton`          | Color mode     | 1     | 1         | Others               | Yes                                   |
+| `UColorModeImage`           | Color mode     | 1     | 1         | Others               | Yes                                   |
+| `UColorModeSelect`          | Color mode     | 1     | 1         | Others               | Yes                                   |
+| `UColorModeSwitch`          | Color mode     | 1     | 1         | Others               | Yes                                   |
+| `ULocaleSelect`             | Locale         | 1     | 1         | Others               | Yes                                   |
+| `ProseA`                    | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseAccordion`            | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseAccordionItem`        | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseBadge`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseBlockquote`           | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCallout`              | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCard`                 | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCardGroup`            | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCaution`              | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCode`                 | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCodeCollapse`         | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCodeGroup`            | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCodeIcon`             | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCodePreview`          | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCodeTree`             | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseCollapsible`          | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseEm`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseField`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseFieldGroup`           | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseH1`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseH2`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseH3`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseH4`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseHr`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseIcon`                 | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseImg`                  | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseKbd`                  | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseLi`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseNote`                 | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseOl`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseP`                    | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProsePre`                  | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProsePrompt`               | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseScript`               | Prose          | 1     | 1         | No: draws nothing    | Not checked: draws nothing            |
+| `ProseSteps`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseStrong`               | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTable`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTabs`                 | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTabsItem`             | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTbody`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTd`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTh`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseThead`                | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTip`                  | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseTr`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseUl`                   | Prose          | 1     | 1         | Others               | Yes                                   |
+| `ProseWarning`              | Prose          | 1     | 1         | Others               | Yes                                   |
+| `UContextMenuContent`       | Internal parts | 1     | 2         | No: an internal part | Yes (checked through `UContextMenu`)  |
+| `UDropdownMenuContent`      | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UDropdownMenu`) |
+| `ULinkBase`                 | Internal parts | 1     | 1         | No: an internal part | Yes (checked through `ULink`)         |
+| `UOverlayProvider`          | Internal parts | 1     | 1         | No: draws nothing    | Not checked: draws nothing            |
+| `UToaster`                  | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UToast`)        |
 
 </details>
 

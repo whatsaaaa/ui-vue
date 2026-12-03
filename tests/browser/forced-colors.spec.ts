@@ -17,12 +17,27 @@ type Findings = string[]
  * text field is inside it, as a tag field's is, a date field and a file upload's area. A field
  * draws it as a border, not a ring, so the parts with a ring leave it out. The button that opens
  * an input menu's list is inside its field.
+ *
+ * The search at the top of a list, a listbox's or a command palette's, is the bare field: its edge
+ * is the line under it, which parts it from the list's options, a border too.
  */
 function fieldEdges(within: Locator): Promise<Findings> {
   return within.evaluate((root) => {
     const findings: string[] = []
+    for (const search of root.querySelectorAll<HTMLElement>('[data-slot=input]:has(> input)')) {
+      if (!search.checkVisibility()) continue
+      const style = getComputedStyle(search)
+      if (
+        parseFloat(style.borderBottomWidth) < 1 ||
+        style.borderBottomStyle !== 'solid' ||
+        style.borderBottomColor === window.systemColor(search, 'Canvas')
+      )
+        findings.push(
+          `the search ${search.querySelector('input')!.placeholder}: its line is ${style.borderBottomWidth} ${style.borderBottomStyle} ${style.borderBottomColor}`,
+        )
+    }
     const parts = root.querySelectorAll<HTMLElement>(
-      'input:not([type=checkbox], [type=radio], [type=hidden]), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]',
+      'input:not([type=checkbox], [type=radio], [type=hidden], [data-slot=input] > input), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]',
     )
     // the field a text field is in, where the field draws the edge around it and its tags
     const fields = [...parts].map((part) =>
@@ -872,7 +887,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
         page.getByTestId('select-menu'),
       ]) {
         await trigger.click()
-        const list = page.locator('[data-slot=content]:is([role=listbox], :has([role=listbox]))')
+        // the list that opens over the page, apart from the listboxes the gallery lays on it
+        const list = page.locator(
+          '[data-reka-popper-content-wrapper] [data-slot=content]:is([role=listbox], :has([role=listbox]))',
+        )
         await expect(list).toHaveCount(1)
         await page.keyboard.press('ArrowDown')
         expect(await edges(list)).toEqual([])
@@ -1001,6 +1019,150 @@ for (const colorScheme of ['dark', 'light'] as const) {
       const drawers = page.locator('#drawer')
       expect(await edges(drawers)).toEqual([])
       expect(await icons(drawers)).toEqual([])
+    })
+
+    test("a menu's list and a listbox keep their edges and the lines between their groups as borders, the highlighted item is outlined, a disabled one is gray, and a chosen row of a tree is in the selection colors", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The menus are in the gallery')
+      /** What is wrong with the lists, the items and the rows within a part of the page. */
+      const listFindings = (within: Locator) =>
+        within.evaluate((root) => {
+          const findings: string[] = []
+          const name = (element: Element) =>
+            `${element.closest('section[id]')?.id} ${element.getAttribute('role')} ${element.textContent?.trim().slice(0, 20)}`
+          const border = (what: string, element: Element) => {
+            if (!window.hasBorder(element)) {
+              const style = getComputedStyle(element)
+              findings.push(
+                `${what}: the edge is ${style.borderWidth} ${style.borderStyle} ${style.borderColor}`,
+              )
+            }
+          }
+          // each list in its edge, and a line between two of its groups
+          const lists = root.querySelectorAll('[role=menu], [data-slot=root]:has(> [role=listbox])')
+          for (const list of lists) {
+            border(name(list), list)
+            const groups = [...list.querySelectorAll('[data-slot=group]')]
+            for (const [index, group] of groups.slice(0, -1).entries()) {
+              const below = getComputedStyle(group).borderBottomStyle
+              const above = getComputedStyle(groups[index + 1]!).borderTopStyle
+              if (below !== 'solid' && above !== 'solid')
+                findings.push(`${name(list)}: no line under group ${index + 1}`)
+            }
+          }
+          // a line in a group, a separator
+          for (const separator of root.querySelectorAll('[data-slot=separator]')) {
+            const style = getComputedStyle(separator)
+            if (parseFloat(style.borderBottomWidth) < 1 || style.borderBottomStyle !== 'solid')
+              findings.push(`${name(separator)}: the separator is ${style.borderBottom}`)
+          }
+          // the highlighted item, outlined in the selection color, and a disabled one, gray
+          const items = root.querySelectorAll(
+            '[role^=menuitem][data-highlighted], [role^=menuitem].demo-highlighted, [role=option][data-highlighted]:not([data-disabled])',
+          )
+          if (items.length === 0 && root.querySelector('[role=menu], [role=listbox]'))
+            findings.push('no item is highlighted')
+          for (const item of items) {
+            const edge = getComputedStyle(item, '::before').borderTopColor
+            if (edge !== window.systemColor(item, 'Highlight'))
+              findings.push(`${name(item)}: the highlighted item's edge is ${edge}`)
+          }
+          for (const item of root.querySelectorAll('[role^=menuitem][data-disabled]')) {
+            const color = getComputedStyle(item).color
+            if (color !== window.systemColor(item, 'GrayText'))
+              findings.push(`${name(item)}: the disabled item is ${color}`)
+          }
+          // a chosen row of a tree, in the selection's colors
+          for (const row of root.querySelectorAll('[role=treeitem][aria-selected=true]')) {
+            const fill = getComputedStyle(row).backgroundColor
+            const color = getComputedStyle(row).color
+            const disabled = row.hasAttribute('data-disabled')
+            const [on, text] = disabled ? ['GrayText', 'Canvas'] : ['Highlight', 'HighlightText']
+            if (fill !== window.systemColor(row, on) || color !== window.systemColor(row, text))
+              findings.push(`${name(row)}: the chosen row is ${color} on ${fill}`)
+          }
+          return findings
+        })
+
+      // the context menus held open in place, each with its first item highlighted
+      await openWithSystemColors(page, '/open')
+      const menus = page.locator('#context-menu')
+      // inert, as each is a picture: hidden from the roles Playwright finds
+      await expect(menus.locator('[role=menu]')).toHaveCount(5)
+      expect(await listFindings(menus)).toEqual([])
+      expect(await edges(menus)).toEqual([])
+      expect(await icons(menus)).toEqual([])
+
+      // the listboxes, the command palettes and the trees of the gallery
+      await openWithSystemColors(page)
+      for (const id of ['#listbox', '#command-palette', '#tree']) {
+        const section = page.locator(id)
+        expect(await listFindings(section), id).toEqual([])
+        expect(await icons(section), id).toEqual([])
+      }
+
+      // a row of a tree under the pointer, outlined in the selection color
+      const row = page.getByTestId('tree').getByRole('treeitem', { name: 'index.vue' })
+      await row.hover()
+      await expect
+        .poll(() =>
+          row.evaluate(
+            (row) =>
+              getComputedStyle(row, '::before').borderTopColor ===
+              window.systemColor(row, 'Highlight'),
+          ),
+        )
+        .toBe(true)
+    })
+
+    /** Opens the gallery's context menu with a right click, and finds an item of it by its label. */
+    async function openContextMenu(page: Page) {
+      await openWithSystemColors(page)
+      await page.getByTestId('open-context-menu').click({ button: 'right' })
+      const menu = page.getByRole('menu').first()
+      await expect(menu).toBeVisible()
+      return (name: string) => menu.locator('[role^=menuitem]', { hasText: name })
+    }
+
+    /** Whether an item's fill, which forced colors paint as the page, is outlined. */
+    const outlined = (item: Locator) =>
+      item.evaluate(
+        (item) =>
+          getComputedStyle(item, '::before').borderTopColor ===
+          window.systemColor(item, 'Highlight'),
+      )
+
+    test("a context menu's link to the page it is on is outlined in the selection color, as its fill is gone", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
+      const item = await openContextMenu(page)
+      // the link to the gallery, with neither the pointer nor the keys on it
+      const link = item('Open the registration')
+      await expect(link).not.toHaveAttribute('data-highlighted')
+      expect(await outlined(link)).toBe(true)
+    })
+
+    test("a context menu's item whose submenu is open is outlined in the selection color, as its fill is gone", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
+      const item = await openContextMenu(page)
+      const parent = item('Send the ticket')
+      await parent.hover()
+      await expect(page.getByRole('menu')).toHaveCount(2)
+      await expect(parent).toHaveAttribute('data-state', 'open')
+      // Reka keeps the item of a submenu the pointer or the keys open highlighted, which is
+      // outlined on its own; one its open prop opens is not, as the item reads without it here
+      const edge = await parent.evaluate((item) => {
+        item.removeAttribute('data-highlighted')
+        return (
+          getComputedStyle(item, '::before').borderTopColor ===
+          window.systemColor(item, 'Highlight')
+        )
+      })
+      expect(edge).toBe(true)
     })
 
     // The parity helper takes an outline for an edge, where these specs keep a border, and reads

@@ -15,6 +15,7 @@ const sections = [
   { id: 'pin-input', label: 'UPinInput' },
   { id: 'file-upload', label: 'UFileUpload' },
   { id: 'field-group', label: 'UFieldGroup' },
+  { id: 'listbox', label: 'UListbox' },
   { id: 'checkbox', label: 'UCheckbox' },
   { id: 'checkbox-group', label: 'UCheckboxGroup' },
   { id: 'radio-group', label: 'URadioGroup' },
@@ -24,13 +25,16 @@ const sections = [
   { id: 'card', label: 'UCard' },
   { id: 'modal', label: 'UModal' },
   { id: 'drawer', label: 'UDrawer' },
+  { id: 'context-menu', label: 'UContextMenu' },
   { id: 'slideover', label: 'USlideover' },
   { id: 'popover', label: 'UPopover' },
   { id: 'dropdown-menu', label: 'UDropdownMenu' },
   { id: 'tooltip', label: 'UTooltip' },
   { id: 'toast', label: 'UToast' },
   { id: 'table', label: 'UTable' },
+  { id: 'tree', label: 'UTree' },
   { id: 'tabs', label: 'UTabs' },
+  { id: 'command-palette', label: 'UCommandPalette' },
   { id: 'stepper', label: 'UStepper' },
   { id: 'progress', label: 'UProgress' },
   { id: 'banner', label: 'UBanner' },
@@ -51,7 +55,7 @@ const sections = [
 <template>
   <GalleryFrame
     title="Nuxt UI on the design system"
-    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields, the progress bar, the banner, the separator, the skeleton, the empty state, the drawer and the blocks of a landing page restyled on its tiers."
+    lead="The Nuxt UI components the package themes, dressed in the Whatsaaaa design system through its central config, in the dark and the light theme: the ones held to a spec of the system, and the fields, the progress bar, the banner, the separator, the skeleton, the empty state, the drawer, the blocks of a landing page and the menus restyled on its tiers."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -80,6 +84,7 @@ const sections = [
     <SectionsPinInputSection />
     <SectionsFileUploadSection />
     <SectionsFieldGroupSection />
+    <SectionsListboxSection />
     <SectionsCheckboxSection />
     <SectionsCheckboxGroupSection />
     <SectionsRadioGroupSection />
@@ -89,13 +94,16 @@ const sections = [
     <SectionsCardSection />
     <SectionsModalSection />
     <SectionsDrawerSection />
+    <SectionsContextMenuSection />
     <SectionsSlideoverSection />
     <SectionsPopoverSection />
     <SectionsDropdownMenuSection />
     <SectionsTooltipSection />
     <SectionsToastSection />
     <SectionsTableSection />
+    <SectionsTreeSection />
     <SectionsTabsSection />
+    <SectionsCommandPaletteSection />
     <SectionsStepperSection />
     <SectionsProgressSection />
     <SectionsBannerSection />

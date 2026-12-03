@@ -38,18 +38,6 @@ const history = [
   { date: 'Mar 4', title: 'Paid', description: '€420.00 by card', icon: 'i-lucide-credit-card' },
   { date: 'May 10', title: 'Checked in', description: 'Belgrade', icon: 'i-lucide-map-pin' },
 ]
-
-const files = [
-  {
-    label: 'app',
-    defaultExpanded: true,
-    children: [
-      { label: 'pages', children: [{ label: 'index.vue', icon: 'i-lucide-file' }] },
-      { label: 'app.vue', icon: 'i-lucide-file' },
-    ],
-  },
-  { label: 'nuxt.config.ts', icon: 'i-lucide-file' },
-]
 </script>
 
 <template>
@@ -102,10 +90,6 @@ const files = [
 
   <OthersSample name="UTimeline">
     <UTimeline :items="history" :default-value="1" class="w-72" />
-  </OthersSample>
-
-  <OthersSample name="UTree">
-    <UTree :items="files" class="w-56" />
   </OthersSample>
 
   <OthersSample name="UUser">

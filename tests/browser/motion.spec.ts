@@ -151,12 +151,12 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)
       await page.getByTestId('select-days').click()
-      const list = page.getByRole('listbox')
+      // the list that opens over the page, apart from the listboxes the gallery lays on it
+      const list = page.locator('[data-reka-popper-content-wrapper]').getByRole('listbox')
       await expect(list).toBeVisible()
-      const animation = await page.evaluate(() => {
-        const content = document.querySelector('[role=listbox]')!.closest('[data-state]')!
-        return getComputedStyle(content).animationName
-      })
+      const animation = await list.evaluate(
+        (list) => getComputedStyle(list.closest('[data-state]')!).animationName,
+      )
       expect(animation).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
     })
 
@@ -184,6 +184,28 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         ),
       )
       for (const transition of transitions) expect(transition).toMatch(/^(none|all) 0s$/)
+    })
+
+    test("a context menu's list grows in from the pointer, or only fades, and its highlighted item moves at once", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
+      await open(page)
+      await page.getByTestId('open-context-menu').click({ button: 'right' })
+      const menu = page.getByRole('menu')
+      await expect(menu).toBeVisible()
+      const motion = await menu.evaluate((menu) => {
+        const item = menu.querySelector('[role^=menuitem]')!
+        return {
+          animation: getComputedStyle(menu).animationName,
+          duration: getComputedStyle(menu).animationDuration,
+          item: getComputedStyle(item).transitionProperty,
+          fill: getComputedStyle(item, '::before').transitionProperty,
+        }
+      })
+      expect(motion.animation).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
+      expect(milliseconds(motion.duration)).toBe(milliseconds(await token(page, 'duration-fast')))
+      expect([motion.item, motion.fill]).toEqual(['none', 'none'])
     })
 
     test('a popover fades in at the base duration, and slides away from its trigger only with motion', async ({

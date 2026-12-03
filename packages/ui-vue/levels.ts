@@ -169,7 +169,7 @@ export const components = {
   },
   UInputTags: { family: 'form', today: 2, target: 2 },
   UInputTime: { family: 'form', today: 2, target: 2 },
-  UListbox: { family: 'form', today: 1, target: 2 },
+  UListbox: { family: 'form', today: 2, target: 2 },
   UPinInput: { family: 'form', today: 2, target: 2 },
   URadioGroup: { family: 'form', today: 3, target: 3 },
   USelect: { family: 'form', today: 3, target: 3 },
@@ -187,12 +187,12 @@ export const components = {
   UScrollArea: { family: 'data', today: 1, target: 1 },
   UTable: { family: 'data', today: 3, target: 3 },
   UTimeline: { family: 'data', today: 1, target: 2 },
-  UTree: { family: 'data', today: 1, target: 2 },
+  UTree: { family: 'data', today: 2, target: 2 },
   UUser: { family: 'data', today: 1, target: 2 },
 
   // navigation
   UBreadcrumb: { family: 'navigation', today: 1, target: 3 },
-  UCommandPalette: { family: 'navigation', today: 1, target: 2 },
+  UCommandPalette: { family: 'navigation', today: 2, target: 2 },
   UFooterColumns: { family: 'navigation', today: 1, target: 1 },
   ULink: { family: 'navigation', today: 1, target: 2 },
   UNavigationMenu: { family: 'navigation', today: 1, target: 2 },
@@ -213,19 +213,7 @@ export const components = {
   UTabs: { family: 'navigation', today: 3, target: 3 },
 
   // overlay
-  UContextMenu: {
-    family: 'overlay',
-    today: 1,
-    target: 2,
-    fails: [
-      {
-        check: 'forced-edge',
-        themes: ['dark', 'light'],
-        slots: ['content'],
-        note: 'Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its restyling draws the edge as a border',
-      },
-    ],
-  },
+  UContextMenu: { family: 'overlay', today: 2, target: 2 },
   UDrawer: { family: 'overlay', today: 2, target: 2 },
   UDropdownMenu: { family: 'overlay', today: 3, target: 3 },
   UModal: { family: 'overlay', today: 3, target: 3 },
