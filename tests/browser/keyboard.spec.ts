@@ -45,7 +45,7 @@ function focusRing(page: Page) {
   })
 }
 
-/** How many stops the Tab key may make before the focus comes round: the gallery has some 830. */
+/** How many stops the Tab key may make before the focus comes round: the gallery has some 860. */
 const MAX_STOPS = 1200
 
 test('every control the Tab key reaches shows the focus ring', async ({ page }) => {

@@ -13,6 +13,14 @@ import { expectDrawn, playground, waitForNoFindings } from './pages.ts'
 type Findings = string[]
 
 /**
+ * The search at the top of a list: the input slot right inside a listbox's or a command palette's
+ * root, a select menu's focus scope or a dropdown menu's content. An auth form's fields are in an
+ * input slot too, but inside their form fields, and are fields as any other is.
+ */
+const SEARCHES =
+  ':is([data-slot=root], [data-slot=focusScope], [data-slot=content]) > [data-slot=input]'
+
+/**
  * Every field has an edge: a text field, the trigger of a select or a select menu, a field whose
  * text field is inside it, as a tag field's is, a date field and a file upload's area. A field
  * draws it as a border, not a ring, so the parts with a ring leave it out. The button that opens
@@ -22,9 +30,9 @@ type Findings = string[]
  * is the line under it, which parts it from the list's options, a border too.
  */
 function fieldEdges(within: Locator): Promise<Findings> {
-  return within.evaluate((root) => {
+  return within.evaluate((root, searches) => {
     const findings: string[] = []
-    for (const search of root.querySelectorAll<HTMLElement>('[data-slot=input]:has(> input)')) {
+    for (const search of root.querySelectorAll<HTMLElement>(`${searches}:has(> input)`)) {
       if (!search.checkVisibility()) continue
       const style = getComputedStyle(search)
       if (
@@ -37,7 +45,7 @@ function fieldEdges(within: Locator): Promise<Findings> {
         )
     }
     const parts = root.querySelectorAll<HTMLElement>(
-      'input:not([type=checkbox], [type=radio], [type=hidden], [data-slot=input] > input), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]',
+      `input:not([type=checkbox], [type=radio], [type=hidden], ${searches} > input), button[role=combobox], button[aria-haspopup=listbox]:not([data-slot=trailing]), [data-slot=base]:has(> [data-slot=segment]), [data-slot=base][data-dragging]`,
     )
     // the field a text field is in, where the field draws the edge around it and its tags
     const fields = [...parts].map((part) =>
@@ -57,7 +65,7 @@ function fieldEdges(within: Locator): Promise<Findings> {
       }
     }
     return findings
-  })
+  }, SEARCHES)
 }
 
 /**
