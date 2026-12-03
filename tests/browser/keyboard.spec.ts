@@ -45,8 +45,8 @@ function focusRing(page: Page) {
   })
 }
 
-/** How many stops the Tab key may make before the focus comes round: the gallery has some 500. */
-const MAX_STOPS = 800
+/** How many stops the Tab key may make before the focus comes round: the gallery has some 800. */
+const MAX_STOPS = 1000
 
 test('every control the Tab key reaches shows the focus ring', async ({ page }) => {
   // a stop takes a reading of the page
@@ -93,7 +93,10 @@ test.describe('the gallery', () => {
     await page.keyboard.press('ArrowDown')
     await expect(option('Day two, May 11')).toBeFocused()
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('listbox')).toBeHidden()
+    // the list that opened over the page, apart from the listboxes the gallery lays on it
+    await expect(
+      page.locator('[data-reka-popper-content-wrapper]').getByRole('listbox'),
+    ).toBeHidden()
     await expect(select).toHaveText('Day two, May 11')
     await expect(select).toBeFocused()
 
@@ -113,9 +116,11 @@ test.describe('the gallery', () => {
     await menu.focus()
     await page.keyboard.press('Enter')
     // the search at the top of the list
-    await expect(page.locator('[data-slot=content]').getByRole('combobox')).toBeFocused()
+    await expect(
+      page.locator('[data-reka-popper-content-wrapper]').getByRole('combobox'),
+    ).toBeFocused()
     await page.keyboard.type('Pra')
-    const options = page.getByRole('option')
+    const options = page.locator('[data-reka-popper-content-wrapper]').getByRole('option')
     await expect(options).toHaveCount(1)
     await page.keyboard.press('Enter')
     await expect(menu).toHaveText('Prague')

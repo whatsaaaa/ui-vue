@@ -5,6 +5,8 @@ import button from './button.ts'
 import card from './card.ts'
 import checkboxGroup from './checkbox-group.ts'
 import checkbox from './checkbox.ts'
+import commandPalette from './command-palette.ts'
+import contextMenu from './context-menu.ts'
 import drawer from './drawer.ts'
 import dropdownMenu from './dropdown-menu.ts'
 import empty from './empty.ts'
@@ -18,6 +20,7 @@ import inputTags from './input-tags.ts'
 import inputTime from './input-time.ts'
 import input from './input.ts'
 import kbd from './kbd.ts'
+import listbox from './listbox.ts'
 import modal from './modal.ts'
 import pageAnchors from './page-anchors.ts'
 import pageCard from './page-card.ts'
@@ -46,6 +49,7 @@ import textarea from './textarea.ts'
 import toast from './toast.ts'
 import toggleGroup from './toggle-group.ts'
 import tooltip from './tooltip.ts'
+import tree from './tree.ts'
 
 /*
  * The names the design system's Tailwind entry adds to Tailwind's. tailwind-merge, which Nuxt UI
@@ -147,6 +151,8 @@ export const ui = {
   card,
   checkbox,
   checkboxGroup,
+  commandPalette,
+  contextMenu,
   drawer,
   dropdownMenu,
   empty,
@@ -160,6 +166,7 @@ export const ui = {
   inputTags,
   inputTime,
   kbd,
+  listbox,
   modal,
   pageAnchors,
   pageCard,
@@ -187,4 +194,5 @@ export const ui = {
   toast,
   toggleGroup,
   tooltip,
+  tree,
 }

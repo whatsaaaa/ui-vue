@@ -1,13 +1,6 @@
 <script setup lang="ts">
 const color = ref('#9ccfd8')
 const rating = ref(4)
-const track = ref('systems')
-const tracks = [
-  { label: 'Design systems', value: 'systems' },
-  { label: 'Forms', value: 'forms' },
-  { label: 'Accessibility', value: 'accessibility' },
-  { label: 'Tooling', value: 'tooling' },
-]
 
 const state = reactive({ name: 'Milica Jovanović', email: 'milica@example.com' })
 </script>
@@ -33,9 +26,5 @@ const state = reactive({ name: 'Milica Jovanović', email: 'milica@example.com' 
     <UFormField label="How was the workshop?">
       <UInputRating v-model="rating" />
     </UFormField>
-  </OthersSample>
-
-  <OthersSample name="UListbox">
-    <UListbox v-model="track" :items="tracks" value-key="value" class="w-56" aria-label="Track" />
   </OthersSample>
 </template>

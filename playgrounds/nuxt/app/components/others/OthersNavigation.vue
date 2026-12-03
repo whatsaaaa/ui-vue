@@ -5,26 +5,6 @@ const crumbs = [
   { label: 'Forms that check themselves' },
 ]
 
-const commands = [
-  {
-    id: 'pages',
-    label: 'Pages',
-    items: [
-      { label: 'Registrations', icon: 'i-lucide-ticket', kbds: ['G', 'R'] },
-      { label: 'Workshops', icon: 'i-lucide-presentation' },
-      { label: 'Settings', icon: 'i-lucide-settings', suffix: 'Account' },
-    ],
-  },
-  {
-    id: 'people',
-    label: 'People',
-    items: [
-      { label: 'Milica Jovanović', avatar: { alt: 'Milica Jovanović' } },
-      { label: 'Nikola Petrović', avatar: { alt: 'Nikola Petrović' } },
-    ],
-  },
-]
-
 const columns = [
   {
     label: 'Conference',
@@ -60,15 +40,6 @@ const menu = [
 <template>
   <OthersSample name="UBreadcrumb">
     <UBreadcrumb :items="crumbs" />
-  </OthersSample>
-
-  <OthersSample name="UCommandPalette">
-    <UCommandPalette
-      :groups="commands"
-      placeholder="Search pages and people"
-      :autofocus="false"
-      class="h-80 w-full max-w-md rounded-lg border-thin border-border"
-    />
   </OthersSample>
 
   <OthersSample name="UFooterColumns">

@@ -11,19 +11,21 @@ import {
   OthersLayout,
   OthersLocale,
   OthersNavigation,
-  OthersOverlay,
   OthersPage,
   OthersProse,
 } from '#components'
 import { type ComponentLevels, type Family, components, families, shownOn } from '#levels'
 
-/** The examples of each family. The internal parts have none: their components draw them. */
+/**
+ * The examples of each family. The overlays have none: the gallery shows every one. The internal
+ * parts have none: their components draw them.
+ */
 const samples = {
   element: OthersElement,
   form: OthersForm,
   data: OthersData,
   navigation: OthersNavigation,
-  overlay: OthersOverlay,
+  overlay: undefined,
   layout: OthersLayout,
   page: OthersPage,
   dashboard: OthersDashboard,

@@ -159,9 +159,7 @@ describe("the README's coverage tables", () => {
           `${passes.get(unshown.drawnBy)} (checked through \`${unshown.drawnBy}\`)`,
         )
     }
-    // the list the context menu draws fails where the menu does
-    expect(passes.get('UContextMenuContent')).toBe(
-      'No: forced-edge (checked through `UContextMenu`)',
-    )
+    // the list the dropdown menu draws passes where the menu does
+    expect(passes.get('UDropdownMenuContent')).toBe('Yes (checked through `UDropdownMenu`)')
   })
 })
