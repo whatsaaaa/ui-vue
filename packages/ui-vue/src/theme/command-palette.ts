@@ -33,8 +33,16 @@ const searchHeight = {
 
 const sizes = Object.fromEntries(
   menuSizeNames.map((size) => {
-    const { label, item, itemLeadingIcon, itemTrailing, itemTrailingIcon, itemDescription, empty } =
-      menuSizes[size]
+    const {
+      label,
+      item,
+      itemLeadingIcon,
+      itemTrailing,
+      itemTrailingIcon,
+      itemTrailingKbds,
+      itemDescription,
+      empty,
+    } = menuSizes[size]
     return [
       size,
       {
@@ -45,6 +53,7 @@ const sizes = Object.fromEntries(
         itemTrailing,
         itemTrailingIcon,
         itemTrailingHighlightedIcon: itemTrailingIcon,
+        itemTrailingKbds,
         itemDescription,
         empty,
       },

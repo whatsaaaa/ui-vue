@@ -7,10 +7,11 @@ import { type ByColor, byColor, forcedIcon } from './shared.ts'
  * when disabled. A branch's rows hang from a line of the border color under its icon.
  *
  * A chosen row lies on its color's tint, its label and icons in the color's text color, as a tag
- * does: pairs the design system checks. The focus, which the arrow keys move from row to row, is
- * the system's focus ring inside the row, as the rows lie against each other, so it stays apart
- * from a chosen row. A tree draws no box or tick of a choice: its chosen row is the row
- * itself, marked as a tag is.
+ * does: pairs the design system checks. A disabled one keeps its tint, its label and icons faint,
+ * as every disabled row's are. The focus, which the arrow keys move from row to row, is the
+ * system's focus ring inside the row, as the rows lie against each other, so it stays apart from a
+ * chosen row. A tree draws no box or tick of a choice: its chosen row is the row itself, marked as
+ * a tag is.
  *
  * In forced colors the row under the pointer is outlined in the selection color, and a chosen one
  * is in the selection's colors, gray when it is disabled, as a chosen row of a table is: on the row
@@ -90,6 +91,7 @@ export default {
   },
   compoundVariants: [
     ...byColor(chosen, { selected: true }, 'link'),
+    { selected: true, disabled: true, class: { link: 'text-(--ws-menu-item-text-disabled)' } },
     {
       selected: false,
       disabled: false,

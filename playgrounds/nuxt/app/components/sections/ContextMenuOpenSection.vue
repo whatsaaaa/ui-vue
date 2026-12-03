@@ -2,7 +2,8 @@
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 
 // an open menu highlights its first item, as the keyboard opens it: a group with a label, icons,
-// the keys of a shortcut, a disabled item, a checked one and one that is not, and an item in a color
+// the keys of a shortcut, a disabled item, a checked one and one that is not, an item that opens a
+// submenu, and an item in a color
 const actions = [
   [
     { type: 'label' as const, label: 'Registration' },
@@ -14,7 +15,17 @@ const actions = [
     { label: 'Show cancelled', type: 'checkbox' as const, checked: true },
     { label: 'Show the seat', type: 'checkbox' as const, checked: false },
   ],
-  [{ label: 'Delete', icon: 'i-lucide-trash', color: 'error' as const }],
+  [
+    {
+      label: 'Send the ticket',
+      icon: 'i-lucide-send',
+      children: [
+        { label: 'By email', icon: 'i-lucide-mail' },
+        { label: 'By text message', icon: 'i-lucide-message-square' },
+      ],
+    },
+    { label: 'Delete', icon: 'i-lucide-trash', color: 'error' as const },
+  ],
 ]
 </script>
 
@@ -22,7 +33,7 @@ const actions = [
   <GallerySection
     id="context-menu"
     title="UContextMenu"
-    lead="The context menu's lists, open under the row they were asked for on, in each size: the first item highlighted, as the keyboard opens it, a group's name an overline, a disabled item faint, a checked one ticked in the interactive color, the keys of a shortcut as key caps, and an action in the danger color."
+    lead="The context menu's lists, open under the row they were asked for on, in each size: the first item highlighted, as the keyboard opens it, a group's name an overline, a disabled item faint, a checked one ticked in the interactive color, the keys of a shortcut as key caps, an item that opens a submenu with an arrow in an icon's color, and an action in the danger color."
   >
     <GalleryRow label="open" align="start">
       <div class="grid w-full items-start gap-x-6 gap-y-6 md:grid-cols-2 xl:grid-cols-3">

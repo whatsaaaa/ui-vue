@@ -60,7 +60,7 @@ const chosen = ref<TreeItem>(program)
         <UTree :items="short" color="neutral" :default-value="first" class="w-64" />
       </GalleryItem>
       <GalleryItem caption="disabled">
-        <UTree :items="short" disabled class="w-64" />
+        <UTree :items="short" disabled :default-value="first" class="w-64" />
       </GalleryItem>
     </GalleryRow>
 

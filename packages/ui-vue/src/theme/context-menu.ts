@@ -11,14 +11,33 @@ import {
  * A context menu: a list of actions that opens where the pointer asks for it, with the rows the
  * dropdown menu's spec draws, the menu group's, on a list of the overlay. Its edge is a border,
  * which forced colors keep, where Reka writes outline: none on the list. An item that links out of
- * the app, in a new tab, has a small arrow after its label, in an icon's color.
+ * the app, in a new tab, has a small arrow after its label, and an item that opens a submenu an
+ * arrow at its end, both in an icon's color.
  */
 
 const sizes = Object.fromEntries(
   menuSizeNames.map((size) => {
-    const { label, item, itemLeadingIcon, itemTrailing, itemTrailingIcon, itemDescription } =
-      menuSizes[size]
-    return [size, { label, item, itemLeadingIcon, itemTrailing, itemTrailingIcon, itemDescription }]
+    const {
+      label,
+      item,
+      itemLeadingIcon,
+      itemTrailing,
+      itemTrailingIcon,
+      itemTrailingKbds,
+      itemDescription,
+    } = menuSizes[size]
+    return [
+      size,
+      {
+        label,
+        item,
+        itemLeadingIcon,
+        itemTrailing,
+        itemTrailingIcon,
+        itemTrailingKbds,
+        itemDescription,
+      },
+    ]
   }),
 )
 
