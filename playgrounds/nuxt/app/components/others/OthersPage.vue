@@ -45,11 +45,6 @@ const anchors = [
   { label: 'Venue', icon: 'i-lucide-map-pin', to: '#page' },
 ]
 
-const community = [
-  { label: 'Edit this page', icon: 'i-lucide-pencil', to: '#page' },
-  { label: 'Ask a question', icon: 'i-lucide-message-circle', to: '#page' },
-]
-
 const features = [
   { title: 'Talks', description: 'Twenty, over two days.', icon: 'i-lucide-mic' },
   { title: 'Workshops', description: 'Four, on the third day.', icon: 'i-lucide-presentation' },
@@ -136,11 +131,7 @@ const comparison = [
     </OthersScreen>
   </OthersSample>
 
-  <OthersSample name="UPageAnchors">
-    <UPageAnchors :links="anchors" class="w-56" />
-  </OthersSample>
-
-  <OthersSample name="UPageCard" :with="['UPageGrid']">
+  <OthersSample name="UPageGrid">
     <UPageGrid class="w-full">
       <UPageCard
         title="Talks"
@@ -174,54 +165,6 @@ const comparison = [
     </UPageColumns>
   </OthersSample>
 
-  <OthersSample name="UPageCTA">
-    <UPageCTA
-      class="w-full"
-      title="Ready to register?"
-      description="Seats are limited to forty."
-      :links="[
-        { label: 'Register' },
-        { label: 'Ask a question', color: 'neutral', variant: 'subtle' },
-      ]"
-    />
-  </OthersSample>
-
-  <OthersSample name="UPageFeature">
-    <UPageFeature
-      class="w-72"
-      title="The recordings"
-      description="Every talk, a week after the conference."
-      icon="i-lucide-video"
-    />
-  </OthersSample>
-
-  <OthersSample name="UPageHeader">
-    <UPageHeader
-      class="w-full"
-      headline="Program"
-      title="Workshops"
-      description="Four workshops on the third day, each for ten people."
-      :links="[{ label: 'Register', icon: 'i-lucide-ticket' }]"
-    />
-  </OthersSample>
-
-  <OthersSample name="UPageHero">
-    <UPageHero
-      class="w-full"
-      headline="Belgrade, May 10 to 12, 2027"
-      title="Sava Conf 2027"
-      description="Three days on forms, tables and the people who use them."
-      :links="[
-        { label: 'Register' },
-        { label: 'See the program', color: 'neutral', variant: 'outline' },
-      ]"
-    />
-  </OthersSample>
-
-  <OthersSample name="UPageLinks">
-    <UPageLinks title="Community" :links="community" class="w-56" />
-  </OthersSample>
-
   <OthersSample name="UPageList">
     <UPageList divide class="w-full max-w-sm">
       <UPageCard
@@ -239,16 +182,6 @@ const comparison = [
         {{ sponsor }}
       </span>
     </UPageLogos>
-  </OthersSample>
-
-  <OthersSample name="UPageSection">
-    <UPageSection
-      class="w-full"
-      headline="What you get"
-      title="Three days in Belgrade"
-      description="Everything is in one place, by the river."
-      :features="features"
-    />
   </OthersSample>
 
   <OthersSample name="UPricingPlan" :with="['UPricingPlans']">

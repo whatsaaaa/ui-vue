@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-three core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirteen more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-three core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and twenty-one more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -129,7 +129,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Navigation     | 8          | 2             | 0             | 6             | 7                        | 1                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 5             | 1             | 2             | 6                        | 2                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 0             | 9             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
-| Page           | 23         | 0             | 0             | 23            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
+| Page           | 23         | 0             | 8             | 15            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
 | Dashboard      | 10         | 0             | 0             | 10            | 10                       | 0                    | 0                  | 0                 | 0                 | 10                |
 | Chat           | 9          | 0             | 0             | 9             | 9                        | 0                    | 0                  | 0                 | 0                 | 9                 |
 | Editor         | 6          | 0             | 0             | 6             | 6                        | 0                    | 0                  | 0                 | 0                 | 6                 |
@@ -138,7 +138,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 25            | 13            | 148           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 25            | 21            | 140           | 172                      | 7                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -243,20 +243,20 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UChangelogVersion`         | Page           | 1     | 2         | Others               | Yes                                               |
 | `UChangelogVersions`        | Page           | 1     | 1         | Others               | Yes                                               |
 | `UPage`                     | Page           | 1     | 1         | Others               | Yes                                               |
-| `UPageAnchors`              | Page           | 1     | 2         | Others               | Yes                                               |
+| `UPageAnchors`              | Page           | 2     | 2         | Gallery              | Yes                                               |
 | `UPageAside`                | Page           | 1     | 1         | Others               | Yes                                               |
 | `UPageBody`                 | Page           | 1     | 1         | Others               | Yes                                               |
-| `UPageCTA`                  | Page           | 1     | 2         | Others               | Yes                                               |
-| `UPageCard`                 | Page           | 1     | 2         | Others               | Yes                                               |
+| `UPageCTA`                  | Page           | 2     | 2         | Gallery              | Yes                                               |
+| `UPageCard`                 | Page           | 2     | 2         | Gallery              | Yes                                               |
 | `UPageColumns`              | Page           | 1     | 1         | Others               | Yes                                               |
-| `UPageFeature`              | Page           | 1     | 2         | Others               | Yes                                               |
+| `UPageFeature`              | Page           | 2     | 2         | Gallery              | Yes                                               |
 | `UPageGrid`                 | Page           | 1     | 1         | Others               | Yes                                               |
-| `UPageHeader`               | Page           | 1     | 2         | Others               | Yes                                               |
-| `UPageHero`                 | Page           | 1     | 2         | Others               | Yes                                               |
-| `UPageLinks`                | Page           | 1     | 2         | Others               | Yes                                               |
+| `UPageHeader`               | Page           | 2     | 2         | Gallery              | Yes                                               |
+| `UPageHero`                 | Page           | 2     | 2         | Gallery              | Yes                                               |
+| `UPageLinks`                | Page           | 2     | 2         | Gallery              | Yes                                               |
 | `UPageList`                 | Page           | 1     | 1         | Others               | Yes                                               |
 | `UPageLogos`                | Page           | 1     | 1         | Others               | Yes                                               |
-| `UPageSection`              | Page           | 1     | 2         | Others               | Yes                                               |
+| `UPageSection`              | Page           | 2     | 2         | Gallery              | Yes                                               |
 | `UPricingPlan`              | Page           | 1     | 2         | Others               | Yes                                               |
 | `UPricingPlans`             | Page           | 1     | 1         | Others               | Yes                                               |
 | `UPricingTable`             | Page           | 1     | 2         | Others               | Yes                                               |

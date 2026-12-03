@@ -580,6 +580,71 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(findings).toEqual([])
     })
 
+    test("a page card's and a call to action's panels keep their edges in the text color, a highlighted card a wider one, and the current page link and anchor differ from the others", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await openWithSystemColors(page)
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const text = (near: Element) => window.systemColor(near, 'CanvasText')
+        const caption = (panel: Element) =>
+          panel.closest('figure')?.querySelector('figcaption')?.textContent?.trim()
+        const outlined = (panel: Element) => {
+          const style = getComputedStyle(panel)
+          return style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) > 0
+        }
+        // the panels, not the parts of another component inside them
+        const panels = [
+          ...document.querySelectorAll<HTMLElement>(
+            '#page-card [data-slot=root], #page-cta [data-slot=root]',
+          ),
+        ].filter((panel) => !panel.parentElement!.closest('[data-slot=root]'))
+        // a ghost or naked one has no panel, and its border, which keeps its size, is the page's
+        const bare = panels.filter((panel) => ['ghost', 'naked'].includes(caption(panel) ?? ''))
+        if (bare.length !== 3) findings.push(`${bare.length} ghost and naked panels`)
+        for (const panel of bare)
+          if (window.hasBorder(panel)) findings.push(`the ${caption(panel)} one has an edge`)
+        const drawn = panels.filter((panel) => !bare.includes(panel))
+        if (drawn.length < 20) findings.push(`${drawn.length} panels`)
+        for (const panel of drawn) {
+          const style = getComputedStyle(panel)
+          const name = `${panel.closest('section')!.id} ${caption(panel)}`
+          if (!window.hasBorder(panel) || style.borderTopColor !== text(panel))
+            findings.push(
+              `${name}: the edge is ${style.borderWidth} ${style.borderStyle} ${style.borderColor}`,
+            )
+          // a highlighted card's edge is two pixels: its border, and an outline inside it. The
+          // stylesheet gives every part whose ring is taken off a solid outline of no width.
+          if (outlined(panel) && style.outlineColor !== text(panel))
+            findings.push(
+              `${name}: the outline is ${style.outlineWidth} ${style.outlineStyle} ${style.outlineColor}`,
+            )
+        }
+        const highlighted = drawn.filter(outlined)
+        if (highlighted.length !== 7) findings.push(`${highlighted.length} highlighted cards`)
+        // the first link of each list is the current one: its box is in the selection colors,
+        // and the page link is underlined
+        const highlight = window.systemColor(document.body, 'Highlight')
+        const boxes = [...document.querySelectorAll('#page-anchors [data-slot=linkLeading]')]
+        for (const [index, box] of boxes.entries()) {
+          const fill = getComputedStyle(box).backgroundColor
+          if ((index === 0) !== (fill === highlight))
+            findings.push(`anchor ${index}: its box is ${fill}`)
+        }
+        const links = [
+          ...document.querySelectorAll('#page-links [data-slot=list]'),
+        ][0]!.querySelectorAll('[data-slot=link]')
+        for (const [index, link] of [...links].entries()) {
+          const line = getComputedStyle(link).textDecorationLine
+          if ((index === 0) !== (line === 'underline'))
+            findings.push(`page link ${index}: its line is ${line}`)
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({
       page,
     }, testInfo) => {

@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright'
-import { expect, test, type FileChooser, type Page } from '@playwright/test'
+import { expect, test, type FileChooser, type Locator, type Page } from '@playwright/test'
 import { type ComponentLevels, components } from '../../packages/ui-vue/levels.ts'
 import { alike, openWithSystemColors } from './forced.ts'
 import { open, playground } from './pages.ts'
@@ -17,11 +17,11 @@ import { open, playground } from './pages.ts'
 const entries = Object.entries(components) as [string, ComponentLevels][]
 const levelTwo = entries.filter(([, { today }]) => today === 2).map(([name]) => name)
 
-/** The section of the gallery a component has, by the name of its theme: #pin-input. */
+/** The section of the gallery a component has, by the name of its theme: #pin-input, #page-cta. */
 const sectionOf = (name: string) =>
   `#${name
     .slice(1)
-    .replaceAll(/(?<!^)([A-Z])/g, '-$1')
+    .replaceAll(/(?<=[a-z])([A-Z])/g, '-$1')
     .toLowerCase()}`
 
 /** The pages that show a component's sections: the gallery, and the one of open lists. */
@@ -42,6 +42,14 @@ test('the levels file has components at level 2', () => {
 const unsized: Record<string, string> = {
   UBanner: 'As wide as the page, at one height',
   UDrawer: 'As large as what it holds, along its side of the screen',
+  UPageAnchors: 'Its links are as large as their labels, in the one type of a link beside the page',
+  UPageCTA: 'As wide as its column, as tall as what it holds',
+  UPageCard: 'As wide as its column, as tall as what it holds',
+  UPageFeature: 'As wide as its column, as tall as what it holds',
+  UPageHeader: 'As wide as the page, its title in the type of a page title',
+  UPageHero: 'As wide as the page, its title in the display type',
+  UPageLinks: 'Its links are as large as their labels, in the one type of a link beside the page',
+  UPageSection: 'As wide as the page, its title in the type of a section heading',
   USkeleton: 'As large as what it stands for, which its class sets',
 }
 
@@ -226,6 +234,10 @@ function statePairs(page: Page, sections: string[]) {
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
   UEmpty: 'none',
   UFieldGroup: 'none',
+  UPageCTA: 'none',
+  UPageHeader: 'none',
+  UPageHero: 'none',
+  UPageSection: 'none',
   UProgress: 'none',
   USeparator: 'none',
   USkeleton: 'none',
@@ -252,6 +264,23 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
     await page.keyboard.press('Escape')
     await expect(drawer).toBeHidden()
     await expect(trigger).toBeFocused()
+  },
+
+  async UPageCard(page) {
+    // the card that is a link: Enter on its link, which takes the attributes it is given, follows it
+    await followsLink(page, page.getByTestId('page-card-link'), '#page-card')
+  },
+
+  async UPageFeature(page) {
+    await followsLink(page, page.getByTestId('page-feature-link'), '#page-feature')
+  },
+
+  async UPageLinks(page) {
+    await followsLink(page, page.locator('#page-links [data-slot=link]').nth(1), '#page-links')
+  },
+
+  async UPageAnchors(page) {
+    await followsLink(page, page.locator('#page-anchors [data-slot=link]').nth(1), '#page-anchors')
   },
 
   async UPinInput(page) {
@@ -352,6 +381,14 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
       await choosers[index]!.setFiles([])
     }
   },
+}
+
+/** A link answers Enter: it takes the page to where it points, a part of the gallery. */
+async function followsLink(page: Page, link: Locator, hash: string) {
+  await link.focus()
+  await expect(link).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(new RegExp(`${hash}$`))
 }
 
 test('every component at level 2 has a test of its keys, or has none of its own', () => {

@@ -120,6 +120,33 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       )
     })
 
+    test("a page card's spotlight follows the pointer, or rests and the card is its panel", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The page cards are in the gallery')
+      await open(page)
+      const card = page.getByTestId('page-card-spotlight')
+      await card.scrollIntoViewIfNeeded()
+      // the spotlight starts once the page is idle, and draws where the pointer moves over it
+      const box = (await card.boundingBox())!
+      await expect
+        .poll(async () => {
+          await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+          await page.mouse.move(box.x + box.width / 3, box.y + box.height / 3)
+          return card.evaluate((element) => element.style.getPropertyValue('--spotlight-x'))
+        })
+        .not.toBe('')
+      const spotlight = await card.evaluate((element) => ({
+        glow: getComputedStyle(element, '::before').display,
+        veil: getComputedStyle(element.querySelector('[data-slot=spotlight]')!).display,
+      }))
+      expect(spotlight).toEqual(
+        reducedMotion === 'reduce'
+          ? { glow: 'none', veil: 'none' }
+          : { glow: 'block', veil: 'block' },
+      )
+    })
+
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)
