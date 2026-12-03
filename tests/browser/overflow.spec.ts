@@ -80,6 +80,47 @@ for (const width of [320, 390]) {
         const main = page.locator('.window__main')
         expect(await main.evaluate((main) => main.scrollWidth - main.clientWidth)).toBe(0)
       })
+
+      test('a pagination reaches every page: with its arrows it keeps them and the current page, without them every place and its ellipses', async ({
+        page,
+      }, testInfo) => {
+        test.skip(playground(testInfo) !== 'nuxt', 'The paginations are in the gallery')
+        await open(page)
+        // what the row of each shows, by name: a button's, or an ellipsis
+        const shown = (id: string) =>
+          page
+            .getByTestId(id)
+            .locator('[data-slot=list] > *')
+            .evaluateAll((parts) =>
+              parts.map((part) => ({
+                name: part.getAttribute('aria-label') ?? part.getAttribute('data-slot'),
+                visible: part.checkVisibility(),
+              })),
+            )
+        const arrows = await shown('pagination')
+        expect(arrows.filter(({ visible }) => visible).map(({ name }) => name)).toEqual([
+          'First page',
+          'Previous page',
+          'Page 3',
+          'Next page',
+          'Last page',
+        ])
+        // twenty pages, the tenth current: the first and the last, the two either side, and an
+        // ellipsis between
+        const places = await shown('pagination-without-arrows')
+        expect(places.map(({ name }) => name)).toEqual([
+          'Page 1',
+          'ellipsis',
+          'Page 8',
+          'Page 9',
+          'Page 10',
+          'Page 11',
+          'Page 12',
+          'ellipsis',
+          'Page 20',
+        ])
+        expect(places.filter(({ visible }) => !visible)).toEqual([])
+      })
     })
   }
 }

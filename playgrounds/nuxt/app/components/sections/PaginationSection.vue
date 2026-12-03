@@ -6,7 +6,7 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
   <GallerySection
     id="pagination"
     title="UPagination"
-    lead="A row of the system's secondary buttons: arrows to the first, the previous, the next and the last page, and a place for each page near the current one. The current page is no primary button: it marks where you are, its edge in brand and twice as wide, its number in the text color, and in forced colors its edge is in the selection color. On a narrow screen the row keeps its arrows and only the current page."
+    lead="A row of the system's secondary buttons: arrows to the first, the previous, the next and the last page, and a place for each page near the current one. The current page is no primary button: it marks where you are, its edge in brand and twice as wide, its number in the text color, and in forced colors its edge is in the selection color. On a narrow screen the row keeps its arrows and only the current page, and a row without arrows keeps every place, wrapping. An app that names another active color and variant has that button for the current page."
   >
     <GalleryRow label="states">
       <GalleryItem caption="current and rest">
@@ -49,6 +49,32 @@ const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
           :default-page="10"
           show-edges
           :sibling-count="1"
+        />
+      </GalleryItem>
+    </GalleryRow>
+
+    <GalleryRow label="without its arrows">
+      <GalleryItem caption="every place, on a narrow screen too">
+        <UPagination
+          aria-label="Pages, without arrows"
+          :total="200"
+          :default-page="10"
+          :show-controls="false"
+          show-edges
+          data-testid="pagination-without-arrows"
+        />
+      </GalleryItem>
+    </GalleryRow>
+
+    <GalleryRow label="an app's active color and variant">
+      <GalleryItem caption="the current page a primary button">
+        <UPagination
+          aria-label="Pages, the current one a primary button"
+          :total="50"
+          :default-page="3"
+          active-color="primary"
+          active-variant="solid"
+          data-testid="pagination-active"
         />
       </GalleryItem>
     </GalleryRow>

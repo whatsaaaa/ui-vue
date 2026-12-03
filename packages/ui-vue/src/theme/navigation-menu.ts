@@ -80,7 +80,6 @@ export default {
     linkTrailing: 'gap-(--ws-control-gap-md)',
     linkTrailingIcon: `size-(--ws-control-icon-size-md) duration-(--ws-motion-duration-base) ease-standard ${forcedIcon}`,
     linkLabelExternalIcon: pageLinkExternal,
-    childList: 'p-(--ws-overlay-list-padding)',
     childLabel: `${menuSlots.label} ${menuSizes.md.label}`,
     childLink,
     childLinkIcon: `${menuSlots.itemLeadingIcon} ${menuSizes.md.itemLeadingIcon} text-(--ws-menu-item-icon-rest) group-hover:text-(--ws-menu-item-icon-rest)`,
@@ -102,6 +101,7 @@ export default {
         list: 'overflow-x-auto',
         item: 'py-0 shrink-0',
         link: 'px-(--ws-space-12) py-0',
+        childList: 'p-(--ws-overlay-list-padding)',
         childLink:
           'px-(--ws-menu-item-padding-inline-md) py-(--ws-menu-item-padding-block-md) gap-(--ws-control-gap-md)',
         childLinkLabel: 'font-normal',
