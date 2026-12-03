@@ -583,7 +583,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     })
 
     // a tag is a shape: on what it lies on, it shows by a fill of another color or by an edge
-    test("a blog post's badge stands apart from what it lies on, in every variant", async ({
+    test("a blog post's badge stands apart from what it lies on, in every variant, and keeps the color it is given", async ({
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
@@ -611,6 +611,16 @@ for (const colorScheme of ['dark', 'light'] as const) {
         }),
       )
       expect(unseen).toEqual([])
+      // on a raised panel, a badge given a color is that color's tag, under the edge it gains
+      const release = page.locator('#blog-post [data-slot=badge]', { hasText: 'Release' })
+      await expect(release).toHaveCSS(
+        'background-color',
+        await resolveColor(page, 'var(--ws-tag-primary-bg-rest)'),
+      )
+      await expect(release).toHaveCSS(
+        'color',
+        await resolveColor(page, 'var(--ws-tag-primary-text-rest)'),
+      )
     })
 
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({

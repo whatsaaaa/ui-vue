@@ -36,9 +36,9 @@ const tag: ByColor = {
 
 /**
  * The outlined tag: the edge of a card, in the text color, on no fill. In another color the edge
- * and the word are that color's. A blog post on a raised panel draws its badge so.
+ * and the word are that color's.
  */
-export const outlineTag: ByColor = {
+const outline: ByColor = {
   primary: 'ring-0 bg-transparent border-interactive text-interactive',
   success: 'ring-0 bg-transparent border-tip text-tip-text',
   info: 'ring-0 bg-transparent border-note text-note-text',
@@ -101,7 +101,7 @@ export default {
   },
   compoundVariants: [
     ...byColor(solid, { variant: 'solid' }),
-    ...byColor(outlineTag, { variant: 'outline' }),
+    ...byColor(outline, { variant: 'outline' }),
     ...byColor(tag, { variant: 'soft' }),
     ...byColor(tag, { variant: 'subtle' }),
     ...byColor(subtleRing, { variant: 'subtle' }),

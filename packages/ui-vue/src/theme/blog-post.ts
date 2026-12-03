@@ -1,4 +1,4 @@
-import { outlineTag, outlineTagEdge, outlineTagSizes } from './badge.ts'
+import { outlineTagEdge, outlineTagSizes } from './badge.ts'
 import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './shared.ts'
 
 /*
@@ -7,27 +7,30 @@ import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './sh
  * the border color, subtle the raised color in the same edge, soft the raised color alone. Ghost
  * and naked have no panel, and their image has the edge of the border color where Nuxt UI lifts it
  * off the page with a shadow. Every edge is a border, not Nuxt UI's ring, so that forced colors
- * keep it. What draws none has one of the same width in no color, for the same height: the soft
- * panel's is in the text color in forced colors, where its fill is gone, and the ghost and naked
- * ones' in the page color, as they have no panel.
+ * keep it. What draws none has one of the same width in no color, so that the edge takes the same
+ * room in every variant: the soft panel's is in the text color in forced colors, where its fill is
+ * gone, and the ghost and naked ones' in the page color, as they have no panel.
  *
  * Its title is a subsection heading in mono, its description the body's small text and its date
  * a caption, both in the secondary text. Its badge is the tag, a tint under its text, the badge's
  * subtle kind without its ring. On the subtle and soft panels, whose raised color is the neutral
- * tag's own tint, it is the outlined tag, at the badge's size, md, so that it still reads as a
- * tag there. A horizontal post on a panel keeps its words off the panel's edge from 64rem up,
- * where Nuxt UI runs them to it: at its end, and at its start where it has no image. A post that
- * is a link changes no color under the pointer: its title is underlined, as a link's words are,
- * and its image grows a little, only for a reader who has not asked for less motion. The focus
- * ring is the system's, around the post, and around an author's picture that is a link.
+ * tag's own tint, it has the outlined tag's edge, in the border color, and its room, at the
+ * badge's default size, md, so that it still reads as a tag there: its fill and its words stay
+ * the badge's, so a badge given a color keeps its tint. The outlined tag's room makes a subtle or
+ * soft post a little taller than the others. A horizontal post on a panel keeps its words off the
+ * panel's edge from 64rem up, where Nuxt UI runs them to it: at its end, and at its start where
+ * it has no image. A post that is a link changes no color under the pointer: its title is
+ * underlined, as a link's words are, and its image grows a little, only for a reader who has not
+ * asked for less motion. The focus ring is the system's, around the post, and around an author's
+ * picture that is a link.
  */
 
 /** An image that grows under the pointer, only with motion: Nuxt UI grows it with or without. */
 const grows =
   'duration-(--ws-motion-duration-slow) ease-standard group-hover/blog-post:scale-100 motion-safe:group-hover/blog-post:scale-110'
 
-/** The badge on a raised panel: the outlined neutral tag, at the badge's size. */
-const outlinedBadge = `${outlineTag.neutral} ${outlineTagEdge} ${outlineTagSizes.md}`
+/** A badge's edge and room on a raised panel: the outlined tag's, at the badge's default size. */
+const raisedBadge = `border-border ${outlineTagEdge} ${outlineTagSizes.md}`
 
 /** The date and the description in the secondary text, where Nuxt UI's variants tone them. */
 const secondary = { date: 'text-text-secondary', description: 'text-text-secondary' }
@@ -59,12 +62,12 @@ export default {
       soft: {
         root: `bg-raised ${panelNoEdge}`,
         ...secondary,
-        badge: outlinedBadge,
+        badge: raisedBadge,
       },
       subtle: {
         root: `bg-raised ${panelEdge}`,
         ...secondary,
-        badge: outlinedBadge,
+        badge: raisedBadge,
       },
       ghost: {
         root: noPanelEdge,

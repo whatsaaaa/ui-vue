@@ -28,7 +28,7 @@ export default {
     tierDescription: 'mt-(--ws-space-4) font-sans text-body-sm text-text-secondary',
     // the tag: the badge's subtle kind without its ring
     tierBadge: 'ring-0',
-    tierPriceWrapper: 'gap-(--ws-space-4) mt-(--ws-space-16)',
+    tierPriceWrapper: 'gap-(--ws-space-8) mt-(--ws-space-16)',
     tierPrice: price,
     tierDiscount: discount,
     tierBillingPeriod: billingPeriod,

@@ -37,7 +37,7 @@ const notesBesideImage = {
   <GallerySection
     id="blog-post"
     title="UBlogPost"
-    lead="A post of a blog, on a panel of the system as a card is: outline, the default, is the surface in a border of the border color, with no ring and no shadow. Ghost and naked have no panel, and their image has the border where Nuxt UI lifts it with a shadow. Its title is a subsection heading in mono, its date a caption. Its badge is the tag, outlined on the subtle and soft panels, whose raised color is the tag's own tint. A post that is a link underlines its title under the pointer and keeps its fill, and its image grows a little, which rests for a reader who asks for less motion. In forced colors every panel has an edge."
+    lead="A post of a blog, on a panel of the system as a card is: outline, the default, is the surface in a border of the border color, with no ring and no shadow. Ghost and naked have no panel, and their image has the border where Nuxt UI lifts it with a shadow. Its title is a subsection heading in mono, its date a caption. Its badge is the tag, with the outlined tag's edge on the subtle and soft panels, whose raised color is the neutral tag's own tint; a badge given a color keeps its tint. A post that is a link underlines its title under the pointer and keeps its fill, and its image grows a little, which rests for a reader who asks for less motion. In forced colors every panel has an edge."
   >
     <GalleryRow label="states" align="start">
       <GalleryItem caption="rest">
@@ -60,6 +60,15 @@ const notesBesideImage = {
     <GalleryRow label="variants" align="start">
       <GalleryItem v-for="variant in variants" :key="variant" :caption="variant">
         <UBlogPost v-bind="post" :variant="variant" to="#blog-post" class="w-80 max-w-full" />
+      </GalleryItem>
+      <GalleryItem caption="subtle, a badge in a color">
+        <UBlogPost
+          v-bind="post"
+          variant="subtle"
+          :badge="{ label: 'Release', color: 'primary' }"
+          to="#blog-post"
+          class="w-80 max-w-full"
+        />
       </GalleryItem>
     </GalleryRow>
 

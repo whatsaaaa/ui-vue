@@ -41,7 +41,7 @@ export default {
     titleWrapper: 'gap-(--ws-space-12)',
     title: 'font-mono text-h3 sm:text-h3 font-(--ws-text-h3-font-weight) text-text',
     description: 'mt-(--ws-space-8) font-sans text-body-sm text-text-secondary',
-    priceWrapper: 'gap-(--ws-space-4)',
+    priceWrapper: 'gap-(--ws-space-8)',
     price,
     discount,
     billingPeriod,
