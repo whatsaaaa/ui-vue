@@ -26,6 +26,7 @@ const sections = [
   { id: 'drawer', label: 'UDrawer' },
   { id: 'slideover', label: 'USlideover' },
   { id: 'popover', label: 'UPopover' },
+  { id: 'dropdown-menu', label: 'UDropdownMenu' },
   { id: 'tooltip', label: 'UTooltip' },
   { id: 'toast', label: 'UToast' },
   { id: 'table', label: 'UTable' },
@@ -90,6 +91,7 @@ const sections = [
     <SectionsDrawerSection />
     <SectionsSlideoverSection />
     <SectionsPopoverSection />
+    <SectionsDropdownMenuSection />
     <SectionsTooltipSection />
     <SectionsToastSection />
     <SectionsTableSection />

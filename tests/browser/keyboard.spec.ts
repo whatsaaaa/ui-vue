@@ -121,6 +121,42 @@ test.describe('the gallery', () => {
     await expect(menu).toHaveText('Prague')
   })
 
+  test('a dropdown menu opens on its first item, moves past a disabled one, does an action and closes with the keyboard', async ({
+    page,
+  }) => {
+    const trigger = page.getByTestId('dropdown-menu')
+    const item = (name: string) => page.getByRole('menuitem', { name, exact: true })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await expect(item('Rename')).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(page.getByRole('menuitem', { name: /^Duplicate/ })).toBeFocused()
+    // Export as PDF is disabled: the arrow keys move past it
+    await page.keyboard.press('ArrowDown')
+    await expect(item('Move to the waiting list')).toBeFocused()
+    await page.keyboard.press('Home')
+    await expect(item('Rename')).toBeFocused()
+    await page.keyboard.press('End')
+    const notify = page.getByRole('menuitemcheckbox', { name: 'Email on changes' })
+    await expect(notify).toBeFocused()
+    // a letter moves to the next item that starts with it
+    await page.keyboard.press('m')
+    await expect(item('Move to the waiting list')).toBeFocused()
+    // Escape closes it, with the focus back on its button
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(trigger).toBeFocused()
+    // Enter on an item that checks checks it, and closes the menu
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('End')
+    await expect(notify).toHaveAttribute('aria-checked', 'true')
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('menu')).toBeHidden()
+    await expect(trigger).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(notify).toHaveAttribute('aria-checked', 'false')
+  })
+
   test('a modal opens with the keyboard, keeps the focus and gives it back', async ({ page }) => {
     const trigger = page.getByRole('button', { name: 'Delete registration' })
     await trigger.focus()

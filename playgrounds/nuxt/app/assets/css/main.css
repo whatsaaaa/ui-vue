@@ -44,9 +44,10 @@
 }
 
 /*
- * An open list highlights the option the focus is on: the chosen one, as it opens. An open list
- * in the gallery, marked data-demo="open", takes no focus, so its chosen option is drawn
- * highlighted.
+ * An open list highlights the option the focus is on: the chosen one, as it opens, and a menu its
+ * first item. An open list or menu in the gallery, marked data-demo="open", takes no focus, so its
+ * chosen option is drawn highlighted, and the item of a menu marked with the class
+ * demo-highlighted.
  */
 @custom-variant data-highlighted {
   &[data-highlighted] {
@@ -54,6 +55,10 @@
   }
 
   &:where([data-demo~='open'] [role='option'][data-state='checked']) {
+    @slot;
+  }
+
+  &:where([data-demo~='open'] .demo-highlighted) {
     @slot;
   }
 }
@@ -68,11 +73,8 @@
   position: relative;
 }
 
-/*
- * the list is as wide as its trigger: Reka's min-width of its content would widen the column. An
- * open menu on the page of the others, in OthersOpen, is in place too
- */
-:is(.gallery-open, .others-open) [data-reka-popper-content-wrapper] {
+/* the list is as wide as its trigger: Reka's min-width of its content would widen the column */
+.gallery-open [data-reka-popper-content-wrapper] {
   position: static !important;
   min-width: 0 !important;
   transform: none !important;
@@ -109,10 +111,10 @@
 
 /*
  * and as wide as its content, where its example leaves it more room than its trigger has: a
- * popover's panel and a tooltip's tip too, held open by GalleryOpen with the class
- * gallery-open--modeless
+ * popover's panel, a tooltip's tip and a dropdown menu's list too, held open by GalleryOpen with
+ * the class gallery-open--modeless
  */
-:is(.gallery-open--modeless, .others-open) [data-reka-popper-content-wrapper] {
+.gallery-open--modeless [data-reka-popper-content-wrapper] {
   width: fit-content;
 }
 

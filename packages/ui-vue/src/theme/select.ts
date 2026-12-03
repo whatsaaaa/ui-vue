@@ -5,7 +5,7 @@ import {
   iconsWithinSizes,
   inGroup,
 } from './field.ts'
-import { forcedIcon, transition } from './shared.ts'
+import { forcedHighlight, forcedIcon, transition } from './shared.ts'
 
 /*
  * The design system's select spec, specs/select.spec.json, and its select menu spec. The trigger
@@ -36,7 +36,7 @@ export const selectSlots = {
   // or the border and the fill would draw a line of two
   separator:
     '-mx-(--ws-overlay-list-padding) my-(--ws-overlay-list-padding) h-0 bg-transparent border-b-thin border-border',
-  item: `cursor-pointer font-sans before:rounded-(--ws-radius-sm) data-disabled:opacity-100 data-disabled:text-text-faint text-text data-highlighted:not-data-disabled:text-text data-highlighted:not-data-disabled:before:bg-raised forced-colors:data-highlighted:not-data-disabled:before:border forced-colors:data-highlighted:not-data-disabled:before:border-[Highlight] ${transition} motion-reduce:before:transition-none`,
+  item: `cursor-pointer font-sans before:rounded-(--ws-radius-sm) data-disabled:opacity-100 data-disabled:text-text-faint text-text data-highlighted:not-data-disabled:text-text data-highlighted:not-data-disabled:before:bg-raised ${forcedHighlight} ${transition} motion-reduce:before:transition-none`,
   itemLeadingIcon: `text-text-secondary group-data-highlighted:not-group-data-disabled:text-text ${forcedIcon} ${transition}`,
   // the chosen option's tick, centered on the option's first line
   itemTrailing: 'h-lh',

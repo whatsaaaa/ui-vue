@@ -23,6 +23,17 @@ export const parts = {
     control: 'base',
     'error-icon': 'error::before',
   },
+  // the list's own label, not the button's; the line between two groups, which Nuxt UI draws under
+  // every group but the last; and the disabled item, which Nuxt UI marks as an item: the gallery
+  // gives its label the slot of the part, so the parity test finds it
+  'dropdown-menu': {
+    'group-label': 'content label',
+    separator: 'group',
+    'item-highlight': 'item::before',
+    'item-icon': 'itemLeadingIcon',
+    'item-kbds': 'itemTrailingKbds',
+    'item-indicator': 'itemTrailingIcon',
+  },
   input: {
     root: 'base',
     placeholder: 'base::placeholder',

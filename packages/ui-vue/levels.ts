@@ -227,19 +227,7 @@ export const components = {
     ],
   },
   UDrawer: { family: 'overlay', today: 2, target: 2 },
-  UDropdownMenu: {
-    family: 'overlay',
-    today: 1,
-    target: 3,
-    fails: [
-      {
-        check: 'forced-edge',
-        themes: ['dark', 'light'],
-        slots: ['content'],
-        note: 'Reka writes outline: none on the list itself, which the outline the stylesheet gives a ring does not win over. Its spec draws the edge as a border',
-      },
-    ],
-  },
+  UDropdownMenu: { family: 'overlay', today: 3, target: 3 },
   UModal: { family: 'overlay', today: 3, target: 3 },
   UPopover: { family: 'overlay', today: 3, target: 3 },
   USlideover: { family: 'overlay', today: 3, target: 3 },

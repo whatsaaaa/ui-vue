@@ -14,8 +14,8 @@ import { parts } from './parts.ts'
 /**
  * The specs the gallery is held to, and the page of each one's examples. An open list or window
  * holds the page it is on, and an open popover adds a stop of the Tab key at each of its ends, so
- * the select's, the select menu's, the modal's, the slideover's and the popover's are on a page of
- * their own.
+ * the select's, the select menu's, the dropdown menu's, the modal's, the slideover's and the
+ * popover's are on a page of their own.
  */
 const specs: Record<keyof typeof parts, string> = {
   alert: '/',
@@ -32,6 +32,7 @@ const specs: Record<keyof typeof parts, string> = {
   slider: '/',
   select: '/open',
   'select-menu': '/open',
+  'dropdown-menu': '/open',
   modal: '/open',
   slideover: '/open',
   popover: '/open',

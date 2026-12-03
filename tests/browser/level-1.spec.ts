@@ -85,7 +85,7 @@ async function contrast(page: Page, within?: { selector: string; where: string }
   await page.addStyleTag({
     content: '.window { height: auto !important } .window__main { overflow: visible !important }',
   })
-  const held = page.locator('.gallery-open, .others-open')
+  const held = page.locator('.gallery-open')
   await held.evaluateAll((held) => held.forEach((open) => open.removeAttribute('inert')))
   await settle(page)
   const axe = new AxeBuilder({ page }).withRules(['color-contrast'])
@@ -277,8 +277,7 @@ const openings: Opening[] = [
   {
     name: 'UContextMenu',
     open: (page) => page.getByTestId('open-UContextMenu').click({ button: 'right' }),
-    // the dropdown menu's example holds another menu open, in place
-    opened: '[role=menu]:not([inert] *)',
+    opened: '[role=menu]',
   },
   {
     name: 'UDashboardSearch',

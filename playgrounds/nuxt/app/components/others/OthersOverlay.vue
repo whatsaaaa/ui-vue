@@ -20,17 +20,4 @@ const actions = [
       </div>
     </UContextMenu>
   </OthersSample>
-
-  <OthersSample name="UDropdownMenu">
-    <OthersOpen class="h-64 w-56">
-      <UDropdownMenu :items="actions" :open="true" :portal="false" :modal="false">
-        <UButton
-          label="Account"
-          color="neutral"
-          variant="outline"
-          trailing-icon="i-lucide-chevron-down"
-        />
-      </UDropdownMenu>
-    </OthersOpen>
-  </OthersSample>
 </template>
