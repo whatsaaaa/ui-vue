@@ -11,12 +11,9 @@ import { focusRing, transition } from './shared.ts'
  * its color too.
  *
  * A disabled link is faint and has no line, as a disabled quiet button: gray in forced colors.
- *
- * A header's title, the app's name, is a link Nuxt UI marks as the header's title slot: it is the
- * brand of the frame's tab bar, which has no line.
  */
 export default {
-  base: `underline decoration-1 underline-offset-[0.2em] data-[slot=title]:no-underline ${focusRing}`,
+  base: `underline decoration-1 underline-offset-[0.2em] ${focusRing}`,
   variants: {
     active: {
       true: 'text-text decoration-brand decoration-2 forced-colors:decoration-[Highlight]',
