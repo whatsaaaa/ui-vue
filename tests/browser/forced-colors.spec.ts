@@ -1116,6 +1116,55 @@ for (const colorScheme of ['dark', 'light'] as const) {
         .toBe(true)
     })
 
+    /** Opens the gallery's context menu with a right click, and finds an item of it by its label. */
+    async function openContextMenu(page: Page) {
+      await openWithSystemColors(page)
+      await page.getByTestId('open-context-menu').click({ button: 'right' })
+      const menu = page.getByRole('menu').first()
+      await expect(menu).toBeVisible()
+      return (name: string) => menu.locator('[role^=menuitem]', { hasText: name })
+    }
+
+    /** Whether an item's fill, which forced colors paint as the page, is outlined. */
+    const outlined = (item: Locator) =>
+      item.evaluate(
+        (item) =>
+          getComputedStyle(item, '::before').borderTopColor ===
+          window.systemColor(item, 'Highlight'),
+      )
+
+    test("a context menu's link to the page it is on is outlined in the selection color, as its fill is gone", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
+      const item = await openContextMenu(page)
+      // the link to the gallery, with neither the pointer nor the keys on it
+      const link = item('Open the registration')
+      await expect(link).not.toHaveAttribute('data-highlighted')
+      expect(await outlined(link)).toBe(true)
+    })
+
+    test("a context menu's item whose submenu is open is outlined in the selection color, as its fill is gone", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
+      const item = await openContextMenu(page)
+      const parent = item('Send the ticket')
+      await parent.hover()
+      await expect(page.getByRole('menu')).toHaveCount(2)
+      await expect(parent).toHaveAttribute('data-state', 'open')
+      // Reka keeps the item of a submenu the pointer or the keys open highlighted, which is
+      // outlined on its own; one its open prop opens is not, as the item reads without it here
+      const edge = await parent.evaluate((item) => {
+        item.removeAttribute('data-highlighted')
+        return (
+          getComputedStyle(item, '::before').borderTopColor ===
+          window.systemColor(item, 'Highlight')
+        )
+      })
+      expect(edge).toBe(true)
+    })
+
     // The parity helper takes an outline for an edge, where these specs keep a border, and reads
     // no key cap of a tooltip, no fill, no icon drawn as a mask and no focus ring.
     test('a tooltip, a toast and a popover that opens keep their edges as borders, and a toast its kind without its color', async ({

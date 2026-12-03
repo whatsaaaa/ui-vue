@@ -14,7 +14,8 @@ import { type ByColor, byColor, forcedHighlight, forcedIcon, overline, text } fr
  * The list they lie on is the select's list of the overlay, --ws-overlay-list-*: the surface in the
  * overlay's edge with no shadow and no ring, in groups apart by a line of the border color. The edge
  * and the lines are borders, so forced colors keep them; there the highlighted item is outlined in
- * the selection color, a disabled item, its icon and its keys are gray, and the icons and the tick
+ * the selection color, as are an item whose submenu is open and the link to the page it is on, whose
+ * fills are gone too, a disabled item, its icon and its keys are gray, and the icons and the tick
  * are in the text color.
  */
 
@@ -24,6 +25,13 @@ import { type ByColor, byColor, forcedHighlight, forcedIcon, overline, text } fr
  */
 export const menuList = `${selectSlots.content} ${listMotion} min-w-0 max-w-[calc(100vw-2*var(--ws-space-16))]`
 
+/** An item whose submenu is open, outlined in forced colors, where its fill is gone. */
+const forcedOpen =
+  'forced-colors:data-[state=open]:before:border forced-colors:data-[state=open]:before:border-[Highlight]'
+
+/** The link to the page it is on, outlined in forced colors, where its fill is gone. */
+const forcedActive = 'forced-colors:before:border forced-colors:before:border-[Highlight]'
+
 export const menuSlots = {
   content: menuList,
   viewport: selectSlots.viewport,
@@ -31,7 +39,7 @@ export const menuSlots = {
   // an overline, in the secondary text color, which starts where an item's label does
   label: `${overline} text-(--ws-menu-label-text-rest)`,
   separator: selectSlots.separator,
-  item: `cursor-pointer font-sans before:rounded-(--ws-menu-item-radius) data-disabled:opacity-100 data-disabled:text-(--ws-menu-item-text-disabled) forced-colors:data-disabled:text-[GrayText] ${forcedHighlight}`,
+  item: `cursor-pointer font-sans before:rounded-(--ws-menu-item-radius) data-disabled:opacity-100 data-disabled:text-(--ws-menu-item-text-disabled) forced-colors:data-disabled:text-[GrayText] ${forcedHighlight} ${forcedOpen}`,
   itemLeadingIcon: forcedIcon,
   // the tick of a checked item, on the item's first line; a submenu's arrow is in the icon's
   // color, as it has no state
@@ -68,7 +76,7 @@ export const listItemAtRest = {
 
 /** The item of a link to the page it is on, which Nuxt UI marks active: raised, as highlighted. */
 export const itemActive = {
-  item: 'text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover)',
+  item: `text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover) ${forcedActive}`,
   itemLeadingIcon:
     'text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled)',
 }
@@ -194,11 +202,11 @@ const coloredArrow: ByColor = {
 
 /** An active item in a color: on the color's tint, its label and icon in the color's text color. */
 const activeItem: ByColor = {
-  primary: 'text-tag-text before:bg-tag-bg',
-  success: 'text-tip-text before:bg-tip-tint',
-  info: 'text-note-text before:bg-note-tint',
-  warning: 'text-warning-text before:bg-warning-tint',
-  error: 'text-danger-text before:bg-danger-tint',
+  primary: `text-tag-text before:bg-tag-bg ${forcedActive}`,
+  success: `text-tip-text before:bg-tip-tint ${forcedActive}`,
+  info: `text-note-text before:bg-note-tint ${forcedActive}`,
+  warning: `text-warning-text before:bg-warning-tint ${forcedActive}`,
+  error: `text-danger-text before:bg-danger-tint ${forcedActive}`,
   neutral: itemActive.item,
 }
 

@@ -3,8 +3,8 @@
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 
 /**
- * The actions on a registration's row, in groups, with an icon, keys, a checked item and one that
- * opens a submenu.
+ * The actions on a registration's row, in groups, with an icon, keys, a checked item, one that opens
+ * a submenu and a link to the page it is on, the gallery's registrations.
  */
 const actions = [
   [
@@ -18,6 +18,7 @@ const actions = [
     { label: 'Show the seat', type: 'checkbox' as const, checked: false },
   ],
   [
+    { label: 'Open the registration', icon: 'i-lucide-file-text', to: '/' },
     {
       label: 'Send the ticket',
       icon: 'i-lucide-send',
