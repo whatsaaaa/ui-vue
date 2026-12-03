@@ -24,6 +24,13 @@ const notes = {
   image: '/posts/forms.svg',
   authors: twoAuthors,
 }
+
+/** Beside its image a post's description wraps, as most do. */
+const notesBesideImage = {
+  ...notes,
+  description:
+    'Notes from the first workshop in Novi Sad: how we read a form aloud, where a reader of the screen lost the thread, which labels we wrote again, and what we would change before the next one.',
+}
 </script>
 
 <template>
@@ -68,7 +75,12 @@ const notes = {
 
     <GalleryRow label="horizontal">
       <GalleryItem caption="horizontal" class="w-full">
-        <UBlogPost v-bind="notes" orientation="horizontal" to="#blog-post" class="w-full" />
+        <UBlogPost
+          v-bind="notesBesideImage"
+          orientation="horizontal"
+          to="#blog-post"
+          class="w-full"
+        />
       </GalleryItem>
     </GalleryRow>
   </GallerySection>

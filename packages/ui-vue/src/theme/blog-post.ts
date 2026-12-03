@@ -11,10 +11,13 @@ import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './sh
  * ones' in the page color, as they have no panel.
  *
  * Its title is a subsection heading in mono, its description the body's small text and its date
- * a caption, both in the secondary text. A post that is a link changes no color under the
- * pointer: its title is underlined, as a link's words are, and its image grows a little, only for
- * a reader who has not asked for less motion. The focus ring is the system's, around the post,
- * and around an author's picture that is a link.
+ * a caption, both in the secondary text. Its badge is the tag, a tint under its text, the badge's
+ * subtle kind without its ring. A horizontal post on a panel keeps its words off the panel's edge
+ * from 64rem up, where Nuxt UI runs them to it: at its end, and at its start where it has no
+ * image. A post that is a link changes no color under the pointer: its title is underlined, as a
+ * link's words are, and its image grows a little, only for a reader who has not asked for less
+ * motion. The focus ring is the system's, around the post, and around an author's picture that
+ * is a link.
  */
 
 /** An image that grows under the pointer, only with motion: Nuxt UI grows it with or without. */
@@ -31,6 +34,7 @@ export default {
     authors: 'pt-(--ws-space-16) gap-x-(--ws-space-12) gap-y-(--ws-space-6)',
     meta: 'gap-(--ws-space-8) mb-(--ws-space-8)',
     date: 'font-mono text-caption',
+    badge: 'ring-0',
   },
   variants: {
     orientation: {
@@ -76,6 +80,17 @@ export default {
     },
   },
   compoundVariants: [
+    {
+      variant: ['outline', 'soft', 'subtle'],
+      orientation: 'horizontal',
+      class: { body: 'lg:pe-(--ws-space-20)' },
+    },
+    {
+      variant: ['outline', 'soft', 'subtle'],
+      orientation: 'horizontal',
+      image: false,
+      class: { body: 'lg:ps-(--ws-space-20)' },
+    },
     // a link keeps its fill under the pointer
     { variant: 'outline', to: true, class: { root: 'hover:bg-surface' } },
     { variant: ['soft', 'subtle'], to: true, class: { root: 'hover:bg-raised' } },
