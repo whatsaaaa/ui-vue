@@ -170,6 +170,23 @@ const coloredIcon: ByColor = {
 }
 
 /**
+ * The arrow of an item in a color that opens a submenu: the label's color, highlighted or not, as
+ * its icon is. The tick keeps the interactive color.
+ */
+const coloredArrow: ByColor = {
+  primary:
+    'text-interactive not-data-state:group-data-highlighted:not-group-data-disabled:text-tag-text group-data-[state=open]:text-tag-text',
+  success:
+    'text-tip-text not-data-state:group-data-highlighted:not-group-data-disabled:text-tip-text group-data-[state=open]:text-tip-text',
+  info: 'text-note-text not-data-state:group-data-highlighted:not-group-data-disabled:text-note-text group-data-[state=open]:text-note-text',
+  warning:
+    'text-warning-text not-data-state:group-data-highlighted:not-group-data-disabled:text-warning-text group-data-[state=open]:text-warning-text',
+  error:
+    'text-danger-text not-data-state:group-data-highlighted:not-group-data-disabled:text-danger-text group-data-[state=open]:text-danger-text',
+  neutral: menuTrailingIcon,
+}
+
+/**
  * The item of a link to the page it is on, which Nuxt UI marks active: as the highlighted item, its
  * label on the raised fill, or on the tint of its color under the color's text color. In forced
  * colors it is outlined in the selection color, as its fill is gone.
@@ -214,6 +231,7 @@ export const menuLoading = {
 export const menuColorVariants = [
   ...byColor(coloredItem, { active: false }, 'item'),
   ...byColor(coloredIcon, { active: false }, 'itemLeadingIcon'),
+  ...byColor(coloredArrow, { active: false }, 'itemTrailingIcon'),
   ...byColor(activeItem, { active: true }, 'item'),
   ...byColor(activeIcon, { active: true }, 'itemLeadingIcon'),
 ]
