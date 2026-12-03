@@ -1,71 +1,80 @@
-import { listMotion } from './select.ts'
-import { type ByColor, byColor, forcedIcon, overline, overlayPanel, text } from './shared.ts'
+import { listMotion, selectSlots } from './select.ts'
+import { type ByColor, byColor, forcedHighlight, forcedIcon, overline, text } from './shared.ts'
 
 /*
- * What the rows of every menu share: the design system's menu group, --ws-menu-*, which its
- * dropdown menu spec, specs/dropdown-menu.spec.json, draws on. A context menu's rows, a listbox's,
- * a command palette's and a tree's: an item's label in the text color and Inter, its icon in the
- * secondary text color, a fill raised under it while the pointer or the arrow keys are on it,
- * faint when disabled, its icon and its keys too; a group's name an overline; a line of the
- * border color between two groups; and the tick of an item that is checked or chosen in the
- * interactive color. The fill moves at once, with the pointer and the keys.
+ * A menu's rows, the design system's menu group, --ws-menu-*, as its dropdown menu spec,
+ * specs/dropdown-menu.spec.json, draws them: the one copy the dropdown menu, the context menu, the
+ * listbox, the command palette and the tree read. An item's label is in the text color and Inter,
+ * its icon before it in the secondary text color, which it keeps on the highlighted item, its keys
+ * after it as key caps, each the key cap's theme draws, on every screen, and the tick of a checked
+ * or chosen item in the interactive color. The item the pointer or the arrow keys are on is raised,
+ * a fill inside its box that moves at once, with no transition. A group's name is an overline. A
+ * disabled item is faint, its icon, its keys and its tick too.
  *
- * The list they lie on is a list of the overlay, --ws-overlay-*: the surface in the overlay's
- * edge, a border, with no ring and no shadow, at a control's corners and with a little room around
- * its groups. The edge and the lines are borders, so forced colors keep them; there the item the
- * pointer or the arrow keys are on is outlined in the selection color, and a disabled one is gray.
+ * The list they lie on is the select's list of the overlay, --ws-overlay-list-*: the surface in the
+ * overlay's edge with no shadow and no ring, in groups apart by a line of the border color. The edge
+ * and the lines are borders, so forced colors keep them; there the highlighted item is outlined in
+ * the selection color, a disabled item, its icon and its keys are gray, and the icons and the tick
+ * are in the text color.
  */
-
-/** The list: a panel of the overlay at a control's corners, which comes in as a select's does. */
-export const menuList = `${overlayPanel} rounded-(--ws-overlay-list-radius) ${listMotion}`
-
-/** The fill under an item, inside its box: Nuxt UI draws it before the item's content. */
-const itemFill = 'before:rounded-(--ws-menu-item-radius) before:transition-none transition-none'
 
 /**
- * An item at rest, faint when disabled, and highlighted while the pointer or the arrow keys are on
- * it, which Reka marks data-highlighted, or while its submenu is open.
+ * The list of a menu that opens, which fades in and grows a little, as the select's does: as wide
+ * as its longest item, and never wider than the screen less --ws-space-16 on each side.
  */
-export const menuItem = `cursor-pointer font-sans text-(--ws-menu-item-text-rest) ${itemFill} data-highlighted:not-data-disabled:text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:before:bg-(--ws-menu-item-bg-hover) data-[state=open]:text-(--ws-menu-item-text-rest) data-[state=open]:before:bg-(--ws-menu-item-bg-hover) data-disabled:cursor-not-allowed data-disabled:opacity-100 data-disabled:text-(--ws-menu-item-text-disabled) forced-colors:data-highlighted:not-data-disabled:before:border forced-colors:data-highlighted:not-data-disabled:before:border-[Highlight] forced-colors:data-[state=open]:before:border forced-colors:data-[state=open]:before:border-[Highlight] forced-colors:data-disabled:text-[GrayText]`
-
-/** An item's icon before its label, in the text color while the item is highlighted. */
-export const menuItemIcon = `text-(--ws-menu-item-icon-rest) group-data-highlighted:not-group-data-disabled:text-(--ws-menu-item-text-rest) group-data-[state=open]:text-(--ws-menu-item-text-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) ${forcedIcon} transition-none`
-
-/**
- * The icon at an item's end, which Nuxt UI draws for two things: the arrow of an item that opens a
- * submenu, an icon as the one before the label is, and the tick of an item that is checked or
- * chosen, which Reka marks with its state, in the interactive color, which reads at 3:1 on the list
- * and on the highlighted item's fill. In forced colors both are painted in the text color, as every
- * icon is, so the item keeps its mark.
- */
-export const menuTrailingIcon = `text-(--ws-menu-item-icon-rest) not-data-state:group-data-highlighted:not-group-data-disabled:text-(--ws-menu-item-text-rest) group-data-[state=open]:text-(--ws-menu-item-text-rest) data-state:not-group-data-disabled:text-(--ws-menu-indicator-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) ${forcedIcon} transition-none`
-
-/**
- * The keys of an item's shortcut: key caps, as the key cap's theme draws them, which go faint with
- * a disabled item's label.
- */
-export const menuKbds =
-  'in-data-disabled:*:text-(--ws-menu-item-text-disabled) forced-colors:in-data-disabled:*:text-[GrayText]'
+export const menuList = `${selectSlots.content} ${listMotion} min-w-0 max-w-[calc(100vw-2*var(--ws-space-16))]`
 
 export const menuSlots = {
   content: menuList,
-  viewport: 'divide-y divide-border',
-  group: 'p-(--ws-overlay-list-padding)',
+  viewport: selectSlots.viewport,
+  group: selectSlots.group,
   // an overline, in the secondary text color, which starts where an item's label does
   label: `${overline} text-(--ws-menu-label-text-rest)`,
-  // Nuxt UI's line is a fill a pixel high, which forced colors paint over: no height and no fill,
-  // or the border and the fill would draw a line of two
-  separator:
-    '-mx-(--ws-overlay-list-padding) my-(--ws-overlay-list-padding) h-0 bg-transparent border-b-thin border-border',
-  empty: 'text-center text-text-secondary',
-  item: menuItem,
-  itemLeadingIcon: menuItemIcon,
-  // the arrow or the tick, centered on the item's first line
+  separator: selectSlots.separator,
+  item: `cursor-pointer font-sans before:rounded-(--ws-menu-item-radius) data-disabled:opacity-100 data-disabled:text-(--ws-menu-item-text-disabled) forced-colors:data-disabled:text-[GrayText] ${forcedHighlight}`,
+  itemLeadingIcon: forcedIcon,
+  // the tick of a checked item, on the item's first line; a submenu's arrow is in the icon's
+  // color, as it has no state
   itemTrailing: 'h-lh',
-  itemTrailingIcon: menuTrailingIcon,
-  itemTrailingKbds: menuKbds,
-  itemDescription: 'truncate text-text-secondary text-body-sm',
+  itemTrailingIcon: `text-(--ws-menu-indicator-icon-rest) not-data-[state]:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) ${forcedIcon}`,
+  // on every screen, where Nuxt UI shows them from the large screen up; a disabled item's keys are
+  // faint, gray in forced colors, each cap in its own edge
+  itemTrailingKbds:
+    'inline-flex group-data-disabled:*:text-(--ws-menu-item-text-disabled) forced-colors:group-data-disabled:*:text-[GrayText]',
+  itemDescription: selectSlots.itemDescription,
+  empty: selectSlots.empty,
 }
+
+/**
+ * An item that is not the current page's link, at rest and highlighted, which Nuxt UI draws over
+ * the slots, in a menu: Reka highlights a menu's item only when it is enabled. The icon keeps its
+ * color on the highlighted item: the spec's icon has one color.
+ */
+export const menuItemAtRest = {
+  item: 'text-(--ws-menu-item-text-rest) data-highlighted:text-(--ws-menu-item-text-rest) data-[state=open]:text-(--ws-menu-item-text-rest) data-highlighted:before:bg-(--ws-menu-item-bg-hover) data-[state=open]:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none',
+  itemLeadingIcon:
+    'text-(--ws-menu-item-icon-rest) group-data-highlighted:text-(--ws-menu-item-icon-rest) group-data-[state=open]:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) transition-none',
+}
+
+/**
+ * The same, in a listbox: Reka highlights a disabled option too as the pointer passes over it,
+ * so Nuxt UI raises only an enabled one, under its own selector, which these take the place of.
+ */
+export const listItemAtRest = {
+  item: 'text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none',
+  itemLeadingIcon:
+    'text-(--ws-menu-item-icon-rest) group-data-highlighted:not-group-data-disabled:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) transition-none',
+}
+
+/** The item of a link to the page it is on, which Nuxt UI marks active: raised, as highlighted. */
+export const itemActive = {
+  item: 'text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover)',
+  itemLeadingIcon:
+    'text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled)',
+}
+
+/** The variants of a menu whose items can be the current page's link: a dropdown or a context menu. */
+export const menuActive = { true: itemActive, false: menuItemAtRest }
 
 /** The sizes of the menu group, xs to xl, from the paddings of --ws-menu-* and --ws-control-*. */
 export const menuSizeNames = ['xs', 'sm', 'md', 'lg', 'xl'] as const
@@ -76,7 +85,7 @@ export type MenuSize = (typeof menuSizeNames)[number]
  * A row at each size: its paddings, the gap between its parts and the type of its label, its
  * icons at the control's icon size, the icon before the label centered on the label's first line,
  * whatever lines follow, and the gap between the key caps of its keys, which Nuxt UI sets at each
- * size. A group's label starts where an item's does.
+ * size, as the tooltip's are apart. A group's label starts where an item's does.
  */
 export const menuSizes = {
   xs: {
@@ -87,7 +96,7 @@ export const menuSizes = {
       'size-(--ws-control-icon-size-xs) my-[calc((1lh-var(--ws-control-icon-size-xs))/2)]',
     itemTrailing: 'gap-(--ws-control-gap-xs)',
     itemTrailingIcon: 'size-(--ws-control-icon-size-xs)',
-    itemTrailingKbds: 'gap-(--ws-space-2)',
+    itemTrailingKbds: 'gap-(--ws-space-4)',
     itemDescription: 'text-body-sm',
     empty: 'p-(--ws-space-8) text-body-sm',
   },
@@ -99,7 +108,7 @@ export const menuSizes = {
       'size-(--ws-control-icon-size-sm) my-[calc((1lh-var(--ws-control-icon-size-sm))/2)]',
     itemTrailing: 'gap-(--ws-control-gap-sm)',
     itemTrailingIcon: 'size-(--ws-control-icon-size-sm)',
-    itemTrailingKbds: 'gap-(--ws-space-2)',
+    itemTrailingKbds: 'gap-(--ws-space-4)',
     itemDescription: 'text-body-sm',
     empty: 'p-(--ws-space-10) text-body-sm',
   },
@@ -111,7 +120,7 @@ export const menuSizes = {
       'size-(--ws-control-icon-size-md) my-[calc((1lh-var(--ws-control-icon-size-md))/2)]',
     itemTrailing: 'gap-(--ws-control-gap-md)',
     itemTrailingIcon: 'size-(--ws-control-icon-size-md)',
-    itemTrailingKbds: 'gap-(--ws-space-2)',
+    itemTrailingKbds: 'gap-(--ws-space-4)',
     itemDescription: 'text-body-sm',
     empty: 'p-(--ws-space-12) text-body-sm',
   },
@@ -123,7 +132,7 @@ export const menuSizes = {
       'size-(--ws-control-icon-size-lg) my-[calc((1lh-var(--ws-control-icon-size-lg))/2)]',
     itemTrailing: 'gap-(--ws-control-gap-lg)',
     itemTrailingIcon: 'size-(--ws-control-icon-size-lg)',
-    itemTrailingKbds: 'gap-(--ws-space-2)',
+    itemTrailingKbds: 'gap-(--ws-space-4)',
     itemDescription: 'text-body-sm',
     empty: 'p-(--ws-space-12) text-body',
   },
@@ -135,7 +144,7 @@ export const menuSizes = {
       'size-(--ws-control-icon-size-xl) my-[calc((1lh-var(--ws-control-icon-size-xl))/2)]',
     itemTrailing: 'gap-(--ws-control-gap-xl)',
     itemTrailingIcon: 'size-(--ws-control-icon-size-xl)',
-    itemTrailingKbds: 'gap-(--ws-space-2)',
+    itemTrailingKbds: 'gap-(--ws-space-4)',
     itemDescription: 'text-body-sm',
     empty: 'p-(--ws-space-12) text-body',
   },
@@ -147,26 +156,26 @@ export const menuSizes = {
  * text color, a pair the design system checks, where the raised fill would not read with it.
  */
 const coloredItem: ByColor = {
-  primary: `${text.primary} data-highlighted:not-data-disabled:text-tag-text data-highlighted:not-data-disabled:before:bg-tag-bg data-[state=open]:text-tag-text data-[state=open]:before:bg-tag-bg`,
-  success: `${text.success} data-highlighted:not-data-disabled:text-tip-text data-highlighted:not-data-disabled:before:bg-tip-tint data-[state=open]:text-tip-text data-[state=open]:before:bg-tip-tint`,
-  info: `${text.info} data-highlighted:not-data-disabled:text-note-text data-highlighted:not-data-disabled:before:bg-note-tint data-[state=open]:text-note-text data-[state=open]:before:bg-note-tint`,
-  warning: `${text.warning} data-highlighted:not-data-disabled:text-warning-text data-highlighted:not-data-disabled:before:bg-warning-tint data-[state=open]:text-warning-text data-[state=open]:before:bg-warning-tint`,
-  error: `${text.error} data-highlighted:not-data-disabled:text-danger-text data-highlighted:not-data-disabled:before:bg-danger-tint data-[state=open]:text-danger-text data-[state=open]:before:bg-danger-tint`,
-  neutral: menuItem,
+  primary: `${text.primary} data-highlighted:text-tag-text data-[state=open]:text-tag-text data-highlighted:before:bg-tag-bg data-[state=open]:before:bg-tag-bg`,
+  success: `${text.success} data-highlighted:text-tip-text data-[state=open]:text-tip-text data-highlighted:before:bg-tip-tint data-[state=open]:before:bg-tip-tint`,
+  info: `${text.info} data-highlighted:text-note-text data-[state=open]:text-note-text data-highlighted:before:bg-note-tint data-[state=open]:before:bg-note-tint`,
+  warning: `${text.warning} data-highlighted:text-warning-text data-[state=open]:text-warning-text data-highlighted:before:bg-warning-tint data-[state=open]:before:bg-warning-tint`,
+  error: `${text.error} data-highlighted:text-danger-text data-[state=open]:text-danger-text data-highlighted:before:bg-danger-tint data-[state=open]:before:bg-danger-tint`,
+  neutral: menuItemAtRest.item,
 }
 
 /** The icon of an item in a color: the label's color, highlighted or not. */
 const coloredIcon: ByColor = {
   primary:
-    'text-interactive group-data-highlighted:not-group-data-disabled:text-tag-text group-data-[state=open]:text-tag-text',
+    'text-interactive group-data-highlighted:text-tag-text group-data-[state=open]:text-tag-text',
   success:
-    'text-tip-text group-data-highlighted:not-group-data-disabled:text-tip-text group-data-[state=open]:text-tip-text',
-  info: 'text-note-text group-data-highlighted:not-group-data-disabled:text-note-text group-data-[state=open]:text-note-text',
+    'text-tip-text group-data-highlighted:text-tip-text group-data-[state=open]:text-tip-text',
+  info: 'text-note-text group-data-highlighted:text-note-text group-data-[state=open]:text-note-text',
   warning:
-    'text-warning-text group-data-highlighted:not-group-data-disabled:text-warning-text group-data-[state=open]:text-warning-text',
+    'text-warning-text group-data-highlighted:text-warning-text group-data-[state=open]:text-warning-text',
   error:
-    'text-danger-text group-data-highlighted:not-group-data-disabled:text-danger-text group-data-[state=open]:text-danger-text',
-  neutral: menuItemIcon,
+    'text-danger-text group-data-highlighted:text-danger-text group-data-[state=open]:text-danger-text',
+  neutral: menuItemAtRest.itemLeadingIcon,
 }
 
 /**
@@ -175,51 +184,31 @@ const coloredIcon: ByColor = {
  */
 const coloredArrow: ByColor = {
   primary:
-    'text-interactive not-data-state:group-data-highlighted:not-group-data-disabled:text-tag-text group-data-[state=open]:text-tag-text',
-  success:
-    'text-tip-text not-data-state:group-data-highlighted:not-group-data-disabled:text-tip-text group-data-[state=open]:text-tip-text',
-  info: 'text-note-text not-data-state:group-data-highlighted:not-group-data-disabled:text-note-text group-data-[state=open]:text-note-text',
-  warning:
-    'text-warning-text not-data-state:group-data-highlighted:not-group-data-disabled:text-warning-text group-data-[state=open]:text-warning-text',
-  error:
-    'text-danger-text not-data-state:group-data-highlighted:not-group-data-disabled:text-danger-text group-data-[state=open]:text-danger-text',
-  neutral: menuTrailingIcon,
+    'not-data-[state]:text-interactive not-data-[state]:group-data-highlighted:text-tag-text not-data-[state]:group-data-[state=open]:text-tag-text',
+  success: 'not-data-[state]:text-tip-text',
+  info: 'not-data-[state]:text-note-text',
+  warning: 'not-data-[state]:text-warning-text',
+  error: 'not-data-[state]:text-danger-text',
+  neutral: menuSlots.itemTrailingIcon,
 }
 
-/**
- * The item of a link to the page it is on, which Nuxt UI marks active: as the highlighted item, its
- * label on the raised fill, or on the tint of its color under the color's text color. In forced
- * colors it is outlined in the selection color, as its fill is gone.
- */
-const forcedActive = 'forced-colors:before:border forced-colors:before:border-[Highlight]'
-
+/** An active item in a color: on the color's tint, its label and icon in the color's text color. */
 const activeItem: ByColor = {
-  primary: `text-tag-text before:bg-tag-bg ${forcedActive}`,
-  success: `text-tip-text before:bg-tip-tint ${forcedActive}`,
-  info: `text-note-text before:bg-note-tint ${forcedActive}`,
-  warning: `text-warning-text before:bg-warning-tint ${forcedActive}`,
-  error: `text-danger-text before:bg-danger-tint ${forcedActive}`,
-  neutral: `text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover) ${forcedActive}`,
+  primary: 'text-tag-text before:bg-tag-bg',
+  success: 'text-tip-text before:bg-tip-tint',
+  info: 'text-note-text before:bg-note-tint',
+  warning: 'text-warning-text before:bg-warning-tint',
+  error: 'text-danger-text before:bg-danger-tint',
+  neutral: itemActive.item,
 }
 
-/** An active item's icon, in its label's color. */
 const activeIcon: ByColor = {
   primary: 'text-tag-text',
   success: 'text-tip-text',
   info: 'text-note-text',
   warning: 'text-warning-text',
   error: 'text-danger-text',
-  neutral: 'text-(--ws-menu-item-text-rest)',
-}
-
-/**
- * The variants of a menu whose items can be a link to the page it is on, active, as a context
- * menu's and a command palette's can: Nuxt UI draws the others with their colors changing, which
- * move at once here.
- */
-export const menuActive = {
-  true: { item: activeItem.neutral, itemLeadingIcon: activeIcon.neutral },
-  false: { item: menuItem, itemLeadingIcon: menuItemIcon },
+  neutral: itemActive.itemLeadingIcon,
 }
 
 /** An item's loading icon turns, unless the reader asks for less motion. */

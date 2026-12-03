@@ -1,4 +1,4 @@
-import { menuSizeNames, menuSizes, menuSlots } from './menu.ts'
+import { listItemAtRest, menuSizeNames, menuSizes, menuSlots } from './menu.ts'
 import { type ByColor, byColor, forcedIcon } from './shared.ts'
 
 /*
@@ -61,8 +61,8 @@ export default {
     empty: menuSlots.empty,
     loading: 'text-text-secondary',
     loadingIcon: `animate-none motion-safe:animate-spin text-(--ws-menu-item-icon-rest) ${forcedIcon}`,
-    item: menuSlots.item,
-    itemLeadingIcon: menuSlots.itemLeadingIcon,
+    item: `${menuSlots.item} ${listItemAtRest.item}`,
+    itemLeadingIcon: `${menuSlots.itemLeadingIcon} ${listItemAtRest.itemLeadingIcon}`,
     itemTrailing: menuSlots.itemTrailing,
     itemTrailingIcon: menuSlots.itemTrailingIcon,
     itemDescription: menuSlots.itemDescription,

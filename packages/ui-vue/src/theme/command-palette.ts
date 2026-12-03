@@ -1,4 +1,12 @@
-import { menuActive, menuLoading, menuSizeNames, menuSizes, menuSlots } from './menu.ts'
+import {
+  itemActive,
+  listItemAtRest,
+  menuLoading,
+  menuSizeNames,
+  menuSizes,
+  menuSlots,
+} from './menu.ts'
+import { forcedIcon } from './shared.ts'
 
 /*
  * A command palette: a search over groups of commands and pages, which an app opens in a modal or
@@ -73,7 +81,8 @@ export default {
     itemLeadingIcon: menuSlots.itemLeadingIcon,
     itemTrailing: menuSlots.itemTrailing,
     itemTrailingIcon: menuSlots.itemTrailingIcon,
-    itemTrailingHighlightedIcon: menuSlots.itemLeadingIcon,
+    // the icon a highlighted result shows at its end, in the icon's color
+    itemTrailingHighlightedIcon: `${listItemAtRest.itemLeadingIcon} ${forcedIcon}`,
     itemTrailingKbds: menuSlots.itemTrailingKbds,
     // the label's words in the item's color, faint with a disabled item
     itemLabel: 'text-inherit',
@@ -88,7 +97,7 @@ export default {
       false: { viewport: menuSlots.viewport },
     },
     size: sizes,
-    active: menuActive,
+    active: { true: itemActive, false: listItemAtRest },
     loading: menuLoading,
   },
 }
