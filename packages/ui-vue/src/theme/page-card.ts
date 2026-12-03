@@ -11,11 +11,11 @@ import { type ByColor, byColor, forcedEdge, markIcon, transition } from './share
  *
  * Its variants work on the roles, as the card's other variants do, outside the spec: subtle is on
  * the raised color in the card's edge, soft on the raised color alone, ghost and naked have no
- * panel, naked no padding either, and solid is the text color with its words in the page color.
- * The system has no inverted panel, so solid is outside it, as the card has it. The ones that
- * draw no edge have one of the same width in no color, so that every variant is one size. In
- * forced colors the soft and solid ones, whose fill is gone, take an edge in the text color; the
- * ghost and naked ones, which have no panel, keep none.
+ * panel, naked no padding either, and solid is the text color with its words and its icon in the
+ * page color. The system has no inverted panel, so solid is outside it, as the card has it. The
+ * ones that draw no edge have one of the same width in no color, so that every variant is one
+ * size. In forced colors the soft and solid ones, whose fill is gone, take an edge in the text
+ * color; the ghost and naked ones, which have no panel, keep none.
  *
  * A card that is a link keeps its fill under the pointer and underlines its title, as a link's
  * words are, and shows the system's focus ring around it while its link has the focus. A
@@ -53,7 +53,7 @@ const linkHover = {
   solid: 'hover:bg-text',
   outline: 'hover:bg-surface',
   soft: 'hover:bg-raised',
-  subtle: 'hover:bg-raised hover:border-border',
+  subtle: 'hover:bg-raised',
   ghost: 'hover:bg-transparent',
 }
 
@@ -70,6 +70,7 @@ export default {
     variant: {
       solid: {
         root: `${cardSolid} ${forcedEdge}`,
+        leadingIcon: 'text-bg',
         title: 'text-bg',
         description: 'text-bg',
       },
