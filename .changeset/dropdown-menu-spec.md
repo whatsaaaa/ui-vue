@@ -1,7 +1,0 @@
----
-'@whatsaaaa/ui-vue': minor
----
-
-The dropdown menu is held to the design system's new dropdown menu spec, at level 3. The package now follows `@whatsaaaa/design-system` 1.7.0, the release with that spec and the `menu` tokens its rows are drawn with, and takes it as its peer, `^1.7.0`.
-
-The list is a list of the overlay, as the select's is: the surface in the overlay's edge, `overlay.border.rest`, a border that reads at 3:1, with the list's corners and room, `overlay.list.*`, and no ring and no shadow. Its rows are the `menu` pattern's, read by name: an item's label in the body type, its icon in `menu.item.icon.rest`, its keys after it as key caps, on every screen, and the tick of a checked item in `menu.indicator.icon.rest`, with the room of each size, `xs` to `xl`. The item the pointer or the arrow keys are on is raised, `menu.item.bg.hover`, at once, with no transition. A group's name is an overline. A disabled item is faint, `menu.item.text.disabled`, its icon, its keys and its tick too. The line between two groups is the border color. The list fades in and grows a little from its button in the fast duration, or only fades for a reader who asks for less motion. In forced colors its edge and the line between groups stay borders, the highlighted item is outlined in `Highlight`, a disabled item, its icon and its keys are `GrayText`, and the icons and the tick take the text color.
