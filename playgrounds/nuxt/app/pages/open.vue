@@ -7,13 +7,14 @@ const sections = [
   { id: 'drawer', label: 'UDrawer' },
   { id: 'slideover', label: 'USlideover' },
   { id: 'popover', label: 'UPopover' },
+  { id: 'dropdown-menu', label: 'UDropdownMenu' },
 ]
 </script>
 
 <template>
   <GalleryFrame
     title="Lists and windows, open"
-    lead="The examples of the select, select menu, modal, slideover and popover specs, the input menu's list and the drawers, with the lists, the windows and the popover held open in place. An open list or window holds the page as it does in an app: it hides the rest from assistive technology and locks the page's scroll and pointer. So they have a page of their own, where each open one is a picture that takes no focus."
+    lead="The examples of the select, select menu, modal, slideover, popover and dropdown menu specs, the input menu's list and the drawers, with the lists, the windows, the popover and the menus held open in place. An open list or window holds the page as it does in an app: it hides the rest from assistive technology and locks the page's scroll and pointer. So they have a page of their own, where each open one is a picture that takes no focus."
   >
     <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
       <nav aria-labelledby="contents-title" class="min-w-0">
@@ -34,5 +35,6 @@ const sections = [
     <SectionsDrawerOpenSection />
     <SectionsSlideoverSpecSection />
     <SectionsPopoverSpecSection />
+    <SectionsDropdownMenuSpecSection />
   </GalleryFrame>
 </template>

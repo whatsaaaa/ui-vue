@@ -63,6 +63,13 @@ export const forcedIcon =
   'forced-colors:not-[svg]:bg-[CanvasText] forced-colors:in-disabled:not-[svg]:bg-[GrayText] forced-colors:in-aria-disabled:not-[svg]:bg-[GrayText]'
 
 /**
+ * The option or the item of an open list the pointer or the arrow keys are on: its fill, drawn
+ * before it, is gone in forced colors, so the fill's box is outlined in the selection color there.
+ */
+export const forcedHighlight =
+  'forced-colors:data-highlighted:not-data-disabled:before:border forced-colors:data-highlighted:not-data-disabled:before:border-[Highlight]'
+
+/**
  * Color changes on hover and focus, in the fast duration, unless the reader asks for less motion.
  * Nuxt UI puts transition-colors on its controls; this adds it where it does not, and takes it
  * off for a reader who asks for less motion.

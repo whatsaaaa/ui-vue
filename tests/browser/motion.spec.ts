@@ -160,6 +160,32 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       expect(animation).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
     })
 
+    test("a dropdown menu's list grows from its button at the fast duration, or only fades, and the fill under the highlighted item moves at once", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The menu is in the gallery')
+      await open(page)
+      await page.getByTestId('dropdown-menu').focus()
+      await page.keyboard.press('Enter')
+      const menu = page.getByRole('menu')
+      await expect(menu).toBeVisible()
+      const motion = await menu.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { name: style.animationName, duration: style.animationDuration }
+      })
+      expect(motion.name).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
+      expect(milliseconds(motion.duration)).toBe(milliseconds(await token(page, 'duration-fast')))
+      // the fill is drawn before the item, and neither changes color over time
+      const highlighted = menu.locator('[role=menuitem][data-highlighted]')
+      await expect(highlighted).toHaveCount(1)
+      const transitions = await highlighted.evaluate((item) =>
+        [getComputedStyle(item), getComputedStyle(item, '::before')].map(
+          (style) => `${style.transitionProperty} ${style.transitionDuration}`,
+        ),
+      )
+      for (const transition of transitions) expect(transition).toMatch(/^(none|all) 0s$/)
+    })
+
     test('a popover fades in at the base duration, and slides away from its trigger only with motion', async ({
       page,
     }, testInfo) => {

@@ -884,6 +884,78 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(await checked(page)).toEqual([])
     })
 
+    // The parity helper reads the color of an icon drawn as an SVG alone, where the gallery draws
+    // its icons as masks, and nothing of the highlighted item or of a disabled one.
+    test("a dropdown menu's list and the line between its groups are borders, the highlighted item is outlined in the selection color, a disabled item is gray, and the icons and the tick are in the text color", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The menu is in the gallery')
+      await openWithSystemColors(page)
+      await page.getByTestId('dropdown-menu').focus()
+      await page.keyboard.press('Enter')
+      const menu = page.getByRole('menu')
+      await expect(menu).toBeVisible()
+      expect(await edges(menu)).toEqual([])
+      expect(await icons(menu)).toEqual([])
+      const highlighted = menu.getByRole('menuitem', { name: 'Rename' })
+      await expect(highlighted).toHaveAttribute('data-highlighted')
+      // once its colors have changed
+      await expect
+        .poll(() =>
+          highlighted.evaluate(
+            (item) =>
+              getComputedStyle(item, '::before').borderTopColor ===
+              window.systemColor(item, 'Highlight'),
+          ),
+        )
+        .toBe(true)
+      const findings = await menu.evaluate((list) => {
+        const findings: string[] = []
+        const system = (near: Element, name: string) => window.systemColor(near, name)
+        // an icon drawn as a mask is its fill, one drawn as an SVG its color
+        const painted = (icon: Element) => {
+          const style = getComputedStyle(icon)
+          return icon instanceof SVGElement ? style.color : style.backgroundColor
+        }
+        if (!window.hasBorder(list)) findings.push('the list has no edge')
+        // the line under every group but the last
+        const group = list.querySelector('[data-slot=group]')!
+        const line = getComputedStyle(group)
+        if (
+          parseFloat(line.borderBottomWidth) < 1 ||
+          line.borderBottomStyle !== 'solid' ||
+          line.borderBottomColor === system(group, 'Canvas')
+        )
+          findings.push(
+            `the line between the groups is ${line.borderBottomWidth} ${line.borderBottomStyle} ${line.borderBottomColor}`,
+          )
+        for (const item of list.querySelectorAll<HTMLElement>('[data-slot=item]')) {
+          const name = item.querySelector('[data-slot=itemLabel]')!.textContent!.trim()
+          const disabled = item.hasAttribute('data-disabled')
+          const color = disabled ? 'GrayText' : 'CanvasText'
+          if (getComputedStyle(item).color !== system(item, color))
+            findings.push(`${name}: the label is ${getComputedStyle(item).color}, not ${color}`)
+          for (const icon of item.querySelectorAll(
+            '[data-slot=itemLeadingIcon], [data-slot=itemTrailingIcon]',
+          ))
+            if (painted(icon) !== system(item, color))
+              findings.push(`${name}: the ${icon.getAttribute('data-slot')} is ${painted(icon)}`)
+          for (const cap of item.querySelectorAll('[data-slot=itemTrailingKbds] kbd')) {
+            const style = getComputedStyle(cap)
+            if (style.color !== system(item, color))
+              findings.push(`${name}: the key ${cap.textContent} is ${style.color}, not ${color}`)
+            if (!window.hasBorder(cap))
+              findings.push(`${name}: the key ${cap.textContent} has no edge`)
+          }
+        }
+        if (!list.querySelector('[data-slot=itemTrailingIcon]')) findings.push('no tick')
+        if (!list.querySelector('[data-slot=item][data-disabled] [data-slot=itemTrailingKbds] kbd'))
+          findings.push('no keys on a disabled item')
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a drawer keeps its edge on the sides that face the page, its handle has one in the text color, and its icons are painted', async ({
       page,
     }, testInfo) => {

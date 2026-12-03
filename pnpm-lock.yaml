@@ -210,8 +210,8 @@ importers:
         specifier: ^24.19.2
         version: 24.19.4
       '@whatsaaaa/design-system':
-        specifier: ^1.6.0
-        version: 1.6.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
+        specifier: ^1.7.0
+        version: 1.7.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/eslint-config':
         specifier: ^1.0.0
         version: 1.0.0(@typescript-eslint/parser@8.72.2(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@10.2.2))(oxlint@1.95.0)(supports-color@10.2.2)(typescript@6.0.3)
@@ -285,8 +285,8 @@ importers:
         specifier: ^24.19.2
         version: 24.19.4
       '@whatsaaaa/design-system':
-        specifier: ^1.6.0
-        version: 1.6.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
+        specifier: ^1.7.0
+        version: 1.7.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/tsconfig':
         specifier: ^1.0.0
         version: 1.0.0(@types/node@24.19.4)(typescript@6.0.3)
@@ -318,8 +318,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/design-system':
-        specifier: ^1.6.0
-        version: 1.6.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
+        specifier: ^1.7.0
+        version: 1.7.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/ui-vue':
         specifier: workspace:*
         version: link:../../packages/ui-vue
@@ -355,8 +355,8 @@ importers:
         specifier: ^14.4.0
         version: 14.4.0(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/design-system':
-        specifier: ^1.6.0
-        version: 1.6.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
+        specifier: ^1.7.0
+        version: 1.7.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))
       '@whatsaaaa/ui-vue':
         specifier: workspace:*
         version: link:../../packages/ui-vue
@@ -2828,8 +2828,8 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@whatsaaaa/design-system@1.6.0':
-    resolution: {integrity: sha512-BMVnqpJmjss9sM+5LynPQA/QLYm0l+otPGdJFxOKjGV6+qlak9QEyQreb+SdA2W+9QO/5eu8M4VbNX2gbKpntA==}
+  '@whatsaaaa/design-system@1.7.0':
+    resolution: {integrity: sha512-RSkw6+Y+PDJCxmetWMVSxFjwa3S0JOyEb91dQUZjmG+zPMJ/iFFpG5oGcnbg4J8qDQcvWgVRq9F6u5j+nYeGDA==}
     engines: {node: ^22.18.0 || >=24.12.0}
     peerDependencies:
       '@playwright/test': ^1.50.0
@@ -8881,7 +8881,7 @@ snapshots:
     dependencies:
       vue: 3.5.46(typescript@6.0.3)
 
-  '@whatsaaaa/design-system@1.6.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))':
+  '@whatsaaaa/design-system@1.7.0(@playwright/test@1.65.1)(stylelint-config-standard@41.1.0(stylelint@18.1.0))(stylelint-value-no-unknown-custom-properties@6.1.1(stylelint@18.1.0))(stylelint@18.1.0)(tailwindcss@4.3.5)(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@terrazzo/token-types': 2.11.0
     optionalDependencies:

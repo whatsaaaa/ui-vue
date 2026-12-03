@@ -85,7 +85,7 @@ async function contrast(page: Page, within?: { selector: string; where: string }
   await page.addStyleTag({
     content: '.window { height: auto !important } .window__main { overflow: visible !important }',
   })
-  const held = page.locator('.gallery-open, .others-open')
+  const held = page.locator('.gallery-open')
   await held.evaluateAll((held) => held.forEach((open) => open.removeAttribute('inert')))
   await settle(page)
   const axe = new AxeBuilder({ page }).withRules(['color-contrast'])

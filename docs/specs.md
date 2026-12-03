@@ -7,13 +7,13 @@ How ui-vue meets each component spec of the [Whatsaaaa design system](https://gi
 - **Deviations**: where ui-vue does not meet the spec yet, and where that shows in this repository.
 - **Parity**: whether the gallery passes the parity test, `tests/browser/spec.spec.ts`, and against which versions.
 
-Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [slideover](#slideover), [popover](#popover), [tooltip](#tooltip), [badge](#badge), [alert](#alert), [toast](#toast), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs) and [stepper](#stepper).
+Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [slideover](#slideover), [popover](#popover), [tooltip](#tooltip), [dropdown-menu](#dropdown-menu), [badge](#badge), [alert](#alert), [toast](#toast), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs) and [stepper](#stepper).
 
 ## Parity
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-02, against `@whatsaaaa/design-system` 1.6.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-12-03, against `@whatsaaaa/design-system` 1.7.0 and `@nuxt/ui` 4.13.1:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -33,6 +33,7 @@ Last checked on 2026-12-02, against `@whatsaaaa/design-system` 1.6.0 and `@nuxt/
 | [slideover](#slideover)           | `USlideover`                 | Passes | 2          |
 | [popover](#popover)               | `UPopover`                   | Passes | 2          |
 | [tooltip](#tooltip)               | `UTooltip`                   | Passes | 1          |
+| [dropdown-menu](#dropdown-menu)   | `UDropdownMenu`              | Passes | 6          |
 | [badge](#badge)                   | `UBadge`                     | Passes | None       |
 | [alert](#alert)                   | `UAlert`                     | Passes | 3          |
 | [toast](#toast)                   | `UToast`, `UToaster`         | Passes | 5          |
@@ -56,7 +57,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A size is the `size` prop, `md` by default. A field's control takes its own `size`, or else that of the `UFormField` around it, where the gallery passes it.
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
-- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover or a tooltip open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
+- The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover, a tooltip or a menu open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
 
 ## Button
 
@@ -352,6 +353,29 @@ One size: as wide as its words and keys, and at most 20rem, where the words wrap
 **Deviations:**
 
 - The tip describes its trigger and never names it, where the spec's names a trigger that has no words of its own, such as a button with an icon alone: Reka UI ties the two by `aria-describedby` alone. The gallery names such a button with `aria-label`, in the tip's words. Shows in the README, under the things Nuxt UI leaves to the app.
+
+**Parity:** passes.
+
+## Dropdown menu
+
+`UDropdownMenu`, opened by its button, the control in its default slot, with its actions in `items`: an array for each group, a group's name its first item, `type: 'label'`.
+
+| Kind | Props              |
+| ---- | ------------------ |
+| list | Nuxt UI's defaults |
+
+Sizes: `size`, `xs` to `xl`, `md` by default, which an app matches to its button's. An item's icon is `icon`, its keys `kbds`, each a key cap as `UKbd` draws it, on every screen, where Nuxt UI shows them from the large screen up. An item that checks is `type: 'checkbox'` with `checked`, and a disabled one `disabled`. The list is as wide as its longest item, and never wider than the screen less `--ws-space-16` on each side. What the spec leaves out keeps working outside it: an item in a color, a submenu with `children`, an item's `description` and an item that is a link.
+
+**Parts:** `group-label` is `content label`, the list's own label and not its button's; `separator` is `group`, the line Nuxt UI draws under every group but the last, where a `type: 'separator'` item draws the same line inside a group; `item-highlight` is `item::before`; `item-icon` is `itemLeadingIcon`; `item-kbds` is `itemTrailingKbds`; and `item-indicator` is `itemTrailingIcon`. `item-disabled` is a disabled item, which Nuxt UI marks as an item, `data-slot="item"` with `data-disabled`: the gallery gives its disabled item's label `data-slot="item-disabled"`, through the item's label slot, so the parity test finds it.
+
+**Deviations:**
+
+- The line between two groups has no role: Nuxt UI draws it as a border under the group, which has the role `group`, named by its label. A `type: 'separator'` item has the role `separator`, but the groups apart by it are one, whose labels Reka UI gives one id. Not recorded elsewhere in this repository yet.
+- An item that is one of a group of which one is picked, the spec's `menuitemradio`, has no kind in Nuxt UI: its items are actions, links and items that check, `menuitemcheckbox`. Not recorded elsewhere in this repository yet.
+- An item's keys are not given in `aria-keyshortcuts`, and its key caps are read with its label, where the spec's item is named by its label alone. Not recorded elsewhere in this repository yet.
+- ArrowUp on its button does nothing, where the spec's opens the menu on its last item: Reka UI opens it with Enter, Space and ArrowDown, on its first item. Not recorded elsewhere in this repository yet.
+- Space on an item that checks checks it and closes the menu, as Enter does, where the spec's keeps it open: Reka UI closes the menu once an item is chosen, unless the item's `onSelect` calls `preventDefault()`, which keeps it open for Enter too. Not recorded elsewhere in this repository yet.
+- Tab and Shift+Tab do nothing while the menu is open, where the spec's close it and move the focus on from its button: Reka UI keeps the focus in the menu, which Escape closes. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
 
