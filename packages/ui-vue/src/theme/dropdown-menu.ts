@@ -30,15 +30,19 @@ const itemAtRest = {
     'text-(--ws-menu-item-icon-rest) group-data-highlighted:text-(--ws-menu-item-icon-rest) group-data-[state=open]:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) transition-none',
 }
 
-/** An item's icon and tick at each size: the select's, the control's icon of the size. */
-const icons = (size: keyof typeof selectVariants.size) => ({
+/**
+ * An item's icon and tick at each size, the control's icon of the size, and the room and the type
+ * of what a filter that matches nothing says: the select's.
+ */
+const listSizes = (size: keyof typeof selectVariants.size) => ({
   itemLeadingIcon: selectVariants.size[size].itemLeadingIcon,
   itemTrailingIcon: selectVariants.size[size].itemTrailingIcon,
+  empty: selectVariants.size[size].empty,
 })
 
 export default {
   slots: {
-    content: `${selectSlots.content} ${listMotion} min-w-0 max-w-[calc(100vw-2rem)]`,
+    content: `${selectSlots.content} ${listMotion} min-w-0 max-w-[calc(100vw-2*var(--ws-space-16))]`,
     arrow: selectSlots.arrow,
     viewport: selectSlots.viewport,
     group: selectSlots.group,
@@ -72,35 +76,35 @@ export default {
         label:
           'px-(--ws-menu-item-padding-inline-xs) py-(--ws-menu-label-padding-block-xs) gap-(--ws-control-gap-xs) text-overline',
         item: 'px-(--ws-menu-item-padding-inline-xs) py-(--ws-menu-item-padding-block-xs) gap-(--ws-control-gap-xs) text-body-sm',
-        ...icons('xs'),
+        ...listSizes('xs'),
         itemTrailingKbds: 'gap-(--ws-space-4)',
       },
       sm: {
         label:
           'px-(--ws-menu-item-padding-inline-sm) py-(--ws-menu-label-padding-block-sm) gap-(--ws-control-gap-sm) text-overline',
         item: 'px-(--ws-menu-item-padding-inline-sm) py-(--ws-menu-item-padding-block-sm) gap-(--ws-control-gap-sm) text-body-sm',
-        ...icons('sm'),
+        ...listSizes('sm'),
         itemTrailingKbds: 'gap-(--ws-space-4)',
       },
       md: {
         label:
           'px-(--ws-menu-item-padding-inline-md) py-(--ws-menu-label-padding-block-md) gap-(--ws-control-gap-md) text-overline',
         item: 'px-(--ws-menu-item-padding-inline-md) py-(--ws-menu-item-padding-block-md) gap-(--ws-control-gap-md) text-body',
-        ...icons('md'),
+        ...listSizes('md'),
         itemTrailingKbds: 'gap-(--ws-space-4)',
       },
       lg: {
         label:
           'px-(--ws-menu-item-padding-inline-lg) py-(--ws-menu-label-padding-block-lg) gap-(--ws-control-gap-lg) text-overline',
         item: 'px-(--ws-menu-item-padding-inline-lg) py-(--ws-menu-item-padding-block-lg) gap-(--ws-control-gap-lg) text-body',
-        ...icons('lg'),
+        ...listSizes('lg'),
         itemTrailingKbds: 'gap-(--ws-space-4)',
       },
       xl: {
         label:
           'px-(--ws-menu-item-padding-inline-xl) py-(--ws-menu-label-padding-block-xl) gap-(--ws-control-gap-xl) text-overline',
         item: 'px-(--ws-menu-item-padding-inline-xl) py-(--ws-menu-item-padding-block-xl) gap-(--ws-control-gap-xl) text-body',
-        ...icons('xl'),
+        ...listSizes('xl'),
         itemTrailingKbds: 'gap-(--ws-space-4)',
       },
     },

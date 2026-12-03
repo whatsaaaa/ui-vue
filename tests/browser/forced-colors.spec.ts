@@ -150,6 +150,24 @@ function outlinedSegments(within: Locator): Promise<Findings> {
 }
 
 /**
+ * Whether the option or the item of an open list the pointer or the arrow keys are on is outlined
+ * in the selection color: the box of its fill, drawn before it, in a solid border of a pixel or
+ * more on every side.
+ */
+function outlinedInHighlight(highlighted: Locator): Promise<boolean> {
+  return highlighted.evaluate((item) => {
+    const style = getComputedStyle(item, '::before')
+    const highlight = window.systemColor(item, 'Highlight')
+    return ['top', 'right', 'bottom', 'left'].every(
+      (side) =>
+        parseFloat(style.getPropertyValue(`border-${side}-width`)) >= 1 &&
+        style.getPropertyValue(`border-${side}-style`) === 'solid' &&
+        style.getPropertyValue(`border-${side}-color`) === highlight,
+    )
+  })
+}
+
+/**
  * The contrast of a text as the browser paints it, by WCAG's formula: between the lightest and
  * the darkest pixels inside the box of its characters, a pixel in from its edges. Forced colors
  * draw a backplate in the page color behind text; text in that color on it has none.
@@ -862,15 +880,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         const hovered = list.locator('[role=option][data-highlighted]')
         await expect(hovered).toHaveCount(1)
         // once its colors have changed
-        await expect
-          .poll(() =>
-            hovered.evaluate(
-              (option) =>
-                getComputedStyle(option, '::before').borderTopColor ===
-                window.systemColor(option, 'Highlight'),
-            ),
-          )
-          .toBe(true)
+        await expect.poll(() => outlinedInHighlight(hovered)).toBe(true)
         await page.keyboard.press('Escape')
         await expect(list).toHaveCount(0)
       }
@@ -900,15 +910,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       const highlighted = menu.getByRole('menuitem', { name: 'Rename' })
       await expect(highlighted).toHaveAttribute('data-highlighted')
       // once its colors have changed
-      await expect
-        .poll(() =>
-          highlighted.evaluate(
-            (item) =>
-              getComputedStyle(item, '::before').borderTopColor ===
-              window.systemColor(item, 'Highlight'),
-          ),
-        )
-        .toBe(true)
+      await expect.poll(() => outlinedInHighlight(highlighted)).toBe(true)
       const findings = await menu.evaluate((list) => {
         const findings: string[] = []
         const system = (near: Element, name: string) => window.systemColor(near, name)

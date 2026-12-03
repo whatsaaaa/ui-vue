@@ -277,8 +277,7 @@ const openings: Opening[] = [
   {
     name: 'UContextMenu',
     open: (page) => page.getByTestId('open-UContextMenu').click({ button: 'right' }),
-    // the dropdown menu's example holds another menu open, in place
-    opened: '[role=menu]:not([inert] *)',
+    opened: '[role=menu]',
   },
   {
     name: 'UDashboardSearch',
