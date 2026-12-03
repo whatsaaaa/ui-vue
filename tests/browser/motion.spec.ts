@@ -147,6 +147,34 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       )
     })
 
+    test("a blog post's image grows under the pointer at the slow duration, or rests", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
+      await open(page)
+      // the post that is a link, at rest
+      const post = page
+        .locator('#blog-post figure')
+        .filter({ has: page.locator('figcaption', { hasText: /^link$/ }) })
+        .locator('[data-slot=root]:has(> [data-slot=body])')
+      const image = post.locator('[data-slot=image]')
+      // its drawn width, which its scale changes
+      const width = () => image.evaluate((element) => element.getBoundingClientRect().width)
+      const rest = await width()
+      await post.hover()
+      const duration = await image.evaluate(
+        (element) => getComputedStyle(element).transitionDuration,
+      )
+      if (reducedMotion === 'reduce') {
+        // a frame later, it has not moved
+        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(resolve)))
+        expect(await width()).toBe(rest)
+      } else {
+        await expect.poll(width).toBeGreaterThan(rest)
+        expect(milliseconds(duration)).toBe(milliseconds(await token(page, 'duration-slow')))
+      }
+    })
+
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
       await open(page)

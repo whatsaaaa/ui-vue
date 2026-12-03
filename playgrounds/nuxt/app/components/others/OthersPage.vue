@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const fields = [
-  { name: 'email', type: 'email' as const, label: 'Email address', required: true },
-  { name: 'password', type: 'password' as const, label: 'Password', required: true },
-  { name: 'remember', type: 'checkbox' as const, label: 'Remember me' },
-]
-
 const posts = [
   {
     title: 'How we check a form',
@@ -73,44 +67,16 @@ const plans = [
     button: { label: 'Register' },
   },
 ]
-
-const tiers = [
-  { id: 'talks', title: 'Talks', price: '€280', button: { label: 'Register' } },
-  { id: 'all', title: 'All three days', price: '€420', button: { label: 'Register' } },
-]
-
-const comparison = [
-  {
-    title: 'What you get',
-    features: [
-      { title: 'Talks', tiers: { talks: 20, all: 20 } },
-      { title: 'A workshop', tiers: { talks: false, all: true } },
-      { title: 'Lunch', tiers: { talks: 'Two days', all: 'Three days' } },
-    ],
-  },
-]
 </script>
 
 <template>
-  <OthersSample name="UAuthForm">
-    <UAuthForm
-      class="w-full max-w-sm"
-      title="Sign in"
-      description="Use the email you registered with."
-      icon="i-lucide-lock"
-      :fields="fields"
-      :providers="[{ label: 'Continue with a passkey', icon: 'i-lucide-key-round' }]"
-      :submit="{ label: 'Sign in' }"
-    />
-  </OthersSample>
-
-  <OthersSample name="UBlogPost" :with="['UBlogPosts']">
+  <OthersSample name="UBlogPosts">
     <UBlogPosts class="w-full">
       <UBlogPost v-for="post in posts" :key="post.title" v-bind="post" />
     </UBlogPosts>
   </OthersSample>
 
-  <OthersSample name="UChangelogVersion" :with="['UChangelogVersions']">
+  <OthersSample name="UChangelogVersions">
     <UChangelogVersions class="w-full">
       <UChangelogVersion v-for="version in versions" :key="version.badge" v-bind="version" />
     </UChangelogVersions>
@@ -184,13 +150,9 @@ const comparison = [
     </UPageLogos>
   </OthersSample>
 
-  <OthersSample name="UPricingPlan" :with="['UPricingPlans']">
+  <OthersSample name="UPricingPlans">
     <UPricingPlans class="w-full">
       <UPricingPlan v-for="plan in plans" :key="plan.title" v-bind="plan" />
     </UPricingPlans>
-  </OthersSample>
-
-  <OthersSample name="UPricingTable">
-    <UPricingTable :tiers="tiers" :sections="comparison" class="w-full" />
   </OthersSample>
 </template>
