@@ -55,7 +55,8 @@ const solidHover: ByColor = {
  * An edge around text on the page, on no fill, loading too: Nuxt UI fills a disabled neutral
  * outline with the page color. Secondary keeps the lighter edge while it is pressed, as Space
  * presses it without the pointer on it: the field border on the raised fill is under 3:1. While
- * it loads it keeps its rest edge, the pointer on it or not.
+ * it loads it keeps its rest edge, the pointer on it or not. Its edge is as wide as a control's,
+ * or --button-secondary-edge-width, which a pagination's current page sets: pagination.ts.
  */
 const outline: ByColor = {
   primary:
@@ -67,7 +68,7 @@ const outline: ByColor = {
   error:
     'ring-0 border-(--ws-button-danger-border-rest) text-(--ws-button-danger-text-rest) bg-transparent hover:bg-(--ws-button-danger-bg-hover) active:bg-(--ws-button-danger-bg-active)',
   neutral:
-    'ring-0 border-(--ws-button-secondary-border-rest) text-(--ws-button-secondary-text-rest) bg-transparent hover:border-(--ws-button-secondary-border-hover) hover:bg-(--ws-button-secondary-bg-hover) active:border-(--ws-button-secondary-border-active) active:bg-(--ws-button-secondary-bg-active) disabled:bg-transparent disabled:border-(--ws-button-secondary-border-rest) aria-disabled:bg-transparent aria-disabled:border-(--ws-button-secondary-border-rest)',
+    'ring-0 border-[length:var(--button-secondary-edge-width,var(--ws-control-border-width-rest))] border-(--ws-button-secondary-border-rest) text-(--ws-button-secondary-text-rest) bg-transparent hover:border-(--ws-button-secondary-border-hover) hover:bg-(--ws-button-secondary-bg-hover) active:border-(--ws-button-secondary-border-active) active:bg-(--ws-button-secondary-bg-active) disabled:bg-transparent disabled:border-(--ws-button-secondary-border-rest) aria-disabled:bg-transparent aria-disabled:border-(--ws-button-secondary-border-rest)',
 }
 
 const softHover: ByColor = {

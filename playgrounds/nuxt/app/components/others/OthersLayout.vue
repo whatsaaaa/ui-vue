@@ -22,7 +22,7 @@ const panes = [
 <template>
   <OthersSample name="UMain" :with="['UFooter']">
     <OthersScreen>
-      <UHeader title="Sava Conf" to="#layout" :toggle="false">
+      <UHeader title="Sava Conf" :toggle="false">
         <UNavigationMenu :items="links" />
         <template #right>
           <UButton label="Register" />

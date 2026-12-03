@@ -650,6 +650,49 @@ for (const colorScheme of ['dark', 'light'] as const) {
       )
     })
 
+    test("a pagination's current page marks where you are on the secondary button, or is the button an app names by its active color and variant, its number at 4.5:1 or more", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The paginations are in the gallery')
+      await open(page)
+      const currentOf = (id: string) => page.getByTestId(id).locator('[aria-current=page]')
+      // the theme's: the secondary button, its edge in brand and twice as wide, its number in
+      // the text color, on no fill
+      const marked = currentOf('pagination')
+      await expect(marked).toHaveCSS('color', await resolveColor(page, 'var(--ws-color-text)'))
+      await expect(marked).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+      await expect(marked).toHaveCSS(
+        'border-top-color',
+        await resolveColor(page, 'var(--ws-color-brand)'),
+      )
+      await expect(marked).toHaveCSS(
+        'border-top-width',
+        `${await resolveLength(page, 'var(--ws-border-width-medium)')}px`,
+      )
+      // an app's primary solid: the primary button whole, its fill, its edge in the fill and its
+      // number in the fill's text color
+      const named = currentOf('pagination-active')
+      const fill = await resolveColor(page, 'var(--ws-button-primary-bg-rest)')
+      await expect(named).toHaveCSS('background-color', fill)
+      await expect(named).toHaveCSS('border-top-color', fill)
+      await expect(named).toHaveCSS(
+        'border-top-width',
+        `${await resolveLength(page, 'var(--ws-control-border-width-rest)')}px`,
+      )
+      await expect(named).toHaveCSS(
+        'color',
+        await resolveColor(page, 'var(--ws-button-primary-text-rest)'),
+      )
+      for (const id of ['pagination', 'pagination-active']) {
+        const contrasts = await contrastOf(
+          page,
+          `[data-testid=${id}] [aria-current=page] [data-slot=label]`,
+        )
+        expect(contrasts, id).toHaveLength(1)
+        for (const contrast of contrasts) expect(contrast, id).toBeGreaterThanOrEqual(4.5)
+      }
+    })
+
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({
       page,
     }, testInfo) => {

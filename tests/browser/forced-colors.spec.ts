@@ -782,6 +782,82 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(findings).toEqual([])
     })
 
+    test("a navigation menu's flyout and a pagination's buttons keep their edges as borders, and the current link, page and link to the page differ from the others by a border or a line in the selection color", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await openWithSystemColors(page)
+      // the flyout opens once the menu is drawn
+      await expect(page.locator('#navigation-menu [data-slot=viewport]')).toBeVisible()
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const highlight = window.systemColor(document.body, 'Highlight')
+        const width = (style: CSSStyleDeclaration, side: string) =>
+          parseFloat(style.getPropertyValue(`border-${side}-width`))
+        // the flyout's panel: a border on every side, and no shadow
+        for (const flyout of document.querySelectorAll('#navigation-menu [data-slot=viewport]')) {
+          if (!window.hasBorder(flyout)) findings.push('the flyout has no edge')
+          if (getComputedStyle(flyout).boxShadow !== 'none')
+            findings.push('the flyout has a shadow')
+        }
+        // the bar of the current link is a border in the selection color, along the foot of a
+        // link in a row and along the start of one in a column or in the flyout, and the other
+        // links have none
+        for (const link of document.querySelectorAll<HTMLElement>(
+          '#navigation-menu :is([data-slot=link], [data-slot=childLink])',
+        )) {
+          const bar = getComputedStyle(link, '::after')
+          const current = link.getAttribute('aria-current') === 'page'
+          const row = link.closest('[data-orientation]')?.getAttribute('data-orientation')
+          const side = row === 'horizontal' && link.dataset.slot === 'link' ? 'bottom' : 'left'
+          const drawn =
+            bar.content !== 'none' &&
+            width(bar, side) >= 2 &&
+            bar.getPropertyValue(`border-${side}-color`) === highlight
+          if (current !== drawn)
+            findings.push(
+              `${link.textContent?.trim()}: current ${current}, its bar ${bar.getPropertyValue(`border-${side}`)}`,
+            )
+        }
+        // every button of a pagination has its edge, the ellipsis none, and the current page's
+        // is twice as wide, in the selection color
+        for (const button of document.querySelectorAll<HTMLElement>(
+          '#pagination nav button, #pagination nav [data-type=ellipsis]',
+        )) {
+          if (!button.checkVisibility()) continue
+          const style = getComputedStyle(button)
+          const name = button.getAttribute('aria-label') ?? button.textContent?.trim()
+          if (button.dataset.type === 'ellipsis') {
+            if (window.hasBorder(button)) findings.push('an ellipsis has an edge')
+            continue
+          }
+          if (!window.hasBorder(button)) findings.push(`${name}: no edge`)
+          const current = button.getAttribute('aria-current') === 'page'
+          const marked =
+            width(style, 'top') >= 2 &&
+            (style.borderTopColor === highlight || button.matches(':disabled'))
+          if (current !== marked)
+            findings.push(`${name}: current ${current}, its edge ${style.borderTop}`)
+        }
+        // the link to the page it is on, the example named current, as Nuxt UI marks a link it
+        // is told is active with no attribute: a line twice as thick, in the selection color
+        for (const link of document.querySelectorAll<HTMLElement>('#link a')) {
+          const style = getComputedStyle(link)
+          const current =
+            link.closest('figure')?.querySelector('figcaption')?.textContent?.trim() === 'current'
+          const marked =
+            style.textDecorationColor === highlight &&
+            parseFloat(style.textDecorationThickness) >= 2
+          if (current !== marked)
+            findings.push(
+              `${link.textContent?.trim()}: current ${current}, its line ${style.textDecorationThickness} ${style.textDecorationColor}`,
+            )
+        }
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test('a segment of a date or a time field has no outline, and the one with the focus is in the selection colors', async ({
       page,
     }, testInfo) => {

@@ -306,3 +306,29 @@ test("a number field keeps its hover while the pointer is on a step button, in a
     await expect.poll(() => edge(field), `${id}, on the step button`).toBe(color)
   }
 })
+
+for (const colorScheme of ['dark', 'light'] as const) {
+  test(`a header's title, the app's name, keeps the text color and no line under the pointer on a page it does not link to, ${colorScheme}`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(playground(testInfo) !== 'nuxt', 'The header is on the page of the others')
+    // at once, so that the color read under the pointer is the one it ends at
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await open(page, '/others')
+    // the brand of the frame's tab bar, which stays in the text color: the layout's header links
+    // its title home, so it is not where you are on this page
+    const title = page.locator('a[data-slot=title]', { hasText: 'Sava Conf' })
+    await expect(title).toHaveCount(1)
+    await expect(title).not.toHaveAttribute('aria-current')
+    const text = await resolveColor(page, 'var(--ws-color-text)')
+    const look = () =>
+      title.evaluate((title) => {
+        const style = getComputedStyle(title)
+        return { color: style.color, line: style.textDecorationLine }
+      })
+    expect(await look()).toEqual({ color: text, line: 'none' })
+    await title.hover()
+    await expect.poll(() => title.evaluate((title) => title.matches(':hover'))).toBe(true)
+    expect(await look()).toEqual({ color: text, line: 'none' })
+  })
+}

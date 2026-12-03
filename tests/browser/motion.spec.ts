@@ -214,6 +214,34 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       for (const transition of transitions) expect(transition).toMatch(/^(none|all) 0s$/)
     })
 
+    test("a navigation menu's flyout grows at the fast duration, or only fades, its links slide in from the side, or only fade, and its arrow turns, or turns at once", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The navigation menu is in the gallery')
+      await open(page)
+      const menu = page.getByTestId('navigation-menu')
+      const workshops = menu.getByRole('button', { name: 'Workshops' })
+      const flyout = menu.locator('[data-slot=viewport]')
+      await expect(flyout).toBeVisible()
+      const motion = await flyout.evaluate((flyout) => {
+        const style = getComputedStyle(flyout)
+        return { name: style.animationName, duration: style.animationDuration }
+      })
+      expect(motion.name).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'scale-in')
+      expect(milliseconds(motion.duration)).toBe(milliseconds(await token(page, 'duration-fast')))
+      const arrow = await workshops
+        .locator('[data-slot=linkTrailingIcon]')
+        .evaluate((icon) => getComputedStyle(icon).transitionProperty)
+      if (reducedMotion === 'reduce') expect(arrow).toBe('none')
+      else expect(arrow).toContain('rotate')
+      // moving from one link's flyout to the next, Reka marks the links that come in with the
+      // side they come from: they slide in from it, or only fade
+      const links = menu.locator('[data-slot=content]')
+      await links.evaluate((content) => content.setAttribute('data-motion', 'from-end'))
+      const entering = await links.evaluate((content) => getComputedStyle(content).animationName)
+      expect(entering).toBe(reducedMotion === 'reduce' ? 'fade-in' : 'enter-from-right')
+    })
+
     test("a context menu's list grows in from the pointer, or only fades, and its highlighted item moves at once", async ({
       page,
     }, testInfo) => {

@@ -194,21 +194,9 @@ export const components = {
   UBreadcrumb: { family: 'navigation', today: 1, target: 3 },
   UCommandPalette: { family: 'navigation', today: 2, target: 2 },
   UFooterColumns: { family: 'navigation', today: 1, target: 1 },
-  ULink: { family: 'navigation', today: 1, target: 2 },
-  UNavigationMenu: { family: 'navigation', today: 1, target: 2 },
-  UPagination: {
-    family: 'navigation',
-    today: 1,
-    target: 2,
-    fails: [
-      {
-        check: 'overflow',
-        themes: ['dark', 'light'],
-        slots: ['root'],
-        note: 'The list is one row that does not wrap: its four arrows and five places are wider than the 332 px the frame has. Fewer places on a narrow screen would fit it',
-      },
-    ],
-  },
+  ULink: { family: 'navigation', today: 2, target: 2 },
+  UNavigationMenu: { family: 'navigation', today: 2, target: 2 },
+  UPagination: { family: 'navigation', today: 2, target: 2 },
   UStepper: { family: 'navigation', today: 3, target: 3 },
   UTabs: { family: 'navigation', today: 3, target: 3 },
 
