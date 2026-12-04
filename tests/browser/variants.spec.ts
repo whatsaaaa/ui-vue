@@ -1,7 +1,6 @@
 import { join } from 'node:path'
 import { compile } from '@tailwindcss/node'
 import { expect, test } from '@playwright/test'
-import { playground } from './pages.ts'
 
 type Theme = 'dark' | 'light'
 
@@ -196,8 +195,7 @@ async function stylesheet(): Promise<string> {
 
 test("dark:, light: and Nuxt UI's colors follow the theme of the element, as the tokens do", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', "The gallery's stylesheet, the same on both pages")
+}) => {
   // two elements in each theme, to read the tokens of a theme from
   await page.setContent(
     `<style>${await stylesheet()}</style>

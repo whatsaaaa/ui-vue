@@ -1,6 +1,6 @@
 import { test } from '@playwright/test'
 import { expectSpec } from '@whatsaaaa/design-system/testing'
-import { open, playground } from './pages.ts'
+import { open } from './pages.ts'
 import { parts } from './parts.ts'
 
 /*
@@ -46,8 +46,7 @@ const specs: Record<keyof typeof parts, string> = {
 }
 
 for (const [name, path] of Object.entries(specs))
-  test(`the gallery meets the ${name} spec`, async ({ page }, testInfo) => {
-    test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+  test(`the gallery meets the ${name} spec`, async ({ page }) => {
     await open(page, path)
     await expectSpec(page, name, { parts: parts[name as keyof typeof parts] })
   })

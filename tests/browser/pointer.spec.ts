@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test'
-import { open, playground, resolveColor } from './pages.ts'
+import { open, resolveColor } from './pages.ts'
 
 /** The fill and the border of an element, as computed. */
 function colors(element: Locator) {
@@ -11,8 +11,7 @@ function colors(element: Locator) {
 
 test('a checkbox card and a radio card or table option raise under the pointer', async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The cards are in the gallery')
+}) => {
   await open(page)
   // the design system's color of a hovered item, at half, and the outline of a field
   const raised = {
@@ -38,8 +37,7 @@ test('a checkbox card and a radio card or table option raise under the pointer',
 
 test('a loading button keeps its look under the pointer, the look of the kind at rest', async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The buttons are in the gallery')
+}) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -53,8 +51,7 @@ test('a loading button keeps its look under the pointer, the look of the kind at
 
 test('a checkbox and a radio group take the choice colors from the tier as it changes, with the pointer on a label too', async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+}) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -105,8 +102,7 @@ test('a checkbox and a radio group take the choice colors from the tier as it ch
 
 test("a table's rows take the table colors from the tier as it changes: raised under the pointer, and chosen by their checkbox", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+}) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -139,8 +135,7 @@ test("a table's rows take the table colors from the tier as it changes: raised u
 
 test("a checkbox's box and a radio's circle lighten with the pointer on them or their label, not on the line about them", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+}) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -178,8 +173,7 @@ test("a checkbox's box and a radio's circle lighten with the pointer on them or 
 
 test("a select's trigger takes the field's colors from the tier as it changes, under the pointer too", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The selects are in the gallery')
+}) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -214,8 +208,7 @@ test("a select's trigger takes the field's colors from the tier as it changes, u
 
 test('a click on a number field step button keeps the focus in the field, at a limit too, where it does nothing', async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+}) => {
   await open(page)
   const section = page.locator('#input-number')
   const focused = () =>
@@ -253,8 +246,7 @@ test('a click on a number field step button keeps the focus in the field, at a l
 
 test("a click on a number field beside a step button's fill keeps the focus in the field, at every size", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+}) => {
   await open(page)
   const section = page.locator('#input-number')
   for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
@@ -288,8 +280,7 @@ test("a click on a number field beside a step button's fill keeps the focus in t
 
 test("a number field keeps its hover while the pointer is on a step button, in an error its edge's color", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The number fields are in the gallery')
+}) => {
   await open(page)
   const section = page.locator('#input-number')
   const edge = (field: Locator) => field.evaluate((input) => getComputedStyle(input).borderTopColor)
@@ -310,8 +301,7 @@ test("a number field keeps its hover while the pointer is on a step button, in a
 for (const colorScheme of ['dark', 'light'] as const) {
   test(`a header's title, the app's name, keeps the text color and no line under the pointer on a page it does not link to, ${colorScheme}`, async ({
     page,
-  }, testInfo) => {
-    test.skip(playground(testInfo) !== 'nuxt', 'The header is on the page of the others')
+  }) => {
     // at once, so that the color read under the pointer is the one it ends at
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
     await open(page, '/others')

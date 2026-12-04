@@ -34,7 +34,20 @@ export default defineConfig({
   // set by then: every worker reads this file again, after the servers below have started
   projects: [
     { name: 'nuxt', use: { baseURL: process.env.PLAYGROUND_NUXT_URL } },
-    { name: 'vue', use: { baseURL: process.env.PLAYGROUND_VUE_URL } },
+    {
+      name: 'vue',
+      use: { baseURL: process.env.PLAYGROUND_VUE_URL },
+      // The page of the plain Vue setup has only the color mode, the theme switch and a few
+      // controls, so only these specs test it. A spec that tests both pages names it here.
+      testMatch: [
+        'color-mode.spec.ts',
+        'forced-colors.spec.ts',
+        'keyboard.spec.ts',
+        'motion.spec.ts',
+        'overflow.spec.ts',
+        'theme.spec.ts',
+      ],
+    },
   ],
   webServer: [
     process.env.PLAYGROUND_NUXT_URL

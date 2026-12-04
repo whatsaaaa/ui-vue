@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type FileChooser, type Locator, type Page } from '@playwright/test'
 import { type ComponentLevels, components } from '../../packages/ui-vue/levels.ts'
 import { alike, openWithSystemColors } from './forced.ts'
-import { open, playground, resolveColor } from './pages.ts'
+import { open, resolveColor } from './pages.ts'
 
 /*
  * Level 2 of packages/ui-vue/levels.ts, as tests over the gallery, for every component at level 2
@@ -26,10 +26,6 @@ const sectionOf = (name: string) =>
 
 /** The pages that show a component's sections: the gallery, and the one of open lists. */
 const PAGES = ['/', '/open']
-
-test.beforeEach(() => {
-  test.skip(playground(test.info()) !== 'nuxt', 'The gallery is the Nuxt playground')
-})
 
 test('the levels file has components at level 2', () => {
   expect(levelTwo.length).toBeGreaterThan(0)
