@@ -11,7 +11,7 @@
     "build:package": "pnpm --filter @whatsaaaa/ui-vue build",
     "test": "run-s build:package test:unit",
     "test:unit": "vitest run",
-    "test:browser": "run-s build test:browser:run",
+    "test:browser": "run-s build \"test:browser:run {@}\" --",
     "test:browser:run": "playwright test",
     "test:browser:docker": "sh scripts/browser-tests-in-docker.sh",
     "test:browser:update": "sh scripts/browser-tests-in-docker.sh --update-snapshots=changed visual",
