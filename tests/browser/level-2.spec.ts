@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test, type FileChooser, type Locator, type Page } from '@playwright/test'
 import { type ComponentLevels, components } from '../../packages/ui-vue/levels.ts'
 import { alike, openWithSystemColors } from './forced.ts'
-import { open, resolveColor } from './pages.ts'
+import { open, resolveColor, sections } from './pages.ts'
 
 /*
  * Level 2 of packages/ui-vue/levels.ts, as tests over the gallery, for every component at level 2
@@ -599,6 +599,7 @@ for (const [name, run] of Object.entries(keys))
   if (run !== 'none')
     test(`${name} answers the keyboard`, async ({ page }) => {
       test.skip(!levelTwo.includes(name), `${name} is not at level 2`)
-      await open(page)
+      // its section alone
+      await open(page, sections({ gallery: [sectionOf(name).slice(1)] }))
       await run(page)
     })

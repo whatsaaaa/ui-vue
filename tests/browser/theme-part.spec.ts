@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { colorModeOption, open, resolveColor } from './pages.ts'
+import { colorModeOption, open, resolveColor, sections } from './pages.ts'
 
 /*
  * The gallery's part in the other theme: a dark or light class on it puts what is inside it in
@@ -29,7 +29,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test.use({ colorScheme })
 
     test(`the part is in the ${other} theme, and switches with the page`, async ({ page }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['theme-part'] }))
       expect(await shownPart(page)).toEqual({
         class: other,
         background: await resolveColor(page, 'var(--ws-color-bg)', other),

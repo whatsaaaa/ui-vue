@@ -44,6 +44,11 @@ export default defineNuxtConfig({
       script: [{ innerHTML: colorModeInitScript }, { innerHTML: keysInitScript }],
     },
   },
+  routeRules: {
+    // The page of the sections its query names, which a static page does not have: the browser
+    // draws it alone, from a page generated without them
+    '/sections': { ssr: false, prerender: true },
+  },
   devtools: { enabled: false },
   telemetry: false,
   compatibilityDate: '2026-11-01',

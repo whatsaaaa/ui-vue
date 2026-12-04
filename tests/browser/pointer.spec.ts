@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from '@playwright/test'
-import { open, resolveColor } from './pages.ts'
+import { open, resolveColor, sections } from './pages.ts'
 
 /** The fill and the border of an element, as computed. */
 function colors(element: Locator) {
@@ -12,7 +12,7 @@ function colors(element: Locator) {
 test('a checkbox card and a radio card or table option raise under the pointer', async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['checkbox', 'radio-group'] }))
   // the design system's color of a hovered item, at half, and the outline of a field
   const raised = {
     fill: await resolveColor(page, 'color-mix(in oklab, var(--ws-color-raised) 50%, transparent)'),
@@ -40,7 +40,7 @@ test('a loading button keeps its look under the pointer, the look of the kind at
 }) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['button'] }))
   for (const kind of ['primary', 'secondary', 'ghost', 'danger']) {
     const rest = await colors(page.locator(`[data-spec="button.${kind}.rest"]`).first())
     const loading = page.locator(`[data-spec="button.${kind}.loading"]`)
@@ -54,7 +54,7 @@ test('a checkbox and a radio group take the choice colors from the tier as it ch
 }) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['checkbox', 'radio-group'] }))
   // colors no token has, on the page's tier
   const tier = {
     '--ws-choice-control-border-rest': 'rgb(1, 2, 3)',
@@ -105,7 +105,7 @@ test("a table's rows take the table colors from the tier as it changes: raised u
 }) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['table'] }))
   // colors and a padding no token has, on the page's tier
   const tier = {
     '--ws-table-head-bg-rest': 'rgb(1, 2, 3)',
@@ -138,7 +138,7 @@ test("a checkbox's box and a radio's circle lighten with the pointer on them or 
 }) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['checkbox', 'radio-group'] }))
   // the design system's edge of a control at rest and under the pointer
   const edge = {
     rest: await resolveColor(page, 'var(--ws-choice-control-border-rest)'),
@@ -176,7 +176,7 @@ test("a select's trigger takes the field's colors from the tier as it changes, u
 }) => {
   // no transition: what the pointer changes, it changes at once
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['select'] }))
   // colors no token has, on the page's tier
   const tier = {
     '--ws-field-bg-rest': 'rgb(1, 2, 3)',
@@ -209,7 +209,7 @@ test("a select's trigger takes the field's colors from the tier as it changes, u
 test('a click on a number field step button keeps the focus in the field, at a limit too, where it does nothing', async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input-number'] }))
   const section = page.locator('#input-number')
   const focused = () =>
     page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '')
@@ -247,7 +247,7 @@ test('a click on a number field step button keeps the focus in the field, at a l
 test("a click on a number field beside a step button's fill keeps the focus in the field, at every size", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input-number'] }))
   const section = page.locator('#input-number')
   for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
     const example = section
@@ -281,7 +281,7 @@ test("a click on a number field beside a step button's fill keeps the focus in t
 test("a number field keeps its hover while the pointer is on a step button, in an error its edge's color", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input-number'] }))
   const section = page.locator('#input-number')
   const edge = (field: Locator) => field.evaluate((input) => getComputedStyle(input).borderTopColor)
   for (const [id, token] of [

@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { expect, test, type Locator } from '@playwright/test'
 import { createTV } from 'tailwind-variants'
 import { ui } from '../../packages/ui-vue/src/index.ts'
-import { open } from './pages.ts'
+import { open, sections } from './pages.ts'
 
 /*
  * What a control draws of the props a UFormField gives it, where its spec has no error and no
@@ -49,7 +49,7 @@ function drawn(root: Locator) {
 test.use({ reducedMotion: 'reduce' })
 
 test('a switch draws no required mark, and no error in a form field with one', async ({ page }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['switch'] }))
   // off and on, and disabled, at md
   const switches = await page
     .locator(

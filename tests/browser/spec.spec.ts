@@ -1,6 +1,6 @@
 import { test } from '@playwright/test'
 import { expectSpec } from '@whatsaaaa/design-system/testing'
-import { open } from './pages.ts'
+import { open, sections } from './pages.ts'
 import { parts } from './parts.ts'
 
 /*
@@ -12,41 +12,41 @@ import { parts } from './parts.ts'
  */
 
 /**
- * The specs the gallery is held to, and the page of each one's examples. An open list or window
- * holds the page it is on, and an open popover adds a stop of the Tab key at each of its ends, so
- * the select's, the select menu's, the dropdown menu's, the modal's, the slideover's and the
- * popover's are on a page of their own.
+ * The specs the gallery is held to, and the section of each one's examples, which a test opens
+ * alone. An open list or window holds the page it is on, and an open popover adds a stop of the
+ * Tab key at each of its ends, so the select's, the select menu's, the dropdown menu's, the
+ * modal's, the slideover's and the popover's are in a section of the page of the open ones.
  */
-const specs: Record<keyof typeof parts, string> = {
-  alert: '/',
-  badge: '/',
-  button: '/',
-  card: '/',
-  kbd: '/',
-  checkbox: '/',
-  'checkbox-group': '/',
-  input: '/',
-  'radio-group': '/',
-  switch: '/',
-  'toggle-group': '/',
-  slider: '/',
-  select: '/open',
-  'select-menu': '/open',
-  'dropdown-menu': '/open',
-  modal: '/open',
-  slideover: '/open',
-  popover: '/open',
-  tooltip: '/',
-  toast: '/',
-  table: '/',
-  tabs: '/',
-  stepper: '/',
-  textarea: '/',
-  'number-field': '/',
+const specs: Record<keyof typeof parts, Parameters<typeof sections>[0]> = {
+  alert: { gallery: ['alert'] },
+  badge: { gallery: ['badge'] },
+  button: { gallery: ['button'] },
+  card: { gallery: ['card'] },
+  kbd: { gallery: ['kbd'] },
+  checkbox: { gallery: ['checkbox'] },
+  'checkbox-group': { gallery: ['checkbox-group'] },
+  input: { gallery: ['input'] },
+  'radio-group': { gallery: ['radio-group'] },
+  switch: { gallery: ['switch'] },
+  'toggle-group': { gallery: ['toggle-group'] },
+  slider: { gallery: ['slider'] },
+  select: { open: ['select'] },
+  'select-menu': { open: ['select-menu'] },
+  'dropdown-menu': { open: ['dropdown-menu'] },
+  modal: { open: ['modal'] },
+  slideover: { open: ['slideover'] },
+  popover: { open: ['popover'] },
+  tooltip: { gallery: ['tooltip'] },
+  toast: { gallery: ['toast'] },
+  table: { gallery: ['table'] },
+  tabs: { gallery: ['tabs'] },
+  stepper: { gallery: ['stepper'] },
+  textarea: { gallery: ['textarea'] },
+  'number-field': { gallery: ['input-number'] },
 }
 
-for (const [name, path] of Object.entries(specs))
+for (const [name, named] of Object.entries(specs))
   test(`the gallery meets the ${name} spec`, async ({ page }) => {
-    await open(page, path)
+    await open(page, sections(named))
     await expectSpec(page, name, { parts: parts[name as keyof typeof parts] })
   })

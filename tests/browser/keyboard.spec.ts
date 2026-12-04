@@ -5,6 +5,7 @@ import {
   open,
   playground,
   resolveColor,
+  sections,
   themeKey,
   themeSwitch,
   waitForApp,
@@ -78,12 +79,12 @@ test('every control the Tab key reaches shows the focus ring', async ({ page }) 
 })
 
 test.describe('the gallery', () => {
-  test.beforeEach(async ({ page }, testInfo) => {
-    test.skip(playground(testInfo) !== 'nuxt', 'The controls below are in the gallery')
-    await open(page)
+  test.beforeEach(() => {
+    test.skip(playground(test.info()) !== 'nuxt', 'The controls below are in the gallery')
   })
 
   test('a select opens, moves and chooses with the keyboard', async ({ page }) => {
+    await open(page, sections({ gallery: ['select'] }))
     const select = page.getByTestId('select-days')
     const option = (name: string) => page.getByRole('option', { name, exact: true })
     await select.focus()
@@ -112,6 +113,7 @@ test.describe('the gallery', () => {
   })
 
   test('a select menu searches and chooses with the keyboard', async ({ page }) => {
+    await open(page, sections({ gallery: ['select'] }))
     const menu = page.getByTestId('select-menu')
     await menu.focus()
     await page.keyboard.press('Enter')
@@ -129,6 +131,7 @@ test.describe('the gallery', () => {
   test('a dropdown menu opens on its first item, moves past a disabled one, does an action and closes with the keyboard', async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['dropdown-menu'] }))
     const trigger = page.getByTestId('dropdown-menu')
     const item = (name: string) => page.getByRole('menuitem', { name, exact: true })
     await trigger.focus()
@@ -163,6 +166,7 @@ test.describe('the gallery', () => {
   })
 
   test('a modal opens with the keyboard, keeps the focus and gives it back', async ({ page }) => {
+    await open(page, sections({ gallery: ['modal'] }))
     const trigger = page.getByRole('button', { name: 'Delete registration' })
     await trigger.focus()
     await page.keyboard.press('Enter')
@@ -180,6 +184,7 @@ test.describe('the gallery', () => {
   })
 
   test('tabs move with the arrow keys and pass over a disabled tab', async ({ page }) => {
+    await open(page, sections({ gallery: ['tabs'] }))
     const tabs = page.getByRole('tablist').first()
     await tabs.getByRole('tab', { name: 'Overview' }).focus()
     await page.keyboard.press('ArrowRight')
@@ -195,6 +200,7 @@ test.describe('the gallery', () => {
   test("the example of a tab with the focus rings one tab, with the ring of a tab's own focus", async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['tabs'] }))
     const tabs = page.locator('[data-spec="tabs.link.focus"]').getByRole('tab')
     const ring = (tab: Locator) =>
       tab.evaluate((tab) => {
@@ -213,6 +219,7 @@ test.describe('the gallery', () => {
   test("a table's rows are chosen by their checkboxes, and a row is no stop of its own", async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['table'] }))
     const table = page.locator('[data-spec="table.selectable.rest"]')
     const all = table.getByRole('checkbox', { name: 'Choose every registration' })
     const maya = table.getByRole('checkbox', { name: 'Choose Maya Collins' })
@@ -238,6 +245,7 @@ test.describe('the gallery', () => {
   test('a row is ringed inside while its checkbox has the focus, not while another control in it has', async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['table'] }))
     const table = page.getByTestId('table-action')
     const row = table.locator('tbody tr').first()
     await table.getByRole('checkbox', { name: 'Choose every registration' }).focus()
@@ -260,6 +268,7 @@ test.describe('the gallery', () => {
   test('a row Nuxt UI makes a stop of its own, with a handler for its rows, is ringed inside and keeps its selection color under the pointer', async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['table'] }))
     const table = page.locator('[data-spec="table.selectable.selected"]')
     // what Nuxt UI puts on each row of a table with a handler for its rows, such as @select
     await table.locator('tbody tr').evaluateAll((rows: HTMLElement[]) => {
@@ -289,6 +298,7 @@ test.describe('the gallery', () => {
   test('a card keeps the border of its state with the focus: checked, or in error', async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['checkbox', 'radio-group'] }))
     const interactive = await resolveColor(page, 'var(--ws-color-interactive)')
     const danger = await resolveColor(page, 'var(--ws-color-danger)')
     // An option drawn as a card is a label around its control.
@@ -317,6 +327,7 @@ test.describe('the gallery', () => {
   })
 
   test('a checkbox and a radio group answer the keyboard', async ({ page }) => {
+    await open(page, sections({ gallery: ['checkbox', 'radio-group'] }))
     const news = page.getByRole('checkbox', { name: 'Send me news' }).first()
     await news.focus()
     await page.keyboard.press('Space')
@@ -334,6 +345,7 @@ test.describe('the gallery', () => {
   test('a number field steps with its arrow keys, and its step buttons are no stops of the Tab key', async ({
     page,
   }) => {
+    await open(page, sections({ gallery: ['input-number'] }))
     const section = page.locator('#input-number')
     const tickets = section.getByRole('spinbutton').first()
     await tickets.focus()
@@ -351,6 +363,7 @@ test.describe('the gallery', () => {
   })
 
   test('the number of a tab opens it, and the keys stay on there', async ({ page }) => {
+    await open(page)
     await page.keyboard.press('2')
     await waitForPage(page, /\/dark$/)
     await expect(page.getByRole('switch', { name: 'Shortcut keys' })).toHaveAttribute(
@@ -371,6 +384,8 @@ test.describe('the gallery', () => {
   test('the status line names its controls by what they show, and the theme switch keeps the focus', async ({
     page,
   }) => {
+    // the frame, with no section in it
+    await open(page, sections())
     // a name that holds what the control shows, so speech input can press it by what is read
     const hint = themeKey(page)
     await expect(hint).toBeVisible()
@@ -390,6 +405,7 @@ test.describe('the gallery', () => {
   test('a page that forces its theme disables the theme switch, and t changes nothing', async ({
     page,
   }) => {
+    await open(page)
     const hint = themeKey(page)
     const stored = () =>
       page.evaluate((key) => localStorage.getItem(key), COLOR_MODE_STORAGE_KEY.nuxt)

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { open, playground } from './pages.ts'
+import { open, playground, sections } from './pages.ts'
 
 /**
  * How far the page scrolls sideways, and the elements that stick out of it without a scrolling
@@ -85,7 +85,7 @@ for (const width of [320, 390]) {
         page,
       }, testInfo) => {
         test.skip(playground(testInfo) !== 'nuxt', 'The paginations are in the gallery')
-        await open(page)
+        await open(page, sections({ gallery: ['pagination'] }))
         // what the row of each shows, by name: a button's, or an ellipsis
         const shown = (id: string) =>
           page
