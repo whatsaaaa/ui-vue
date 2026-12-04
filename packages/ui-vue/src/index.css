@@ -48,10 +48,10 @@
 /*
  * The avatar's edge. The package does not theme the avatar, so the rule is here: an avatar, round
  * or a tile as a file upload's, on the raised color, Nuxt UI's elevated fill or the system's raised
- * one, without an image, which it draws as its child. Not a timeline's indicator of a step done or under way, which Nuxt UI fills
- * with the color of the timeline whatever classes the avatar keeps. The edge is a border, which
- * forced colors keep, inside the avatar's size, which it keeps. In the components layer, so that
- * an app's own classes on an avatar win over it.
+ * one, without an image, which it draws as its child. Not a timeline's indicator of a step done or
+ * under way, which Nuxt UI fills with the color of the timeline whatever classes the avatar keeps.
+ * The edge is a border, which forced colors keep, inside the avatar's size, which it keeps. In the
+ * components layer, so that an app's own classes on an avatar win over it.
  */
 @layer components {
   .select-none.align-middle:is(.bg-elevated, .bg-raised):not(
