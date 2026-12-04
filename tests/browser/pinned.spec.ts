@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { expectDrawn, open } from './pages.ts'
+import { expectDrawn, open, sections } from './pages.ts'
 
 /*
  * A table with pinned columns: a pinned cell is filled, to hide what scrolls under it, and lies
@@ -238,7 +238,7 @@ for (const { name, use } of systems) {
     test("a row's focus ring shows over its pinned cells, as the columns scroll under them", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['table'] }))
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
       // narrower than its columns: they scroll under the pinned ones
@@ -277,7 +277,7 @@ for (const { name, use } of systems) {
     test("a row that is a stop itself is ringed over its pinned cells, the ends in its lines' color", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['table'] }))
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
       // what Nuxt UI puts on each row of a table with a handler for its rows, such as @select
@@ -309,7 +309,7 @@ for (const { name, use } of systems) {
     test("a pinned cell between a ringed row's first and last shows the ring's lines, and draws no end of it", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['table'] }))
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
       // The gallery pins one column at each end: a third would leave its narrowest page no room
@@ -340,7 +340,7 @@ for (const { name, use } of systems) {
     test("a pinned cell hides what scrolls under it, in its row's fill, at rest and once chosen", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['table'] }))
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
       const row = table.locator('tbody tr').nth(1)

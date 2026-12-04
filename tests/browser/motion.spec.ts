@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, playground } from './pages.ts'
+import { open, playground, sections } from './pages.ts'
 
 /*
  * Motion runs on the design system's tokens, and only for a reader who has not asked for less:
@@ -22,8 +22,9 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test.describe(`motion: ${reducedMotion}`, () => {
     test.use({ reducedMotion })
 
-    test('a button changes color at the fast duration, or at once', async ({ page }) => {
-      await open(page)
+    test('a button changes color at the fast duration, or at once', async ({ page }, testInfo) => {
+      // the gallery's buttons alone, or the Vue page
+      await open(page, playground(testInfo) === 'nuxt' ? sections({ gallery: ['button'] }) : '/')
       const button = page.getByRole('button', { name: 'Register' }).first()
       const transition = await button.evaluate((element) => {
         const style = getComputedStyle(element)
@@ -43,7 +44,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['progress'] }))
       const fills = page.locator('section#progress [role=progressbar] [data-slot=indicator]')
       const motion = (fill: typeof fills) =>
         fill.evaluate((element) => {
@@ -79,7 +80,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['skeleton', 'empty', 'banner'] }))
       const animation = (selector: string) =>
         page
           .locator(selector)
@@ -105,7 +106,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
     test('a drawer slides in from its side, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The drawer is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['drawer'] }))
       await page.getByTestId('open-drawer').click()
       const drawer = page.getByRole('dialog', { name: 'Your ticket' })
       await expect(drawer).toBeVisible()
@@ -124,7 +125,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The page cards are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['page-card'] }))
       const card = page.getByTestId('page-card-spotlight')
       await card.scrollIntoViewIfNeeded()
       // the spotlight starts once the page is idle, and draws where the pointer moves over it
@@ -151,7 +152,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['blog-post'] }))
       // the post that is a link, at rest
       const post = page
         .locator('#blog-post figure')
@@ -177,7 +178,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
 
     test('an open list grows, or only fades', async ({ page }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The list is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['select'] }))
       await page.getByTestId('select-days').click()
       // the list that opens over the page, apart from the listboxes the gallery lays on it
       const list = page.locator('[data-reka-popper-content-wrapper]').getByRole('listbox')
@@ -192,7 +193,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The menu is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['dropdown-menu'] }))
       await page.getByTestId('dropdown-menu').focus()
       await page.keyboard.press('Enter')
       const menu = page.getByRole('menu')
@@ -218,7 +219,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The navigation menu is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['navigation-menu'] }))
       const menu = page.getByTestId('navigation-menu')
       const workshops = menu.getByRole('button', { name: 'Workshops' })
       const flyout = menu.locator('[data-slot=viewport]')
@@ -246,7 +247,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['context-menu'] }))
       await page.getByTestId('open-context-menu').click({ button: 'right' })
       const menu = page.getByRole('menu')
       await expect(menu).toBeVisible()
@@ -268,7 +269,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The popover is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['popover'] }))
       await page.getByRole('button', { name: 'Rename' }).click()
       // Reka names the popover by its trigger
       const popover = page.getByRole('dialog', { name: 'Rename' })
@@ -287,7 +288,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The tooltips are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['tooltip'] }))
       await page.getByRole('button', { name: 'Copy link' }).hover()
       const tip = page.locator('[data-slot=content][data-state=delayed-open]')
       await expect(tip).toBeVisible()
@@ -303,7 +304,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The slideover is in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['slideover'] }))
       await page.getByRole('button', { name: 'Edit all fields' }).click()
       const slideover = page.getByRole('dialog', { name: 'Edit registration' })
       await expect(slideover).toBeVisible()

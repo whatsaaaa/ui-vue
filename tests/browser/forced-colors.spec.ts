@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { edges, icons, openWithSystemColors, settle } from './forced.ts'
-import { expectDrawn, playground, waitForNoFindings } from './pages.ts'
+import { expectDrawn, playground, sections, waitForNoFindings } from './pages.ts'
 
 /*
  * The parts of the pages in forced colors that the theme draws again in the system's colors: a
@@ -436,7 +436,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The switches and the sliders are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['switch', 'slider'] }))
       expect.soft(await switches(page)).toEqual([])
       expect.soft(await sliders(page)).toEqual([])
     })
@@ -451,7 +451,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         playground(testInfo) !== 'nuxt',
         'The alerts, steppers and key caps are in the gallery',
       )
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['alert', 'stepper', 'kbd'] }))
       await settle(page)
       const findings = await page.evaluate(() => {
         const findings: string[] = []
@@ -537,7 +537,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['progress'] }))
       // every bar of the section, of every kind, color, size and orientation, the indeterminate
       // one too: without them the fill is painted as the page and gone. The selection color
       // stands apart from the page in every contrast theme, where in some it is close to the
@@ -570,7 +570,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(
+        page,
+        sections({ gallery: ['banner', 'skeleton', 'empty', 'separator'] }),
+      )
       // their tints and fills are painted as the page: an edge in the text color takes their
       // place, on every side. A naked empty state has no panel, and no edge.
       const findings = await page.evaluate(() => {
@@ -625,7 +628,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(
+        page,
+        sections({ gallery: ['page-card', 'page-cta', 'page-anchors', 'page-links'] }),
+      )
       const findings = await page.evaluate(() => {
         const findings: string[] = []
         const text = (near: Element) => window.systemColor(near, 'CanvasText')
@@ -690,7 +696,12 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(
+        page,
+        sections({
+          gallery: ['pricing-plan', 'blog-post', 'pricing-table', 'header', 'changelog-version'],
+        }),
+      )
       const findings = await page.evaluate(() => {
         const findings: string[] = []
         const text = (near: Element) => window.systemColor(near, 'CanvasText')
@@ -786,7 +797,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(
+        page,
+        sections({ gallery: ['navigation-menu', 'pagination', 'link'] }),
+      )
       // the flyout opens once the menu is drawn
       await expect(page.locator('#navigation-menu [data-slot=viewport]')).toBeVisible()
       const findings = await page.evaluate(() => {
@@ -862,7 +876,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The date and time fields are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['input-date', 'input-time'] }))
       for (const id of ['input-date', 'input-time']) {
         const section = page.locator(`section#${id}`)
         // every size and variant, in both themes, at rest
@@ -887,7 +901,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['table'] }))
       const row = page.locator('[data-spec="table.selectable.selected"] tbody tr').first()
       await row.scrollIntoViewIfNeeded()
       // the table spec's chosen row in forced colors: Highlight under HighlightText
@@ -925,7 +939,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['table'] }))
       // the table spec's chosen row, paid, and a row chosen by its checkbox, pending
       const chosen = page.locator('[data-spec="table.selectable.selected"] tbody tr').first()
       const withAction = page.getByTestId('table-action').locator('tbody tr').nth(1)
@@ -971,7 +985,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The tags and the buttons are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['badge', 'button'] }))
       // the gallery's pending tag in every variant with a fill, after the word of a link, as a
       // "new" is, and in a disabled button, as a count is: forced colors draw a link in LinkText
       // and a disabled button in GrayText, and the word of a tag in it takes that color
@@ -1014,7 +1028,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['table'] }))
       // the table spec's chosen row, and the row under it chosen too
       const rows = page.locator('[data-spec="table.selectable.selected"] tbody tr')
       const [first, second] = [rows.nth(0), rows.nth(1)]
@@ -1037,7 +1051,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The gallery has the cards with an error')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['radio-group'] }))
       // An option drawn as a card is a label around its control.
       const morning = page.getByRole('radio', { name: 'Morning' })
       const afternoon = page.getByRole('radio', { name: 'Afternoon' })
@@ -1059,7 +1073,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The gallery has the modal and the menus')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['select', 'modal'] }))
 
       // a select, and a select menu, with its search
       for (const trigger of [
@@ -1098,7 +1112,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The menu is in the gallery')
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['dropdown-menu'] }))
       await page.getByTestId('dropdown-menu').focus()
       await page.keyboard.press('Enter')
       const menu = page.getByRole('menu')
@@ -1161,7 +1175,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The drawers are in the gallery')
       // the drawers held open in place, one along each side, one with a close button, and one inset
-      await openWithSystemColors(page, '/open')
+      await openWithSystemColors(page, sections({ open: ['drawer'] }))
       const findings = await page.evaluate(() => {
         const findings: string[] = []
         // the side that faces the page, by the side of the screen a drawer opens from
@@ -1266,7 +1280,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         })
 
       // the context menus held open in place, each with its first item highlighted
-      await openWithSystemColors(page, '/open')
+      await openWithSystemColors(page, sections({ open: ['context-menu'] }))
       const menus = page.locator('#context-menu')
       // inert, as each is a picture: hidden from the roles Playwright finds
       await expect(menus.locator('[role=menu]')).toHaveCount(5)
@@ -1275,7 +1289,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(await icons(menus)).toEqual([])
 
       // the listboxes, the command palettes and the trees of the gallery
-      await openWithSystemColors(page)
+      await openWithSystemColors(
+        page,
+        sections({ gallery: ['listbox', 'command-palette', 'tree'] }),
+      )
       for (const id of ['#listbox', '#command-palette', '#tree']) {
         const section = page.locator(id)
         expect(await listFindings(section), id).toEqual([])
@@ -1296,9 +1313,12 @@ for (const colorScheme of ['dark', 'light'] as const) {
         .toBe(true)
     })
 
-    /** Opens the gallery's context menu with a right click, and finds an item of it by its label. */
-    async function openContextMenu(page: Page) {
-      await openWithSystemColors(page)
+    /**
+     * Opens the gallery's context menu with a right click, on the page given, and finds an item
+     * of it by its label.
+     */
+    async function openContextMenu(page: Page, path: string) {
+      await openWithSystemColors(page, path)
       await page.getByTestId('open-context-menu').click({ button: 'right' })
       const menu = page.getByRole('menu').first()
       await expect(menu).toBeVisible()
@@ -1317,7 +1337,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
-      const item = await openContextMenu(page)
+      // on the gallery, the page its link goes to
+      const item = await openContextMenu(page, '/')
       // the link to the gallery, with neither the pointer nor the keys on it
       const link = item('Open the registration')
       await expect(link).not.toHaveAttribute('data-highlighted')
@@ -1328,7 +1349,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The context menu is in the gallery')
-      const item = await openContextMenu(page)
+      const item = await openContextMenu(page, sections({ gallery: ['context-menu'] }))
       const parent = item('Send the ticket')
       await parent.hover()
       await expect(page.getByRole('menu')).toHaveCount(2)
@@ -1354,7 +1375,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         playground(testInfo) !== 'nuxt',
         'The popovers, tooltips and toasts are in the gallery',
       )
-      await openWithSystemColors(page)
+      await openWithSystemColors(page, sections({ gallery: ['tooltip', 'toast', 'popover'] }))
       await settle(page)
       const findings = await page.evaluate(() => {
         const findings: string[] = []
@@ -1427,7 +1448,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The popover and the slideover are in the gallery')
-      await openWithSystemColors(page, '/open')
+      await openWithSystemColors(page, sections({ open: ['popover', 'slideover'] }))
       const panel = page.locator('[data-spec="popover.panel.open"] [data-slot=content]')
       expect(await panel.evaluate((element) => window.hasBorder(element))).toBe(true)
       const slideover = page.locator('[data-spec="slideover.window.open"] [role=dialog]')

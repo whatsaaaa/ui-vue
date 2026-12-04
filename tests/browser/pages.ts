@@ -23,6 +23,17 @@ export async function open(page: Page, path = '/'): Promise<void> {
   await waitForApp(page)
 }
 
+/**
+ * The page of the Nuxt playground with the sections named and no other, of the gallery and of the
+ * page of the open ones, by their ids: sections({ gallery: ['switch'] }), or the frame alone with
+ * none. A test of a component opens it, which loads in a fraction of the time the gallery takes;
+ * a test of the whole page, a screenshot or a sweep over every control, opens the gallery.
+ */
+export function sections(named: { gallery?: string[]; open?: string[] } = {}): string {
+  const query = Object.entries(named).map(([page, ids]) => `${page}=${ids.join(',')}`)
+  return `/sections?${query.join('&')}`
+}
+
 /** How long the app may take to come, at most. */
 const APP_WAIT = 30_000
 

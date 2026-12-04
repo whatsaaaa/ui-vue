@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { open, resolveColor } from './pages.ts'
+import { open, resolveColor, sections } from './pages.ts'
 
 /** The length a CSS value resolves to, in pixels. */
 function resolveLength(page: Page, value: string) {
@@ -89,7 +89,12 @@ function layoutOf(field: Locator) {
 test("a field's icons start where a field's value does, the control's gap from its own value", async ({
   page,
 }) => {
-  await open(page)
+  await open(
+    page,
+    sections({
+      gallery: ['input', 'select', 'input-tags', 'input-date', 'input-time', 'input-menu'],
+    }),
+  )
   for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
     const gap = await resolveLength(page, `var(--ws-control-gap-${size})`)
     // a text field with an icon on each side and a select with its chevron and no icon before;
@@ -129,7 +134,7 @@ test("a field's icons start where a field's value does, the control's gap from i
 test("a field's value and its icons stay where they are when its edge widens in an error", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input', 'select', 'input-date'] }))
   const edges = [
     await resolveLength(page, 'var(--ws-control-border-width-rest)'),
     await resolveLength(page, 'var(--ws-control-border-width-invalid)'),
@@ -163,7 +168,7 @@ test("a bare field's icon starts where its value would, the control's gap from i
 }) => {
   // a list that does not grow as it opens, to measure in
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['select'] }))
   const gap = await resolveLength(page, 'var(--ws-control-gap-md)')
   // where a bare field's value starts: its padding, with no edge before it
   const padding = await resolveLength(page, 'var(--ws-space-12)')
@@ -219,7 +224,7 @@ function separatorsOf(field: Locator) {
 test("a date's and a time's separators have the same room on each side, one figure or two", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input-date', 'input-time'] }))
   // the room of the tint around a value, which a literal follows straight after; the dash of a
   // range has its own margin of the same room on each side, beyond the tint
   const room = await resolveLength(page, 'var(--ws-space-4)')
@@ -261,7 +266,7 @@ test("a date's and a time's focus tint has the same room on each side of a value
 }) => {
   // a tint that is drawn at once as the focus comes, not faded in
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await open(page, sections({ gallery: ['input-date', 'input-time'] }))
   const room = await resolveLength(page, 'var(--ws-space-4)')
   for (const section of ['#input-date', '#input-time']) {
     for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
@@ -296,7 +301,7 @@ test("a date's and a time's focus tint has the same room on each side of a value
 test("a field's and a button's corners follow the tier's control radius as it changes", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['input', 'select', 'button'] }))
   // a radius no token has, on the page's tier
   await page.evaluate(() =>
     document.documentElement.style.setProperty('--ws-control-radius', '7px'),
@@ -313,7 +318,7 @@ test("a field's and a button's corners follow the tier's control radius as it ch
 test("a badge takes the tag's colors, room and radius from the tier as it changes", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['badge'] }))
   // values no token has, on the page's tier
   const tier = {
     '--ws-tag-success-bg-rest': 'rgb(1, 2, 3)',
@@ -345,7 +350,7 @@ test("a badge takes the tag's colors, room and radius from the tier as it change
 test("a progress bar's track and fill are the range's track at each size, 2xs as xs and 2xl as xl, along the line and up the page, as the tier changes", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['progress'] }))
   // Nuxt UI's seven, each as the system size it draws as
   const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
   const drawnAs = ['xs', 'xs', 'sm', 'md', 'lg', 'xl', 'xl'] as const
@@ -398,7 +403,7 @@ test("a progress bar's track and fill are the range's track at each size, 2xs as
 test("a checkbox's tick is drawn at the system's icon size, and at four fifths of each box", async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['checkbox'] }))
   const icon = await resolveLength(page, 'var(--ws-size-icon)')
   const check = await resolveLength(page, 'var(--ws-size-check)')
   // every checked box of the gallery, of every size
@@ -420,7 +425,7 @@ test("a checkbox's tick is drawn at the system's icon size, and at four fifths o
 test('a card without its control centers its label in the card: the hidden control takes no room', async ({
   page,
 }) => {
-  await open(page)
+  await open(page, sections({ gallery: ['radio-group'] }))
   // the cards of the radio group without the circle, each label's block from the card's padding
   const cards = page
     .locator('#radio-group fieldset')
@@ -488,7 +493,7 @@ for (const forcedColors of ['none', 'active'] as const) {
     test("a card's and an empty state's variants take the same room for their edge, drawn or not, so their content stays in place and the empty states are one height; a soft card takes none across, so its lines reach its sides", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['card', 'empty'] }))
       for (const [kind, panels] of [
         ['card', page.locator('#card .grid > *')],
         [
@@ -534,7 +539,7 @@ for (const forcedColors of ['none', 'active'] as const) {
     test('where two controls of a field group meet, their edges lie over each other as one line, at every size', async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['field-group'] }))
       const found = await seams(page)
       // the rows of states and controls, the five sizes and the two columns
       expect(found.length).toBeGreaterThanOrEqual(14)
@@ -553,7 +558,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test.use({ colorScheme })
 
     test("a select's placeholder is the secondary text, at 4.5:1 or more", async ({ page }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['select'] }))
       const placeholders = page.locator('#select [data-slot="placeholder"]')
       // a select and a select menu
       await expect(placeholders).toHaveCount(2)
@@ -568,7 +573,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test("a blog post's badge and its authors' pictures stand apart from what they lie on, in every variant, and keep the color and the size they are given", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['blog-post'] }))
       const { unseen, pictures, badges, widths } = await page
         .locator('#blog-post')
         .evaluate((section) => {
@@ -634,7 +639,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test("a pagination's current page marks where you are on the secondary button, or is the button an app names by its active color and variant, its number at 4.5:1 or more", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['pagination'] }))
       const currentOf = (id: string) => page.getByTestId(id).locator('[aria-current=page]')
       // the theme's: the secondary button, its edge in brand and twice as wide, its number in
       // the text color, on no fill
@@ -676,7 +681,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({
       page,
     }) => {
-      await open(page)
+      await open(page, sections({ gallery: ['input', 'select', 'checkbox', 'radio-group'] }))
       const red = await resolveColor(page, 'var(--ws-field-required-text-rest)')
       for (const section of ['#input', '#select', '#checkbox', '#radio-group']) {
         // the asterisk after a label or a legend
