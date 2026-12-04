@@ -64,9 +64,10 @@ const raisedEdge =
   'not-forced-colors:outline-(length:--raised-edge-width) not-forced-colors:outline-solid not-forced-colors:outline-border not-forced-colors:-outline-offset-(--raised-edge-width)'
 
 /**
- * What the tag's fill is, for an avatar in it: the neutral tint is the raised color, every other
- * tint and fill another. Said on the avatar's slot, not on the tag, whose own edge reads what is
- * behind the tag (see shared.ts). The outlined tag has no fill.
+ * What the tag's tint is, for an avatar in it: the neutral tint is the raised color, every other
+ * tint another. Said on the avatar's slot, not on the tag, whose own edge reads what is behind the
+ * tag (see shared.ts). The solid tag, which has no such edge, says its fill on itself, and the
+ * outlined tag has no fill.
  */
 const avatarFill: ByColor = {
   primary: 'other-fill',
@@ -126,7 +127,6 @@ export default {
     { color: 'neutral', variant: ['soft', 'subtle'], class: raisedEdge },
     // and an avatar in it, on its fill, has one on the neutral tag's
     ...byColor(avatarFill, { variant: ['soft', 'subtle'] }, 'leadingAvatar'),
-    { variant: 'solid', class: { leadingAvatar: 'other-fill' } },
     // in forced colors a tag with a fill in a chosen row is in the page's colors
     {
       variant: ['solid', 'soft', 'subtle'],

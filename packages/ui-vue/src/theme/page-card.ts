@@ -1,5 +1,5 @@
 import { cardDescription, cardEdge, cardNoEdge, cardPanel, cardSolid, cardTitle } from './card.ts'
-import { type ByColor, byColor, forcedEdge, markIcon, raised, transition } from './shared.ts'
+import { type ByColor, byColor, forcedEdge, markIcon, transition } from './shared.ts'
 
 /*
  * A page card: a block of a landing page, an icon, a title and a sentence on a panel, often a
@@ -84,11 +84,11 @@ export default {
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${raised} ${cardNoEdge} ${forcedEdge}`,
+        root: `bg-raised raised-fill ${cardNoEdge} ${forcedEdge}`,
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${raised} ${cardEdge}`,
+        root: `bg-raised raised-fill ${cardEdge}`,
         description: 'text-text-secondary',
       },
       ghost: {

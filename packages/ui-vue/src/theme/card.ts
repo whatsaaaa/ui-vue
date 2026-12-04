@@ -1,4 +1,4 @@
-import { forcedEdge, raised, unraised } from './shared.ts'
+import { forcedEdge } from './shared.ts'
 
 /*
  * The card of the design system's spec, specs/card.spec.json: a panel of the system, the surface
@@ -37,10 +37,10 @@ export const cardEdge =
 export const cardNoEdge = 'border-(length:--ws-border-width-thin) border-transparent'
 
 /** The panel of the spec: the surface in the card's edge, with the large radius. */
-export const cardPanel = `bg-surface text-text ${cardEdge} rounded-lg ${unraised}`
+export const cardPanel = `bg-surface text-text ${cardEdge} rounded-lg other-fill`
 
 /** The solid panel, outside the spec: the text color, its words in the page color. */
-export const cardSolid = `bg-text text-bg ${cardNoEdge} ${unraised}`
+export const cardSolid = `bg-text text-bg ${cardNoEdge} other-fill`
 
 /** The title: a minor heading in mono. */
 export const cardTitle = 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text'
@@ -71,10 +71,10 @@ export default {
         root: `${cardPanel} divide-y-thin divide-border`,
       },
       soft: {
-        root: `bg-raised ${raised} border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border`,
+        root: 'bg-raised raised-fill border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border',
       },
       subtle: {
-        root: `bg-raised ${raised} ${cardEdge} divide-y-thin divide-border`,
+        root: `bg-raised raised-fill ${cardEdge} divide-y-thin divide-border`,
       },
     },
   },

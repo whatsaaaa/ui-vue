@@ -1,5 +1,5 @@
 import { closeButton } from './button.ts'
-import { type ByColor, byColor, forcedIcon, raised, unraised } from './shared.ts'
+import { type ByColor, byColor, forcedIcon } from './shared.ts'
 
 /*
  * The alert of the design system's spec, specs/alert.spec.json: the system's callout, ws-callout,
@@ -30,12 +30,17 @@ import { type ByColor, byColor, forcedIcon, raised, unraised } from './shared.ts
  * shared.ts); a status's is not.
  */
 const tint: ByColor = {
-  primary: `bg-(--ws-status-neutral-bg-rest) ${raised} border-(--ws-status-neutral-border-rest) text-text`,
-  success: `bg-(--ws-status-success-bg-rest) ${unraised} border-(--ws-status-success-border-rest) text-text`,
-  info: `bg-(--ws-status-info-bg-rest) ${unraised} border-(--ws-status-info-border-rest) text-text`,
-  warning: `bg-(--ws-status-warning-bg-rest) ${unraised} border-(--ws-status-warning-border-rest) text-text`,
-  error: `bg-(--ws-status-danger-bg-rest) ${unraised} border-(--ws-status-danger-border-rest) text-text`,
-  neutral: `bg-(--ws-status-neutral-bg-rest) ${raised} border-(--ws-status-neutral-border-rest) text-text`,
+  primary:
+    'bg-(--ws-status-neutral-bg-rest) raised-fill border-(--ws-status-neutral-border-rest) text-text',
+  success:
+    'bg-(--ws-status-success-bg-rest) other-fill border-(--ws-status-success-border-rest) text-text',
+  info: 'bg-(--ws-status-info-bg-rest) other-fill border-(--ws-status-info-border-rest) text-text',
+  warning:
+    'bg-(--ws-status-warning-bg-rest) other-fill border-(--ws-status-warning-border-rest) text-text',
+  error:
+    'bg-(--ws-status-danger-bg-rest) other-fill border-(--ws-status-danger-border-rest) text-text',
+  neutral:
+    'bg-(--ws-status-neutral-bg-rest) raised-fill border-(--ws-status-neutral-border-rest) text-text',
 }
 
 /**
@@ -127,7 +132,7 @@ export default {
     {
       variant: 'solid',
       class: {
-        root: unraised,
+        root: 'other-fill',
         title: 'text-bg',
         description: 'text-bg',
         icon: 'text-bg',

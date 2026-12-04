@@ -1,12 +1,4 @@
-import {
-  focusRing,
-  noPanelEdge,
-  panelEdge,
-  panelNoEdge,
-  raised,
-  transition,
-  unraised,
-} from './shared.ts'
+import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './shared.ts'
 
 /*
  * A blog post: a panel of the system, as a card is, with an image over its title, a date and the
@@ -59,15 +51,15 @@ export default {
     },
     variant: {
       outline: {
-        root: `bg-surface ${unraised} ${panelEdge}`,
+        root: `bg-surface other-fill ${panelEdge}`,
         ...secondary,
       },
       soft: {
-        root: `bg-raised ${raised} ${panelNoEdge}`,
+        root: `bg-raised raised-fill ${panelNoEdge}`,
         ...secondary,
       },
       subtle: {
-        root: `bg-raised ${raised} ${panelEdge}`,
+        root: `bg-raised raised-fill ${panelEdge}`,
         ...secondary,
       },
       ghost: {

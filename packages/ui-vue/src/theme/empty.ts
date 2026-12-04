@@ -1,4 +1,4 @@
-import { forcedEdge, raised, unraised } from './shared.ts'
+import { forcedEdge } from './shared.ts'
 
 /*
  * An empty state: what a list or a view shows while it has nothing, a panel with an icon, a
@@ -71,21 +71,21 @@ export default {
     ),
     variant: {
       solid: {
-        root: `bg-text ${unraised} border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
+        root: `bg-text other-fill border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
         title: 'text-bg',
         description: 'text-bg',
       },
       outline: {
-        root: `bg-surface ${unraised} border-(length:--ws-border-width-thin) border-border ring-0`,
+        root: 'bg-surface other-fill border-(length:--ws-border-width-thin) border-border ring-0',
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${raised} border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
+        root: `bg-raised raised-fill border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
         avatar: 'bg-surface',
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${raised} border-(length:--ws-border-width-thin) border-border ring-0`,
+        root: 'bg-raised raised-fill border-(length:--ws-border-width-thin) border-border ring-0',
         avatar: 'bg-surface',
         description: 'text-text-secondary',
       },

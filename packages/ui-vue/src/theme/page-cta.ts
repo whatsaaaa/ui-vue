@@ -1,5 +1,5 @@
 import { cardEdge, cardNoEdge, cardPanel, cardSolid } from './card.ts'
-import { forcedEdge, raised, sectionDescription, sectionTitle } from './shared.ts'
+import { forcedEdge, sectionDescription, sectionTitle } from './shared.ts'
 
 /*
  * A call to action: a block of a landing page with a title, a sentence and buttons, on a panel
@@ -34,11 +34,11 @@ export default {
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${raised} ${cardNoEdge} ${forcedEdge}`,
+        root: `bg-raised raised-fill ${cardNoEdge} ${forcedEdge}`,
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${raised} ${cardEdge}`,
+        root: `bg-raised raised-fill ${cardEdge}`,
         description: 'text-text-secondary',
       },
       naked: {

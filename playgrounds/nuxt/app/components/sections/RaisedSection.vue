@@ -52,7 +52,7 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
   <GallerySection
     id="raised"
     title="bg-raised"
-    lead="The raised color is the fill of the neutral tag and of an avatar without an image, and of many a panel and control. On a fill of that color, a subtle or soft panel, a neutral alert or banner, a highlighted plan's column, a neutral soft or subtle button, a neutral tag, a subtle field, the current pill tab, the item under the pointer, the tag and the avatar have a thin edge in the border color, inside their size, so that they keep their shape. On any other fill, even inside a raised panel, they have none, and neither has a tag of another color or an avatar with an image."
+    lead="The raised color is the fill of the neutral tag and of an avatar without an image, and of many a panel and control. On a fill of that color, a subtle or soft panel, a neutral alert or banner, a highlighted plan's column, a neutral soft or subtle button, a neutral tag, a soft or subtle field, the current pill tab, the item under the pointer, the tag and the avatar have a thin edge in the border color, inside their size, so that they keep their shape. On any other fill, even inside a raised panel, they have none, and neither has a tag of another color or an avatar with an image."
   >
     <GalleryRow label="card" align="start">
       <GalleryItem v-for="variant in variants" :key="variant" :caption="variant" data-raised="on">
@@ -68,6 +68,11 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
       <GalleryItem caption="an outlined button at rest on a soft card" data-raised="on">
         <UCard variant="soft" class="w-72">
           <UButton color="neutral" variant="outline" :avatar="speaker" label="Ana" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a soft input on a soft card" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UInput variant="soft" :avatar="speaker" model-value="Ana Marković" class="w-full" />
         </UCard>
       </GalleryItem>
       <GalleryItem caption="a ghost page card on a soft card" data-raised="on">
@@ -192,6 +197,9 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
         data-raised="on"
       >
         <UButton color="neutral" :variant="variant" :avatar="speaker" label="Ana" />
+      </GalleryItem>
+      <GalleryItem caption="a soft input" data-raised="on">
+        <UInput variant="soft" :avatar="speaker" model-value="Ana Marković" class="w-56" />
       </GalleryItem>
       <GalleryItem caption="a subtle input" data-raised="on">
         <UInput variant="subtle" :avatar="speaker" model-value="Ana Marković" class="w-56" />

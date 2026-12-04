@@ -68,12 +68,13 @@ export const noPanelEdge =
  * is in badge.ts, the avatar's in index.css, as the package does not theme the avatar.
  *
  * So every fill of the themes says what it is, in the state its color is in, by one of the
- * utilities index.css defines, which set --raised-edge-width, the width of that edge, for what the
+ * utilities fills.css defines, which set --raised-edge-width, the width of that edge, for what the
  * part with the fill holds:
  *
  *   raised-fill   the raised color, whatever the tier calls it: bg-raised, the neutral status and
  *                 tag, the ghost and secondary button and the menu item under the pointer, a
- *                 table's row under it
+ *                 table's row under it, and the raised color at some opacity, as a soft field's at
+ *                 60%, raised wherever it lies
  *   other-fill    any other color
  *   no-fill       the fill is gone, as a disabled field's: what it holds takes what is behind it
  *
@@ -82,12 +83,6 @@ export const noPanelEdge =
  * the part itself says it, in the same state, so that what it holds inherits it. A tag that holds
  * an avatar reads the width for its own edge, so its fill is said on the avatar's slot.
  */
-
-/** A fill of the raised color: the tag and the avatar on it have an edge. */
-export const raised = 'raised-fill'
-
-/** A fill of another color, which can lie on a raised one: the tag and the avatar have none. */
-export const unraised = 'other-fill'
 
 /**
  * A checked control's fill: the selection's colors, gray in a disabled control, kept as they are,

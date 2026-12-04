@@ -90,7 +90,7 @@ const pinnedRing =
  * opaque, as in Windows' contrast themes and in Firefox, it covers the Canvas under it, and the
  * cell looks as it did.
  */
-const pinnedCell = `sticky bg-bg other-fill z-1 ${pinnedRing} [@media(hover:hover)]:[tr:has(>td:first-child_[role=checkbox]):hover>&]:bg-(--ws-table-row-bg-hover) [@media(hover:hover)]:[tr[data-selectable=true]:hover>&]:bg-(--ws-table-row-bg-hover) in-data-[selected=true]:bg-(--ws-table-row-bg-selected)! forced-colors:in-data-[selected=true]:bg-[Highlight]! forced-colors:in-data-[selected=true]:[background-image:linear-gradient(Highlight,Highlight),linear-gradient(Canvas,Canvas)]!`
+const pinnedCell = `sticky bg-bg z-1 ${pinnedRing} [@media(hover:hover)]:[tr:has(>td:first-child_[role=checkbox]):hover>&]:bg-(--ws-table-row-bg-hover) [@media(hover:hover)]:[tr[data-selectable=true]:hover>&]:bg-(--ws-table-row-bg-hover) in-data-[selected=true]:bg-(--ws-table-row-bg-selected)! forced-colors:in-data-[selected=true]:bg-[Highlight]! forced-colors:in-data-[selected=true]:[background-image:linear-gradient(Highlight,Highlight),linear-gradient(Canvas,Canvas)]!`
 
 export default {
   slots: {

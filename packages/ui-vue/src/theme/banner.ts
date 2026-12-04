@@ -1,12 +1,4 @@
-import {
-  type ByColor,
-  byColor,
-  forcedEdge,
-  forcedIcon,
-  raised,
-  transition,
-  unraised,
-} from './shared.ts'
+import { type ByColor, byColor, forcedEdge, forcedIcon, transition } from './shared.ts'
 
 /*
  * A banner: a message across the top of the page, on the status group of the component tier,
@@ -39,12 +31,12 @@ import {
  * a neutral tag and an avatar without an image have an edge (see shared.ts); a status's is not.
  */
 const kind: ByColor = {
-  primary: `bg-(--ws-status-neutral-bg-rest) ${raised}`,
-  success: `bg-(--ws-status-success-bg-rest) ${unraised}`,
-  info: `bg-(--ws-status-info-bg-rest) ${unraised}`,
-  warning: `bg-(--ws-status-warning-bg-rest) ${unraised}`,
-  error: `bg-(--ws-status-danger-bg-rest) ${unraised}`,
-  neutral: `bg-(--ws-status-neutral-bg-rest) ${raised}`,
+  primary: 'bg-(--ws-status-neutral-bg-rest) raised-fill',
+  success: 'bg-(--ws-status-success-bg-rest) other-fill',
+  info: 'bg-(--ws-status-info-bg-rest) other-fill',
+  warning: 'bg-(--ws-status-warning-bg-rest) other-fill',
+  error: 'bg-(--ws-status-danger-bg-rest) other-fill',
+  neutral: 'bg-(--ws-status-neutral-bg-rest) raised-fill',
 }
 
 /** The color of the kind's text: the title's and the icon's. */

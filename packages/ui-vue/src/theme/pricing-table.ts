@@ -1,5 +1,4 @@
 import { billingCycle, billingPeriod, discount, featureIcon, price } from './pricing-plan.ts'
-import { raised } from './shared.ts'
 
 /*
  * A pricing table: the plans side by side over the features each holds, a table on a wide screen
@@ -52,9 +51,9 @@ export default {
     },
     highlight: {
       true: {
-        tier: `bg-raised ${raised} border-x-thin border-t-thin border-border`,
-        td: `bg-raised ${raised} border-x-thin border-border`,
-        item: `bg-raised ${raised}`,
+        tier: 'bg-raised raised-fill border-x-thin border-t-thin border-border',
+        td: 'bg-raised raised-fill border-x-thin border-border',
+        item: 'bg-raised raised-fill',
       },
     },
   },

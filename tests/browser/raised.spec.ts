@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, playground } from './pages.ts'
+import { expectDrawn, open, playground } from './pages.ts'
 
 /*
  * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar without an
@@ -21,6 +21,11 @@ interface Part {
   /** Its fill, and the fill drawn under its middle. */
   fill: string
   behind: string
+  /**
+   * Whether the fill under it is its own color, opaque or not, as a soft field's raised color at
+   * 60%, which counts as raised wherever it lies.
+   */
+  onFill: boolean
   /** The edge it shows against what it lies on, a border or an outline inside it, or none. */
   edge: string | null
   /** Its outline, as computed, for what forced colors draw. */
@@ -36,6 +41,14 @@ function partsOf(page: Page): Promise<Part[]> {
   return page.locator('#raised figure[data-raised]').evaluateAll((figures) => {
     const clear = (color: string) =>
       color === 'transparent' || /^rgba\((?:[^,]+,){3}\s*0\)$|\/\s*0\)$/.test(color)
+    // A color made opaque, as the bytes of the sRGB pixel the browser paints it in, so that a fill
+    // and the same fill at some opacity read as one color, whatever notation each is computed in
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
+    const opaque = (color: string) => {
+      canvas.fillStyle = `rgb(from ${color} r g b / 1)`
+      canvas.fillRect(0, 0, 1, 1)
+      return canvas.getImageData(0, 0, 1, 1).data.slice(0, 3).join(' ')
+    }
     // The fill drawn under the part's middle: the first of the elements there, under the part,
     // with a fill, or with one drawn before it, as a menu item and a pill's tab draw theirs. Its
     // ancestors would miss a field's, which the avatar lies over beside it.
@@ -117,6 +130,7 @@ function partsOf(page: Page): Promise<Part[]> {
           raised: raisedOf(element),
           fill: style.backgroundColor,
           behind,
+          onFill: opaque(style.backgroundColor) === opaque(behind),
           edge: edgeOf(element, behind),
           outline: `${style.outlineWidth} ${style.outlineStyle}`,
           width: element.getBoundingClientRect().width,
@@ -167,11 +181,13 @@ for (const colorScheme of ['dark', 'light'] as const) {
           'call to action, soft',
           'card, a ghost page card on a soft card',
           'card, a naked empty state on a soft card, its avatar, avatar',
+          'card, a soft input on a soft card, leadingAvatar',
           'card, an outlined button at rest on a soft card, leadingAvatar',
           'card, soft',
           'control, a neutral soft button, leadingAvatar',
           'control, a neutral subtle button, leadingAvatar',
           "control, a neutral tag's avatar, leadingAvatar",
+          'control, a soft input, leadingAvatar',
           'control, a subtle input, leadingAvatar',
           'control, a subtle select menu, itemLeadingAvatar',
           'control, pill tabs, the current one, leadingAvatar',
@@ -199,11 +215,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 
       // on the raised color, the tag and the avatar lie on their own fill, with an edge
       expect
-        .soft(
-          on
-            .filter((part) => part.kind !== 'image' && (part.fill !== part.behind || !part.edge))
-            .map(named),
-        )
+        .soft(on.filter((part) => part.kind !== 'image' && (!part.onFill || !part.edge)).map(named))
         .toEqual([])
       // an avatar with an image keeps none
       expect.soft(on.filter((part) => part.kind === 'image' && part.edge).map(named)).toEqual([])
@@ -238,6 +250,53 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(sizesOf(parts.filter((part) => part.raised))).toEqual(
         sizesOf(parts.filter((part) => !part.raised)),
       )
+    })
+
+    test("an avatar without an image in a table's pinned cell has the edge its row's fill gives, as in the row's other cells: under the pointer, not at rest or once chosen", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+      await open(page)
+      // A pinned cell has a fill of its own, over its row, which is the row's: the page color at
+      // rest, the raised color under the pointer, the selection color once chosen. The gallery's
+      // avatar without an image goes into the cells pinned at the start and at the end of a row,
+      // and into a cell between them, which has no fill of its own.
+      const table = page.getByTestId('table-pinned')
+      await table.scrollIntoViewIfNeeded()
+      const row = table.locator('tbody tr').nth(1)
+      await row.evaluate((row) => {
+        const avatar = document.querySelector(
+          '#raised [data-testid=neutral-parts] [data-slot=fallback]',
+        )!.parentElement!
+        for (const cell of [row.firstElementChild!, row.children[1]!, row.lastElementChild!]) {
+          const copy = avatar.cloneNode(true) as HTMLElement
+          copy.dataset.copy = ''
+          cell.append(copy)
+        }
+      })
+      const edges = () =>
+        row.evaluate((row) =>
+          [...row.querySelectorAll('[data-copy]')].map(
+            (avatar) =>
+              `pinned ${avatar.closest('td')!.dataset.pinned}: ${getComputedStyle(avatar).borderTopWidth}`,
+          ),
+        )
+
+      await expect
+        .poll(edges)
+        .toEqual(['pinned left: 0px', 'pinned false: 0px', 'pinned right: 0px'])
+
+      await row.locator(':scope > td').nth(1).hover()
+      await expect
+        .poll(edges)
+        .toEqual(['pinned left: 1px', 'pinned false: 1px', 'pinned right: 1px'])
+
+      // chosen, with the pointer still on the row
+      await row.getByRole('checkbox').click()
+      await expectDrawn(row).toHaveAttribute('data-selected', 'true')
+      await expect
+        .poll(edges)
+        .toEqual(['pinned left: 0px', 'pinned false: 0px', 'pinned right: 0px'])
     })
   })
 }

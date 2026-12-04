@@ -1,4 +1,4 @@
-import { forcedEdge, panelEdge, panelNoEdge, raised, unraised } from './shared.ts'
+import { forcedEdge, panelEdge, panelNoEdge } from './shared.ts'
 
 /*
  * A pricing plan: a panel of the system, as a card is, with a plan's name, its price and what it
@@ -71,7 +71,7 @@ export default {
     variant: {
       // outside the system, as the solid card: its words in the page color on the text color
       solid: {
-        root: `bg-text text-bg ${unraised} border-(length:--ws-border-width-thin) border-transparent`,
+        root: 'bg-text text-bg other-fill border-(length:--ws-border-width-thin) border-transparent',
         title: 'text-bg',
         description: 'text-bg',
         price: 'text-bg',
@@ -83,9 +83,9 @@ export default {
         tagline: 'text-bg',
         terms: 'text-bg',
       },
-      outline: { root: `bg-surface ${unraised} ${panelEdge}` },
-      soft: { root: `bg-raised ${raised} ${panelNoEdge}` },
-      subtle: { root: `bg-raised ${raised} ${panelEdge}` },
+      outline: { root: `bg-surface other-fill ${panelEdge}` },
+      soft: { root: `bg-raised raised-fill ${panelNoEdge}` },
+      subtle: { root: `bg-raised raised-fill ${panelEdge}` },
     },
     highlight: {
       true: {
