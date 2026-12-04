@@ -13,7 +13,7 @@ import { focusRing } from './shared.ts'
  */
 export default {
   slots: {
-    root: 'bg-bg backdrop-blur-none border-b-thin border-border',
+    root: 'bg-bg other-fill backdrop-blur-none border-b-thin border-border',
     container: 'gap-(--ws-space-12)',
     left: 'gap-(--ws-space-6)',
     right: 'gap-(--ws-space-6)',

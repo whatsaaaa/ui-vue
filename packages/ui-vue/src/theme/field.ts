@@ -101,14 +101,37 @@ const edge = 'ring-0 border-(length:--ws-control-border-width-rest)'
 const invalidEdge =
   'ring-0 border-(length:--ws-control-border-width-invalid) forced-colors:border-(length:--ws-control-border-width-invalid) [--field-edge-extra:calc(var(--ws-control-border-width-invalid)_-_var(--ws-control-border-width-rest))]'
 
-/** In forced colors every field but the bare one is outlined, as a field there is. */
+/**
+ * In forced colors every field but the bare one is outlined, as a field there is. Each fill says
+ * what it is, for a tag or an avatar in the field (see shared.ts): the soft field's, the raised
+ * color at 60% at rest, is raised, on the page and on a raised panel alike.
+ */
 export const fieldVariants = {
-  outline: `text-(--ws-field-text-rest) bg-(--ws-field-bg-rest) ${edge} border-(--ws-field-border-rest) ${forcedControlEdge}`,
-  soft: `text-text bg-raised/60 hover:bg-raised focus:bg-raised disabled:bg-transparent ${edge} border-transparent ${forcedControlEdge}`,
-  subtle: `text-text bg-raised ${edge} border-field-border ${forcedControlEdge}`,
-  ghost: `text-text bg-transparent hover:bg-raised focus:bg-raised disabled:bg-transparent ${edge} border-transparent ${forcedControlEdge}`,
+  outline: `text-(--ws-field-text-rest) bg-(--ws-field-bg-rest) other-fill ${edge} border-(--ws-field-border-rest) ${forcedControlEdge}`,
+  soft: `text-text bg-raised/60 raised-fill hover:bg-raised focus:bg-raised disabled:bg-transparent disabled:no-fill ${edge} border-transparent ${forcedControlEdge}`,
+  subtle: `text-text bg-raised raised-fill ${edge} border-field-border ${forcedControlEdge}`,
+  ghost: `text-text bg-transparent hover:bg-raised hover:raised-fill focus:bg-raised focus:raised-fill disabled:bg-transparent disabled:no-fill ${edge} border-transparent ${forcedControlEdge}`,
   none: 'text-text bg-transparent',
 }
+
+/**
+ * The same said on the field's root, for a field whose avatar or icon sits beside the part with
+ * the fill, not in it: a text field, a text area and an input menu draw their value in an input,
+ * and what leads it after it, over it. What leads and follows it can take the pointer and the
+ * focus without the input, so the root reads the input's own state, as its fill does: under the
+ * pointer where there is one, with the focus, disabled.
+ */
+export const fieldRootFills = [
+  { variant: 'outline', class: { root: 'other-fill' } },
+  { variant: 'soft', class: { root: 'raised-fill has-[>[data-slot=base]:disabled]:no-fill' } },
+  { variant: 'subtle', class: { root: 'raised-fill' } },
+  {
+    variant: 'ghost',
+    class: {
+      root: '[@media(hover:hover)]:has-[>[data-slot=base]:hover:enabled]:raised-fill has-[>[data-slot=base]:focus]:raised-fill',
+    },
+  },
+]
 
 /** A disabled field's gray edge in forced colors, where Reka marks it data-disabled alone. */
 const forcedWithinDisabled = 'forced-colors:data-disabled:border-[GrayText]'
@@ -117,9 +140,9 @@ const forcedWithinDisabled = 'forced-colors:data-disabled:border-[GrayText]'
 export const fieldWithinVariants = {
   ...fieldVariants,
   outline: `${fieldVariants.outline} ${forcedWithinDisabled}`,
-  soft: `text-text bg-raised/60 hover:bg-raised has-focus:bg-raised data-disabled:bg-transparent ${edge} border-transparent ${forcedControlEdge} ${forcedWithinDisabled}`,
+  soft: `text-text bg-raised/60 raised-fill hover:bg-raised has-focus:bg-raised data-disabled:bg-transparent data-disabled:no-fill ${edge} border-transparent ${forcedControlEdge} ${forcedWithinDisabled}`,
   subtle: `${fieldVariants.subtle} ${forcedWithinDisabled}`,
-  ghost: `text-text bg-transparent hover:bg-raised has-focus:bg-raised data-disabled:bg-transparent ${edge} border-transparent ${forcedControlEdge} ${forcedWithinDisabled}`,
+  ghost: `text-text bg-transparent hover:bg-raised hover:raised-fill has-focus:bg-raised has-focus:raised-fill data-disabled:bg-transparent data-disabled:no-fill ${edge} border-transparent ${forcedControlEdge} ${forcedWithinDisabled}`,
 }
 
 /**

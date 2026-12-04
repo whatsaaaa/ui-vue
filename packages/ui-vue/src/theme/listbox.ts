@@ -53,7 +53,7 @@ const sizes = Object.fromEntries(
 
 export default {
   slots: {
-    root: 'bg-(--ws-overlay-bg-rest) rounded-(--ws-overlay-list-radius) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]',
+    root: 'bg-(--ws-overlay-bg-rest) other-fill rounded-(--ws-overlay-list-radius) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]',
     input: 'border-b-thin border-border',
     group: menuSlots.group,
     label: menuSlots.label,

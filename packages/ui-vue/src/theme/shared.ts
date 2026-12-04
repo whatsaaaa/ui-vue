@@ -60,6 +60,30 @@ export const panelNoEdge = `border-(length:--ws-border-width-thin) border-transp
 export const noPanelEdge =
   'border-(length:--ws-border-width-thin) border-transparent forced-colors:border-[Canvas]'
 
+/*
+ * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar, and of many a
+ * panel and control: a subtle or soft panel, a neutral soft button, a subtle field, the item the
+ * pointer is on. On such a fill the tag and an avatar without an image would lose their shape, so
+ * there, and only there, they have a thin edge in the border color, inside their size: the tag's
+ * is in badge.ts, the avatar's in index.css, as the package does not theme the avatar.
+ *
+ * So every fill of the themes says what it is, in the state its color is in, by one of the
+ * utilities fills.css defines, which set --raised-edge-width, the width of that edge, for what the
+ * part with the fill holds:
+ *
+ *   raised-fill   the raised color, whatever the tier calls it: bg-raised, the neutral status and
+ *                 tag, the ghost and secondary button and the menu item under the pointer, a
+ *                 table's row under it, and the raised color at some opacity, as a soft field's at
+ *                 60%, raised wherever it lies
+ *   other-fill    any other color
+ *   no-fill       the fill is gone, as a disabled field's: what it holds takes what is behind it
+ *
+ * A part with no fill of its own, as a ghost card or an outlined button at rest, says nothing and
+ * keeps the width around it. Where the fill is drawn before or after the part, as a menu item's,
+ * the part itself says it, in the same state, so that what it holds inherits it. A tag that holds
+ * an avatar reads the width for its own edge, so its fill is said on the avatar's slot.
+ */
+
 /**
  * A checked control's fill: the selection's colors, gray in a disabled control, kept as they are,
  * so that its mark, painted in the text color, keeps the fill's text color.
@@ -104,7 +128,7 @@ export const transition = 'transition-colors motion-reduce:transition-none'
  * radius and padding. The edge is a border, so forced colors keep it.
  */
 export const overlayPanel =
-  'bg-(--ws-overlay-bg-rest) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]'
+  'bg-(--ws-overlay-bg-rest) other-fill border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]'
 
 /**
  * A panel of the overlay coming in and going: a fade in the base duration, eased out as it comes
@@ -123,22 +147,22 @@ export const fadeOut =
  * on it, a pair the design system checks.
  */
 export const solid: ByColor = {
-  primary: 'bg-interactive text-on-interactive',
-  success: 'bg-tip-text text-bg',
-  info: 'bg-note-text text-bg',
-  warning: 'bg-warning-text text-bg',
-  error: 'bg-danger-text text-bg',
-  neutral: 'bg-text text-bg',
+  primary: 'bg-interactive other-fill text-on-interactive',
+  success: 'bg-tip-text other-fill text-bg',
+  info: 'bg-note-text other-fill text-bg',
+  warning: 'bg-warning-text other-fill text-bg',
+  error: 'bg-danger-text other-fill text-bg',
+  neutral: 'bg-text other-fill text-bg',
 }
 
 /** A tint of the color under its text color: the tag, and the status blocks of the system. */
 export const tint: ByColor = {
-  primary: 'bg-tag-bg text-tag-text',
-  success: 'bg-tip-tint text-tip-text',
-  info: 'bg-note-tint text-note-text',
-  warning: 'bg-warning-tint text-warning-text',
-  error: 'bg-danger-tint text-danger-text',
-  neutral: 'bg-raised text-text',
+  primary: 'bg-tag-bg other-fill text-tag-text',
+  success: 'bg-tip-tint other-fill text-tip-text',
+  info: 'bg-note-tint other-fill text-note-text',
+  warning: 'bg-warning-tint other-fill text-warning-text',
+  error: 'bg-danger-tint other-fill text-danger-text',
+  neutral: 'bg-raised raised-fill text-text',
 }
 
 /** The color as text on the page. A status takes its text color, which can differ from it. */

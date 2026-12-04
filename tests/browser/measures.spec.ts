@@ -594,10 +594,14 @@ for (const colorScheme of ['dark', 'light'] as const) {
               behind = getComputedStyle(under).backgroundColor
             const style = getComputedStyle(part)
             const filled = !clear(style.backgroundColor) && style.backgroundColor !== behind
+            const shows = (color: string) => !clear(color) && color !== behind
+            // a border, or an outline drawn inside the part
             const edged =
-              parseFloat(style.borderTopWidth) > 0 &&
-              !clear(style.borderTopColor) &&
-              style.borderTopColor !== behind
+              (parseFloat(style.borderTopWidth) > 0 && shows(style.borderTopColor)) ||
+              (parseFloat(style.outlineWidth) > 0 &&
+                style.outlineStyle === 'solid' &&
+                parseFloat(style.outlineOffset) < 0 &&
+                shows(style.outlineColor))
             if (filled || edged) return []
             const post = part.closest('article')!
             return [
@@ -615,7 +619,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       // every picture is the size it is given, the same with an edge on a raised panel or without
       expect(widths).toHaveLength(1)
       // on a raised panel, a badge given a color and a size is that color's tag, in that size's
-      // room, inside the edge it gains
+      // room, with no edge: its tint is its shape
       const release = page.locator('#blog-post [data-slot=badge]', { hasText: 'Release' })
       await expect(release).toHaveCSS(
         'background-color',
@@ -630,10 +634,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
         `${await resolveLength(page, 'var(--ws-tag-padding-inline-xs)')}px`,
       )
       await expect(release).toHaveCSS('padding-block', '0px')
-      await expect(release).toHaveCSS(
-        'border-top-width',
-        `${await resolveLength(page, 'var(--ws-border-width-thin)')}px`,
-      )
+      await expect(release).toHaveCSS('border-top-width', '0px')
+      await expect(release).toHaveCSS('outline-style', 'none')
     })
 
     test("a pagination's current page marks where you are on the secondary button, or is the button an app names by its active color and variant, its number at 4.5:1 or more", async ({

@@ -15,7 +15,9 @@ import { type ByColor, byColor, forcedEdge, markIcon, transition } from './share
  * page color. The system has no inverted panel, so solid is outside it, as the card has it. The
  * ones that draw no edge have one of the same width in no color, so that every variant is one
  * size. In forced colors the soft and solid ones, whose fill is gone, take an edge in the text
- * color; the ghost and naked ones, which have no panel, keep none.
+ * color; the ghost and naked ones, which have no panel, keep none. On the subtle and soft ones, of
+ * the raised color, a neutral tag and an avatar without an image have an edge, and on the ghost
+ * and naked ones they have what is around them (see shared.ts).
  *
  * A card that is a link keeps its fill under the pointer and underlines its title, as a link's
  * words are, and shows the system's focus ring around it while its link has the focus. A
@@ -61,7 +63,10 @@ export default {
   slots: {
     root: 'rounded-lg',
     spotlight: 'bg-surface/90 motion-reduce:hidden',
-    container: 'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-space-20)',
+    // with a spotlight, its content lies on the veil of the surface, but for a reader who asks for
+    // less motion, who has no veil
+    container:
+      'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-space-20) motion-safe:[[data-slot=spotlight]~&]:other-fill',
     leadingIcon: markIcon,
     title: cardTitle,
     description: cardDescription,
@@ -79,11 +84,11 @@ export default {
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${cardNoEdge} ${forcedEdge}`,
+        root: `bg-raised raised-fill ${cardNoEdge} ${forcedEdge}`,
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${cardEdge}`,
+        root: `bg-raised raised-fill ${cardEdge}`,
         description: 'text-text-secondary',
       },
       ghost: {

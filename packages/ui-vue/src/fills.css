@@ -1,0 +1,30 @@
+/*
+ * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar. On a fill of
+ * that color the two would lose their shape, so there, and only there, they have a thin edge in
+ * the border color: the tag's is in badge.ts, the avatar's in index.css, and shared.ts says which
+ * fill is which. Every fill of the themes says what it is with one of these, in
+ * the same state as its color, so that the parts in it take the edge's width it gives them:
+ *
+ *   raised-fill   the fill is the raised color: an edge
+ *   other-fill    the fill is another color: none
+ *   no-fill       the fill is gone, as a disabled field's: the parts take what is behind it
+ *
+ * A part with no fill around it has no edge: the property is registered with no width.
+ */
+@property --raised-edge-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@utility raised-fill {
+  --raised-edge-width: var(--ws-border-width-thin);
+}
+
+@utility other-fill {
+  --raised-edge-width: 0px;
+}
+
+@utility no-fill {
+  --raised-edge-width: inherit;
+}

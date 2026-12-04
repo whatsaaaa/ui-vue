@@ -26,14 +26,17 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, transition } from './sha
  * link's words are, and the focus ring is the system's, drawn inside its edge as on a tab.
  */
 
-/** The tint of each kind, under the color of its text. */
+/**
+ * The tint of each kind, under the color of its text. The neutral kind's is the raised color, where
+ * a neutral tag and an avatar without an image have an edge (see shared.ts); a status's is not.
+ */
 const kind: ByColor = {
-  primary: 'bg-(--ws-status-neutral-bg-rest)',
-  success: 'bg-(--ws-status-success-bg-rest)',
-  info: 'bg-(--ws-status-info-bg-rest)',
-  warning: 'bg-(--ws-status-warning-bg-rest)',
-  error: 'bg-(--ws-status-danger-bg-rest)',
-  neutral: 'bg-(--ws-status-neutral-bg-rest)',
+  primary: 'bg-(--ws-status-neutral-bg-rest) raised-fill',
+  success: 'bg-(--ws-status-success-bg-rest) other-fill',
+  info: 'bg-(--ws-status-info-bg-rest) other-fill',
+  warning: 'bg-(--ws-status-warning-bg-rest) other-fill',
+  error: 'bg-(--ws-status-danger-bg-rest) other-fill',
+  neutral: 'bg-(--ws-status-neutral-bg-rest) raised-fill',
 }
 
 /** The color of the kind's text: the title's and the icon's. */

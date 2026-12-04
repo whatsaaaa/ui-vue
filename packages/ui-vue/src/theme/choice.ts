@@ -56,7 +56,7 @@ export const checked: ByColor = {
  * classes: the fill, and the border.
  */
 export const cardHoverFill =
-  'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-raised/50'
+  'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:bg-raised/50 hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:raised-fill'
 export const cardHoverBorder =
   'hover:not-has-disabled:not-has-aria-disabled:not-has-focus-visible:not-has-data-[state=checked]:border-field-border'
 
@@ -78,12 +78,12 @@ const checkedCardDescription =
  * The border is given again for a focused card, where it wins over the plain border of cardFocus.
  */
 export const checkedCard: ByColor = {
-  primary: `has-data-[state=checked]:border-interactive has-data-[state=checked]:bg-tag-bg not-has-disabled:has-focus-visible:has-data-[state=checked]:border-interactive ${checkedCardDescription}`,
-  success: `has-data-[state=checked]:border-tip has-data-[state=checked]:bg-tip-tint not-has-disabled:has-focus-visible:has-data-[state=checked]:border-tip ${checkedCardDescription}`,
-  info: `has-data-[state=checked]:border-note has-data-[state=checked]:bg-note-tint not-has-disabled:has-focus-visible:has-data-[state=checked]:border-note ${checkedCardDescription}`,
-  warning: `has-data-[state=checked]:border-warning has-data-[state=checked]:bg-warning-tint not-has-disabled:has-focus-visible:has-data-[state=checked]:border-warning ${checkedCardDescription}`,
-  error: `has-data-[state=checked]:border-danger has-data-[state=checked]:bg-danger-tint not-has-disabled:has-focus-visible:has-data-[state=checked]:border-danger ${checkedCardDescription}`,
-  neutral: `has-data-[state=checked]:border-text has-data-[state=checked]:bg-raised not-has-disabled:has-focus-visible:has-data-[state=checked]:border-text ${checkedCardDescription}`,
+  primary: `has-data-[state=checked]:border-interactive has-data-[state=checked]:bg-tag-bg has-data-[state=checked]:other-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-interactive ${checkedCardDescription}`,
+  success: `has-data-[state=checked]:border-tip has-data-[state=checked]:bg-tip-tint has-data-[state=checked]:other-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-tip ${checkedCardDescription}`,
+  info: `has-data-[state=checked]:border-note has-data-[state=checked]:bg-note-tint has-data-[state=checked]:other-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-note ${checkedCardDescription}`,
+  warning: `has-data-[state=checked]:border-warning has-data-[state=checked]:bg-warning-tint has-data-[state=checked]:other-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-warning ${checkedCardDescription}`,
+  error: `has-data-[state=checked]:border-danger has-data-[state=checked]:bg-danger-tint has-data-[state=checked]:other-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-danger ${checkedCardDescription}`,
+  neutral: `has-data-[state=checked]:border-text has-data-[state=checked]:bg-raised has-data-[state=checked]:raised-fill not-has-disabled:has-focus-visible:has-data-[state=checked]:border-text ${checkedCardDescription}`,
 }
 
 /**

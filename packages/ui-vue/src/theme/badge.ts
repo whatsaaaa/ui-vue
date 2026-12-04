@@ -17,6 +17,10 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, solid } from './shared.t
  * holds the edge, as .ws-tag--outline draws it. Its icons are the system's icon size at every
  * size: a tag does not grow its icon as a control does.
  *
+ * The neutral tag's tint is the raised color, the fill of many a panel and control: on a fill of
+ * that color it has a thin edge in the border color, drawn inside it, so that it keeps its shape
+ * and its size (see shared.ts). A tag of another color keeps its tint there, which is its shape.
+ *
  * In forced colors a tag with a fill in a chosen row of a table is in the page's colors,
  * CanvasText on Canvas, named here: the browser paints the fill in Canvas, but Firefox leaves the
  * text the color it inherits, the row's HighlightText, near Canvas. Everywhere else a tag keeps
@@ -47,8 +51,34 @@ const outline: ByColor = {
   neutral: 'ring-0 bg-transparent border-border text-(--ws-tag-outline-text-rest)',
 }
 
-/** The outlined tag's edge, a border: a blog post on a raised panel gives its badge one too. */
-export const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
+/** The outlined tag's edge, a border. */
+const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
+
+/**
+ * The neutral tag on the raised color, its own fill: an edge in the border color, of the width a
+ * panel on the raised color sets, none elsewhere (see shared.ts). An outline inside the tag, which
+ * takes no room, so that the tag keeps its size; the subtle tag's ring, where it has one, is drawn
+ * on the same pixels. Not in forced colors, where every tag has its edge, a border, and not on a
+ * field's tag the arrow keys are on, whose outline is the focus ring. The tags of a field of tags
+ * have it too (tags.ts).
+ */
+export const raisedEdge =
+  'not-forced-colors:not-data-[state=active]:outline-(length:--raised-edge-width) not-forced-colors:not-data-[state=active]:outline-solid not-forced-colors:not-data-[state=active]:outline-border not-forced-colors:not-data-[state=active]:-outline-offset-(--raised-edge-width)'
+
+/**
+ * What the tag's tint is, for an avatar in it: the neutral tint is the raised color, every other
+ * tint another. Said on the avatar's slot, not on the tag, whose own edge reads what is behind the
+ * tag (see shared.ts). The solid tag, which has no such edge, says its fill on itself, and the
+ * outlined tag has no fill.
+ */
+const avatarFill: ByColor = {
+  primary: 'other-fill',
+  success: 'other-fill',
+  info: 'other-fill',
+  warning: 'other-fill',
+  error: 'other-fill',
+  neutral: 'raised-fill',
+}
 
 /** The edge of a subtle badge, over its tint. */
 const subtleRing: ByColor = {
@@ -95,6 +125,10 @@ export default {
     ...byColor(tag, { variant: 'soft' }),
     ...byColor(tag, { variant: 'subtle' }),
     ...byColor(subtleRing, { variant: 'subtle' }),
+    // on the raised color, the neutral tag's fill, it has an edge
+    { color: 'neutral', variant: ['soft', 'subtle'], class: raisedEdge },
+    // and an avatar in it, on its fill, has one on the neutral tag's
+    ...byColor(avatarFill, { variant: ['soft', 'subtle'] }, 'leadingAvatar'),
     // in forced colors a tag with a fill in a chosen row is in the page's colors
     {
       variant: ['solid', 'soft', 'subtle'],

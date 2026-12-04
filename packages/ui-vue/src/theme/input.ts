@@ -1,4 +1,10 @@
-import { fieldCompoundVariants, fieldSizes, fieldVariants, inGroupRoot } from './field.ts'
+import {
+  fieldCompoundVariants,
+  fieldRootFills,
+  fieldSizes,
+  fieldVariants,
+  inGroupRoot,
+} from './field.ts'
 import { forcedIcon, transition } from './shared.ts'
 
 /** The text field's value and icons, which the fields built on it start from. */
@@ -47,5 +53,5 @@ export default {
       file: 'file:me-2 file:font-mono file:font-semibold file:text-text-secondary file:outline-none',
     },
   },
-  compoundVariants: [...fieldCompoundVariants, ...bareIcons, ...inGroupRoot],
+  compoundVariants: [...fieldCompoundVariants, ...fieldRootFills, ...bareIcons, ...inGroupRoot],
 }

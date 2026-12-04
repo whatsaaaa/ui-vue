@@ -13,6 +13,11 @@ import { forcedEdge } from './shared.ts'
  * between its parts reach the edge of its fill; across, its content sits a pixel nearer its sides
  * than an outlined card's, which is accepted. In forced colors every card is outlined all round.
  *
+ * The subtle and soft cards are on the raised color, the fill of the neutral tag and of an avatar
+ * without an image, which have an edge there; the outlined and solid ones take it off for what
+ * they hold, as they can lie on a raised one (see shared.ts). The panel and the solid panel below
+ * say so for the other panels drawn as a card.
+ *
  * The lines between the parts are a divider, which draws one under every part but the last, so
  * the body's line takes its color whether a footer follows it or not.
  *
@@ -32,10 +37,10 @@ export const cardEdge =
 export const cardNoEdge = 'border-(length:--ws-border-width-thin) border-transparent'
 
 /** The panel of the spec: the surface in the card's edge, with the large radius. */
-export const cardPanel = `bg-surface text-text ${cardEdge} rounded-lg`
+export const cardPanel = `bg-surface text-text ${cardEdge} rounded-lg other-fill`
 
 /** The solid panel, outside the spec: the text color, its words in the page color. */
-export const cardSolid = `bg-text text-bg ${cardNoEdge}`
+export const cardSolid = `bg-text text-bg ${cardNoEdge} other-fill`
 
 /** The title: a minor heading in mono. */
 export const cardTitle = 'font-mono font-(--ws-text-h4-font-weight) text-h4 text-text'
@@ -66,10 +71,10 @@ export default {
         root: `${cardPanel} divide-y-thin divide-border`,
       },
       soft: {
-        root: 'bg-raised border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border',
+        root: 'bg-raised raised-fill border-y-(length:--ws-border-width-thin) border-transparent divide-y-thin divide-border',
       },
       subtle: {
-        root: `bg-raised ${cardEdge} divide-y-thin divide-border`,
+        root: `bg-raised raised-fill ${cardEdge} divide-y-thin divide-border`,
       },
     },
   },

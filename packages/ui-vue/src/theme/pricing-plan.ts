@@ -8,7 +8,8 @@ import { forcedEdge, panelEdge, panelNoEdge } from './shared.ts'
  * one of the same width in no color, for the same height, and one in the text color in forced
  * colors, where its fill is gone. Solid is Nuxt UI's inverted panel, which the system has none of:
  * it stays outside the system, as the card's solid one does, its words in the page color on the
- * text color.
+ * text color. On the subtle and soft panels, of the raised color, a neutral badge and an avatar
+ * without an image have an edge (see shared.ts).
  *
  * Its name is a subsection heading in mono, its price the compact page title, the page title's
  * style on a phone, so that a price with a discount fits beside it in a narrow column, and the
@@ -70,7 +71,7 @@ export default {
     variant: {
       // outside the system, as the solid card: its words in the page color on the text color
       solid: {
-        root: 'bg-text text-bg border-(length:--ws-border-width-thin) border-transparent',
+        root: 'bg-text text-bg other-fill border-(length:--ws-border-width-thin) border-transparent',
         title: 'text-bg',
         description: 'text-bg',
         price: 'text-bg',
@@ -82,9 +83,9 @@ export default {
         tagline: 'text-bg',
         terms: 'text-bg',
       },
-      outline: { root: `bg-surface ${panelEdge}` },
-      soft: { root: `bg-raised ${panelNoEdge}` },
-      subtle: { root: `bg-raised ${panelEdge}` },
+      outline: { root: `bg-surface other-fill ${panelEdge}` },
+      soft: { root: `bg-raised raised-fill ${panelNoEdge}` },
+      subtle: { root: `bg-raised raised-fill ${panelEdge}` },
     },
     highlight: {
       true: {

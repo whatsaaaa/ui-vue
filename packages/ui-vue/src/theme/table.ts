@@ -20,7 +20,7 @@ import { focusRing } from './shared.ts'
 
 /** A row that can be chosen, by the checkbox in its first cell or by Nuxt UI's handler. */
 const hover =
-  '[&>tr]:has-[>td:first-child_[role=checkbox]]:hover:bg-(--ws-table-row-bg-hover) [&>tr]:data-[selectable=true]:hover:bg-(--ws-table-row-bg-hover)'
+  '[&>tr]:has-[>td:first-child_[role=checkbox]]:hover:bg-(--ws-table-row-bg-hover) [&>tr]:data-[selectable=true]:hover:bg-(--ws-table-row-bg-hover) [&>tr]:has-[>td:first-child_[role=checkbox]]:hover:raised-fill [&>tr]:data-[selectable=true]:hover:raised-fill'
 
 /**
  * The ring inside a row, while the checkbox in its first cell has the focus or the row itself
@@ -94,7 +94,7 @@ const pinnedCell = `sticky bg-bg z-1 ${pinnedRing} [@media(hover:hover)]:[tr:has
 
 export default {
   slots: {
-    root: `rounded-lg border-thin border-border bg-bg ${focusRing}`,
+    root: `rounded-lg border-thin border-border bg-bg other-fill ${focusRing}`,
     tbody: `divide-y-thin divide-border ${hover} ${focus}`,
     // A chosen row keeps its fill under the pointer. In forced colors it is in the selection
     // colors, the system's own, which forced colors keep: Highlight under HighlightText, the
@@ -102,8 +102,8 @@ export default {
     // line is CanvasText, as the line under every other row is there: forced colors would draw
     // it in the row's HighlightText, the page's color, and the line would vanish over that row.
     // Over a chosen row it stays HighlightText, which reads on the Highlight of both.
-    tr: 'data-[selected=true]:bg-(--ws-table-row-bg-selected)! data-[selected=true]:border-b-selection-border forced-colors:data-[selected=true]:bg-[Highlight]! forced-colors:data-[selected=true]:text-[HighlightText] forced-colors:data-[selected=true]:not-has-[+[data-selected=true]]:border-b-[CanvasText]',
-    th: `${cell} align-middle bg-(--ws-table-head-bg-rest) font-mono font-bold text-overline uppercase text-(--ws-table-head-text-rest) whitespace-nowrap in-[thead]:border-b-thin in-[thead]:border-border in-[tfoot]:border-t-thin in-[tfoot]:border-border`,
+    tr: 'data-[selected=true]:bg-(--ws-table-row-bg-selected)! data-[selected=true]:other-fill! data-[selected=true]:border-b-selection-border forced-colors:data-[selected=true]:bg-[Highlight]! forced-colors:data-[selected=true]:text-[HighlightText] forced-colors:data-[selected=true]:not-has-[+[data-selected=true]]:border-b-[CanvasText]',
+    th: `${cell} align-middle bg-(--ws-table-head-bg-rest) other-fill font-mono font-bold text-overline uppercase text-(--ws-table-head-text-rest) whitespace-nowrap in-[thead]:border-b-thin in-[thead]:border-border in-[tfoot]:border-t-thin in-[tfoot]:border-border`,
     td: `${cell} align-top font-sans text-body-sm text-(--ws-table-row-text-rest) ${chosenCell}`,
     separator: 'hidden',
     empty: 'font-sans text-body-sm text-text-secondary',
