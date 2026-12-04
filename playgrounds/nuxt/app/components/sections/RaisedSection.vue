@@ -75,6 +75,23 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
           <UInput variant="soft" :avatar="speaker" model-value="Ana Marković" class="w-full" />
         </UCard>
       </GalleryItem>
+      <GalleryItem caption="a ghost tag field on a soft card" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UInputTags variant="ghost" :model-value="['Draft']" aria-label="Labels" class="w-full" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a ghost input menu of several values on a soft card" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UInputMenu
+            variant="ghost"
+            multiple
+            :items="['Draft', 'Release']"
+            :model-value="['Draft']"
+            aria-label="Labels"
+            class="w-full"
+          />
+        </UCard>
+      </GalleryItem>
       <GalleryItem caption="a ghost page card on a soft card" data-raised="on">
         <UCard variant="soft" class="w-72">
           <UPageCard variant="ghost" title="Workshops">
@@ -253,6 +270,12 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
       </GalleryItem>
       <GalleryItem caption="a ghost input at rest" data-raised="off">
         <UInput variant="ghost" :avatar="speaker" model-value="Ana Marković" class="w-56" />
+      </GalleryItem>
+      <GalleryItem caption="a ghost tag field at rest" data-raised="off">
+        <UInputTags variant="ghost" :model-value="['Draft']" aria-label="Labels" class="w-56" />
+      </GalleryItem>
+      <GalleryItem caption="a soft tag field, its tags on the field's color" data-raised="off">
+        <UInputTags variant="soft" :model-value="['Draft']" aria-label="Labels" class="w-56" />
       </GalleryItem>
       <GalleryItem caption="an outlined select menu on a soft card" data-raised="off">
         <UCard variant="soft" class="w-72">

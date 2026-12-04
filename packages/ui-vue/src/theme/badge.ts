@@ -58,10 +58,12 @@ const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
  * The neutral tag on the raised color, its own fill: an edge in the border color, of the width a
  * panel on the raised color sets, none elsewhere (see shared.ts). An outline inside the tag, which
  * takes no room, so that the tag keeps its size; the subtle tag's ring, where it has one, is drawn
- * on the same pixels. Not in forced colors, where every tag has its edge, a border.
+ * on the same pixels. Not in forced colors, where every tag has its edge, a border, and not on a
+ * field's tag the arrow keys are on, whose outline is the focus ring. The tags of a field of tags
+ * have it too (tags.ts).
  */
-const raisedEdge =
-  'not-forced-colors:outline-(length:--raised-edge-width) not-forced-colors:outline-solid not-forced-colors:outline-border not-forced-colors:-outline-offset-(--raised-edge-width)'
+export const raisedEdge =
+  'not-forced-colors:not-data-[state=active]:outline-(length:--raised-edge-width) not-forced-colors:not-data-[state=active]:outline-solid not-forced-colors:not-data-[state=active]:outline-border not-forced-colors:not-data-[state=active]:-outline-offset-(--raised-edge-width)'
 
 /**
  * What the tag's tint is, for an avatar in it: the neutral tint is the raised color, every other

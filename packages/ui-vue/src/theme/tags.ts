@@ -1,4 +1,4 @@
-import { tagSizes } from './badge.ts'
+import { raisedEdge, tagSizes } from './badge.ts'
 import { forcedEdge, forcedIcon, transition } from './shared.ts'
 
 /*
@@ -7,9 +7,9 @@ import { forcedEdge, forcedIcon, transition } from './shared.ts'
  * onto more lines; each tag is the system's tag, neutral, at the size that fits the field's, with
  * a button that takes it out. The text field after the tags is the field's value, in Inter.
  *
- * The tag on its tint has no edge, and an edge in forced colors, as every tag there. The tag the
- * arrow keys are on, the one Backspace takes out, has the system's focus ring, and in forced
- * colors the selection's colors.
+ * The tag on its tint has an edge on the raised color alone, as the neutral badge has, and an edge
+ * in forced colors, as every tag there. The tag the arrow keys are on, the one Backspace takes
+ * out, has the system's focus ring, and in forced colors the selection's colors.
  */
 
 /**
@@ -36,10 +36,14 @@ export const tagOfField = {
 }
 
 /** A tag, as the badge draws one, neutral: its words wrap where a long one is wider than the field. */
-export const tag = `inline-flex items-center rounded-(--ws-tag-radius) font-mono font-normal wrap-anywhere ring-0 bg-(--ws-tag-neutral-bg-rest) text-(--ws-tag-neutral-text-rest) data-disabled:opacity-100 data-disabled:text-(--ws-field-text-disabled) data-[state=active]:bg-(--ws-tag-neutral-bg-rest) outline-interactive data-[state=active]:outline-2 data-[state=active]:outline-solid data-[state=active]:outline-offset-3 ${forcedEdge} forced-colors:data-[state=active]:bg-[Highlight] forced-colors:data-[state=active]:text-[HighlightText] forced-colors:data-[state=active]:forced-color-adjust-none`
+export const tag = `inline-flex items-center rounded-(--ws-tag-radius) font-mono font-normal wrap-anywhere ring-0 bg-(--ws-tag-neutral-bg-rest) text-(--ws-tag-neutral-text-rest) data-disabled:opacity-100 data-disabled:text-(--ws-field-text-disabled) data-[state=active]:bg-(--ws-tag-neutral-bg-rest) outline-interactive data-[state=active]:outline-2 data-[state=active]:outline-solid data-[state=active]:outline-offset-3 ${raisedEdge} ${forcedEdge} forced-colors:data-[state=active]:bg-[Highlight] forced-colors:data-[state=active]:text-[HighlightText] forced-colors:data-[state=active]:forced-color-adjust-none`
 
-/** On a raised field, the soft and the subtle one, a tag is on the field's color at rest. */
-export const tagOnRaised = 'bg-(--ws-field-bg-rest) data-[state=active]:bg-(--ws-field-bg-rest)'
+/**
+ * On a raised field, the soft and the subtle one, a tag is on the field's color at rest, another
+ * color than its own, so it has no edge there.
+ */
+export const tagOnRaised =
+  'bg-(--ws-field-bg-rest) other-fill data-[state=active]:bg-(--ws-field-bg-rest)'
 
 /** The button that takes a tag out, and its icon. */
 export const tagDelete = `inline-flex items-center rounded-(--ws-radius-xs) text-(--ws-field-icon-rest) hover:text-text hover:bg-transparent disabled:opacity-100 disabled:text-(--ws-field-text-disabled) ${transition}`

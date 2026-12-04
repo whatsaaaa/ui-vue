@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { expectDrawn, open, playground } from './pages.ts'
+import { expectDrawn, open, playground, sections } from './pages.ts'
 
 /*
  * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar without an
@@ -11,7 +11,10 @@ import { expectDrawn, open, playground } from './pages.ts'
  * the part is in.
  */
 
-/** A part of an example: a tag, an avatar without an image or one with an image. */
+/**
+ * A part of an example: a neutral tag, a badge or a tag field's, an avatar without an image or one
+ * with an image.
+ */
 interface Part {
   kind: 'tag' | 'avatar' | 'image'
   /** Where it is: the example's row and caption and, for one the component draws, its slot. */
@@ -104,7 +107,11 @@ function partsOf(page: Page): Promise<Part[]> {
       /avatar$/i.test((element as HTMLElement).dataset.slot ?? '')
     return figures.flatMap((figure) => {
       const where = `${figure.parentElement!.previousElementSibling!.textContent!.trim()}, ${figure.querySelector('figcaption')!.textContent!.trim()}`
-      const tags = [...figure.querySelectorAll('[data-slot=label]')]
+      const tags = [
+        ...figure.querySelectorAll(
+          '[data-slot=label], [data-slot=itemText], [data-slot=tagsItemText]',
+        ),
+      ]
         .filter((label) => label.textContent!.trim() === 'Draft')
         .map((label) => ({ kind: 'tag' as const, element: label.parentElement! }))
       const avatars = [...figure.querySelectorAll('[data-slot=fallback], [data-slot=icon]')]
@@ -165,7 +172,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['raised'] }))
       const parts = await partsOf(page)
       const on = parts.filter((part) => part.raised)
       const off = parts.filter((part) => !part.raised)
@@ -179,7 +186,9 @@ for (const colorScheme of ['dark', 'light'] as const) {
           'blog post, soft, its badge and its author, avatar',
           'blog post, soft, its badge and its author, badge',
           'call to action, soft',
+          'card, a ghost input menu of several values on a soft card, tagsItem',
           'card, a ghost page card on a soft card',
+          'card, a ghost tag field on a soft card, item',
           'card, a naked empty state on a soft card, its avatar, avatar',
           'card, a soft input on a soft card, leadingAvatar',
           'card, an outlined button at rest on a soft card, leadingAvatar',
@@ -204,6 +213,8 @@ for (const colorScheme of ['dark', 'light'] as const) {
           'control, pill tabs, the current one, leadingAvatar',
           'off the raised color, a file upload on a soft card, a file of text in it, fileLeadingAvatar',
           'off the raised color, a ghost input at rest, leadingAvatar',
+          'off the raised color, a ghost tag field at rest, item',
+          "off the raised color, a soft tag field, its tags on the field's color, item",
           'off the raised color, a soft page card with a spotlight',
           'off the raised color, a solid button on a soft card, leadingAvatar',
           'off the raised color, an outlined card',
@@ -238,7 +249,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
       await page.emulateMedia({ forcedColors: 'active' })
-      await open(page)
+      await open(page, sections({ gallery: ['raised'] }))
       const parts = await partsOf(page)
       // every tag is outlined by its border in forced colors, and no outline doubles it
       for (const part of parts.filter((part) => part.kind === 'tag')) {
@@ -257,7 +268,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['raised', 'table'] }))
       // A pinned cell has a fill of its own, over its row, which is the row's: the page color at
       // rest, the raised color under the pointer, the selection color once chosen. The gallery's
       // avatar without an image goes into the cells pinned at the start and at the end of a row,
@@ -304,7 +315,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
-      await open(page)
+      await open(page, sections({ gallery: ['raised'] }))
       // The avatar lies over the field's input, beside its value, and takes the pointer itself:
       // the input, which has the fill, is then not under the pointer
       const field = page.locator('#raised figure', {
@@ -327,6 +338,38 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await expect.poll(state).toBe(clear)
 
       await avatar.hover()
+      await expect.poll(state).toBe(clear)
+
+      const { width, height } = (await input.boundingBox())!
+      await input.hover({ position: { x: width - 8, y: height / 2 } })
+      await expect.poll(state).toBe(raised)
+
+      await input.focus()
+      await page.mouse.move(0, 0)
+      await expect.poll(state).toBe(raised)
+    })
+
+    test("a neutral tag in a ghost tag field has the edge exactly while the field's fill is raised: with the pointer on the field or the focus in it", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+      await open(page, sections({ gallery: ['raised'] }))
+      // The field's tags lie in it, on its fill
+      const field = page.locator('#raised figure', {
+        has: page.locator('figcaption', { hasText: /^a ghost tag field at rest$/ }),
+      })
+      const input = field.locator('[data-slot=input]')
+      const tag = field.locator('[data-slot=item]')
+      await field.scrollIntoViewIfNeeded()
+      const state = () =>
+        tag.evaluate((tag) => {
+          const fill = getComputedStyle(tag.parentElement!).backgroundColor
+          const style = getComputedStyle(tag)
+          return `${fill === style.backgroundColor ? 'on its own fill' : `on ${fill}`}, edge ${style.outlineStyle === 'solid' ? style.outlineWidth : '0px'}`
+        })
+      const clear = 'on rgba(0, 0, 0, 0), edge 0px'
+      const raised = 'on its own fill, edge 1px'
+
       await expect.poll(state).toBe(clear)
 
       const { width, height } = (await input.boundingBox())!
