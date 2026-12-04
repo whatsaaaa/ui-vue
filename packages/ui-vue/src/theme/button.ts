@@ -38,7 +38,7 @@ import {
 const solidFill: ByColor = {
   ...solid,
   primary:
-    'bg-(--ws-button-primary-bg-rest) border-(--ws-button-primary-bg-rest) text-(--ws-button-primary-text-rest) disabled:bg-(--ws-button-primary-bg-rest) disabled:border-(--ws-button-primary-bg-rest) aria-disabled:bg-(--ws-button-primary-bg-rest) aria-disabled:border-(--ws-button-primary-bg-rest)',
+    'bg-(--ws-button-primary-bg-rest) other-fill border-(--ws-button-primary-bg-rest) text-(--ws-button-primary-text-rest) disabled:bg-(--ws-button-primary-bg-rest) disabled:border-(--ws-button-primary-bg-rest) aria-disabled:bg-(--ws-button-primary-bg-rest) aria-disabled:border-(--ws-button-primary-bg-rest)',
 }
 
 const solidHover: ByColor = {
@@ -60,24 +60,25 @@ const solidHover: ByColor = {
  */
 const outline: ByColor = {
   primary:
-    'ring-0 border-interactive text-interactive bg-transparent hover:bg-interactive/10 active:bg-interactive/10',
-  success: 'ring-0 border-tip text-tip-text bg-transparent hover:bg-tip/10 active:bg-tip/10',
-  info: 'ring-0 border-note text-note-text bg-transparent hover:bg-note/10 active:bg-note/10',
+    'ring-0 border-interactive text-interactive bg-transparent hover:bg-interactive/10 active:bg-interactive/10 hover:other-fill active:other-fill',
+  success:
+    'ring-0 border-tip text-tip-text bg-transparent hover:bg-tip/10 active:bg-tip/10 hover:other-fill active:other-fill',
+  info: 'ring-0 border-note text-note-text bg-transparent hover:bg-note/10 active:bg-note/10 hover:other-fill active:other-fill',
   warning:
-    'ring-0 border-warning text-warning-text bg-transparent hover:bg-warning/10 active:bg-warning/10',
+    'ring-0 border-warning text-warning-text bg-transparent hover:bg-warning/10 active:bg-warning/10 hover:other-fill active:other-fill',
   error:
-    'ring-0 border-(--ws-button-danger-border-rest) text-(--ws-button-danger-text-rest) bg-transparent hover:bg-(--ws-button-danger-bg-hover) active:bg-(--ws-button-danger-bg-active)',
+    'ring-0 border-(--ws-button-danger-border-rest) text-(--ws-button-danger-text-rest) bg-transparent hover:bg-(--ws-button-danger-bg-hover) active:bg-(--ws-button-danger-bg-active) hover:other-fill active:other-fill',
   neutral:
-    'ring-0 border-[length:var(--button-secondary-edge-width,var(--ws-control-border-width-rest))] border-(--ws-button-secondary-border-rest) text-(--ws-button-secondary-text-rest) bg-transparent hover:border-(--ws-button-secondary-border-hover) hover:bg-(--ws-button-secondary-bg-hover) active:border-(--ws-button-secondary-border-active) active:bg-(--ws-button-secondary-bg-active) disabled:bg-transparent disabled:border-(--ws-button-secondary-border-rest) aria-disabled:bg-transparent aria-disabled:border-(--ws-button-secondary-border-rest)',
+    'ring-0 border-[length:var(--button-secondary-edge-width,var(--ws-control-border-width-rest))] border-(--ws-button-secondary-border-rest) text-(--ws-button-secondary-text-rest) bg-transparent hover:border-(--ws-button-secondary-border-hover) hover:bg-(--ws-button-secondary-bg-hover) hover:raised-fill active:border-(--ws-button-secondary-border-active) active:bg-(--ws-button-secondary-bg-active) active:raised-fill disabled:bg-transparent disabled:no-fill disabled:border-(--ws-button-secondary-border-rest) aria-disabled:bg-transparent aria-disabled:no-fill aria-disabled:border-(--ws-button-secondary-border-rest)',
 }
 
 const softHover: ByColor = {
-  primary: 'hover:bg-interactive/15 active:bg-interactive/15',
-  success: 'hover:bg-tip/15 active:bg-tip/15',
-  info: 'hover:bg-note/15 active:bg-note/15',
-  warning: 'hover:bg-warning/15 active:bg-warning/15',
-  error: 'hover:bg-danger/15 active:bg-danger/15',
-  neutral: 'hover:bg-accented active:bg-accented',
+  primary: 'hover:bg-interactive/15 active:bg-interactive/15 hover:other-fill active:other-fill',
+  success: 'hover:bg-tip/15 active:bg-tip/15 hover:other-fill active:other-fill',
+  info: 'hover:bg-note/15 active:bg-note/15 hover:other-fill active:other-fill',
+  warning: 'hover:bg-warning/15 active:bg-warning/15 hover:other-fill active:other-fill',
+  error: 'hover:bg-danger/15 active:bg-danger/15 hover:other-fill active:other-fill',
+  neutral: 'hover:bg-accented active:bg-accented hover:other-fill active:other-fill',
 }
 
 const subtleEdge: ByColor = {
@@ -95,12 +96,13 @@ const ghost: ByColor = {
 }
 
 const ghostHover: ByColor = {
-  primary: 'hover:bg-interactive/10 active:bg-interactive/10',
-  success: 'hover:bg-tip/10 active:bg-tip/10',
-  info: 'hover:bg-note/10 active:bg-note/10',
-  warning: 'hover:bg-warning/10 active:bg-warning/10',
-  error: 'hover:bg-danger/10 active:bg-danger/10',
-  neutral: 'hover:bg-(--ws-button-ghost-bg-hover) active:bg-(--ws-button-ghost-bg-active)',
+  primary: 'hover:bg-interactive/10 active:bg-interactive/10 hover:other-fill active:other-fill',
+  success: 'hover:bg-tip/10 active:bg-tip/10 hover:other-fill active:other-fill',
+  info: 'hover:bg-note/10 active:bg-note/10 hover:other-fill active:other-fill',
+  warning: 'hover:bg-warning/10 active:bg-warning/10 hover:other-fill active:other-fill',
+  error: 'hover:bg-danger/10 active:bg-danger/10 hover:other-fill active:other-fill',
+  neutral:
+    'hover:bg-(--ws-button-ghost-bg-hover) active:bg-(--ws-button-ghost-bg-active) hover:raised-fill active:raised-fill',
 }
 
 /**
@@ -192,7 +194,7 @@ export default {
       variant: kinds,
       loading: false,
       class:
-        'disabled:bg-transparent disabled:text-(--ws-button-text-disabled) disabled:border-(--ws-button-border-disabled) aria-disabled:bg-transparent aria-disabled:text-(--ws-button-text-disabled) aria-disabled:border-(--ws-button-border-disabled)',
+        'disabled:bg-transparent disabled:no-fill disabled:text-(--ws-button-text-disabled) disabled:border-(--ws-button-border-disabled) aria-disabled:bg-transparent aria-disabled:no-fill aria-disabled:text-(--ws-button-text-disabled) aria-disabled:border-(--ws-button-border-disabled)',
     },
     // In forced colors the edge of every kind but the link takes the system's button border.
     { variant: kinds, class: forcedControlEdge },

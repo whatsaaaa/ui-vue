@@ -23,12 +23,12 @@ import { type ByColor, byColor, forcedIcon } from './shared.ts'
  * of selected text, where the raised fill of the row under the pointer would not tell them apart.
  */
 const chosen: ByColor = {
-  primary: 'text-tag-text before:bg-tag-bg',
-  success: 'text-tip-text before:bg-tip-tint',
-  info: 'text-note-text before:bg-note-tint',
-  warning: 'text-warning-text before:bg-warning-tint',
-  error: 'text-danger-text before:bg-danger-tint',
-  neutral: 'text-text before:bg-selection',
+  primary: 'text-tag-text before:bg-tag-bg other-fill',
+  success: 'text-tip-text before:bg-tip-tint other-fill',
+  info: 'text-note-text before:bg-note-tint other-fill',
+  warning: 'text-warning-text before:bg-warning-tint other-fill',
+  error: 'text-danger-text before:bg-danger-tint other-fill',
+  neutral: 'text-text before:bg-selection other-fill',
 }
 
 /**
@@ -96,7 +96,7 @@ export default {
       selected: false,
       disabled: false,
       class: {
-        link: 'hover:text-(--ws-menu-item-text-rest) hover:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none forced-colors:hover:before:border-thin forced-colors:hover:before:border-[Highlight]',
+        link: 'hover:text-(--ws-menu-item-text-rest) hover:before:bg-(--ws-menu-item-bg-hover) hover:raised-fill transition-none before:transition-none forced-colors:hover:before:border-thin forced-colors:hover:before:border-[Highlight]',
       },
     },
   ],

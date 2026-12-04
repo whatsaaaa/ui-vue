@@ -59,7 +59,7 @@ export const menuSlots = {
  * color on the highlighted item: the spec's icon has one color.
  */
 export const menuItemAtRest = {
-  item: 'text-(--ws-menu-item-text-rest) data-highlighted:text-(--ws-menu-item-text-rest) data-[state=open]:text-(--ws-menu-item-text-rest) data-highlighted:before:bg-(--ws-menu-item-bg-hover) data-[state=open]:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none',
+  item: 'text-(--ws-menu-item-text-rest) data-highlighted:text-(--ws-menu-item-text-rest) data-[state=open]:text-(--ws-menu-item-text-rest) data-highlighted:before:bg-(--ws-menu-item-bg-hover) data-[state=open]:before:bg-(--ws-menu-item-bg-hover) data-highlighted:raised-fill data-[state=open]:raised-fill transition-none before:transition-none',
   itemLeadingIcon:
     'text-(--ws-menu-item-icon-rest) group-data-highlighted:text-(--ws-menu-item-icon-rest) group-data-[state=open]:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) transition-none',
 }
@@ -69,14 +69,14 @@ export const menuItemAtRest = {
  * so Nuxt UI raises only an enabled one, under its own selector, which these take the place of.
  */
 export const listItemAtRest = {
-  item: 'text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none',
+  item: 'text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:text-(--ws-menu-item-text-rest) data-highlighted:not-data-disabled:before:bg-(--ws-menu-item-bg-hover) data-highlighted:not-data-disabled:raised-fill transition-none before:transition-none',
   itemLeadingIcon:
     'text-(--ws-menu-item-icon-rest) group-data-highlighted:not-group-data-disabled:text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled) transition-none',
 }
 
 /** The item of a link to the page it is on, which Nuxt UI marks active: raised, as highlighted. */
 export const itemActive = {
-  item: `text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover) ${forcedActive}`,
+  item: `text-(--ws-menu-item-text-rest) before:bg-(--ws-menu-item-bg-hover) raised-fill ${forcedActive}`,
   itemLeadingIcon:
     'text-(--ws-menu-item-icon-rest) group-data-disabled:text-(--ws-menu-item-text-disabled)',
 }
@@ -164,11 +164,11 @@ export const menuSizes = {
  * text color, a pair the design system checks, where the raised fill would not read with it.
  */
 const coloredItem: ByColor = {
-  primary: `${text.primary} data-highlighted:text-tag-text data-[state=open]:text-tag-text data-highlighted:before:bg-tag-bg data-[state=open]:before:bg-tag-bg`,
-  success: `${text.success} data-highlighted:text-tip-text data-[state=open]:text-tip-text data-highlighted:before:bg-tip-tint data-[state=open]:before:bg-tip-tint`,
-  info: `${text.info} data-highlighted:text-note-text data-[state=open]:text-note-text data-highlighted:before:bg-note-tint data-[state=open]:before:bg-note-tint`,
-  warning: `${text.warning} data-highlighted:text-warning-text data-[state=open]:text-warning-text data-highlighted:before:bg-warning-tint data-[state=open]:before:bg-warning-tint`,
-  error: `${text.error} data-highlighted:text-danger-text data-[state=open]:text-danger-text data-highlighted:before:bg-danger-tint data-[state=open]:before:bg-danger-tint`,
+  primary: `${text.primary} data-highlighted:text-tag-text data-[state=open]:text-tag-text data-highlighted:before:bg-tag-bg data-[state=open]:before:bg-tag-bg data-highlighted:other-fill data-[state=open]:other-fill`,
+  success: `${text.success} data-highlighted:text-tip-text data-[state=open]:text-tip-text data-highlighted:before:bg-tip-tint data-[state=open]:before:bg-tip-tint data-highlighted:other-fill data-[state=open]:other-fill`,
+  info: `${text.info} data-highlighted:text-note-text data-[state=open]:text-note-text data-highlighted:before:bg-note-tint data-[state=open]:before:bg-note-tint data-highlighted:other-fill data-[state=open]:other-fill`,
+  warning: `${text.warning} data-highlighted:text-warning-text data-[state=open]:text-warning-text data-highlighted:before:bg-warning-tint data-[state=open]:before:bg-warning-tint data-highlighted:other-fill data-[state=open]:other-fill`,
+  error: `${text.error} data-highlighted:text-danger-text data-[state=open]:text-danger-text data-highlighted:before:bg-danger-tint data-[state=open]:before:bg-danger-tint data-highlighted:other-fill data-[state=open]:other-fill`,
   neutral: menuItemAtRest.item,
 }
 
@@ -202,11 +202,11 @@ const coloredArrow: ByColor = {
 
 /** An active item in a color: on the color's tint, its label and icon in the color's text color. */
 const activeItem: ByColor = {
-  primary: `text-tag-text before:bg-tag-bg ${forcedActive}`,
-  success: `text-tip-text before:bg-tip-tint ${forcedActive}`,
-  info: `text-note-text before:bg-note-tint ${forcedActive}`,
-  warning: `text-warning-text before:bg-warning-tint ${forcedActive}`,
-  error: `text-danger-text before:bg-danger-tint ${forcedActive}`,
+  primary: `text-tag-text before:bg-tag-bg other-fill ${forcedActive}`,
+  success: `text-tip-text before:bg-tip-tint other-fill ${forcedActive}`,
+  info: `text-note-text before:bg-note-tint other-fill ${forcedActive}`,
+  warning: `text-warning-text before:bg-warning-tint other-fill ${forcedActive}`,
+  error: `text-danger-text before:bg-danger-tint other-fill ${forcedActive}`,
   neutral: itemActive.item,
 }
 

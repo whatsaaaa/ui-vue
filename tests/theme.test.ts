@@ -71,10 +71,11 @@ describe('the components config', () => {
 
   // It builds the utilities again for each of the config's some eight hundred classes: seconds
   // alone, and on a busy machine more than the five a test has by default.
-  test('uses only classes that Tailwind builds from the design system', async () => {
-    // The design system's Tailwind, building the utilities alone, and Nuxt UI's own names that
-    // the config uses, which its stylesheet defines
+  test('uses only classes that Tailwind builds from the design system and the package', async () => {
+    // The design system's Tailwind, building the utilities alone, Nuxt UI's own names that the
+    // config uses, which its stylesheet defines, and the package's own utilities
     const css = `@reference '@whatsaaaa/design-system/tailwind.css';
+      @import './fills.css';
       @theme inline { --background-color-accented: var(--ui-bg-accented); }
       @layer utilities { @tailwind utilities; }`
     const compiler = await compile(css, { base: source, onDependency: () => {} })
@@ -158,5 +159,19 @@ describe('the components config', () => {
         }
     }
     expect(wrong).toEqual([])
+  })
+
+  // A fill says its color for the edge of the tag and the avatar on it (shared.ts): a variant
+  // that changes the fill, as a soft card over a slot's outline, changes what it says too.
+  test("has Nuxt UI's merge keep the later of what a fill says, in each state, beside its color", () => {
+    const merged = {
+      'raised-fill other-fill': 'other-fill',
+      'other-fill no-fill raised-fill': 'raised-fill',
+      'hover:raised-fill hover:other-fill': 'hover:other-fill',
+      'raised-fill hover:other-fill': 'raised-fill hover:other-fill',
+      'bg-surface other-fill bg-raised raised-fill': 'bg-raised raised-fill',
+    }
+    for (const [classes, result] of Object.entries(merged))
+      expect(cnMerge(classes)(ui.tv), classes).toBe(result)
   })
 })

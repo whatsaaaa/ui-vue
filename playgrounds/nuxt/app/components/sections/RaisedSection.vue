@@ -1,7 +1,10 @@
 <script setup lang="ts">
 /*
- * Each panel on the raised color holds the neutral parts, and so does each that is not, in the
- * last row: each example says which it is by data-raised, which the browser tests read.
+ * Each fill of the raised color holds the neutral parts, and so does each of another color inside a
+ * raised panel: each example says which it is by data-raised, which the browser tests read. An
+ * example whose parts lie on fills that change with their state says so: a pill's tabs, of which
+ * the current one is raised, and a timeline, whose indicators of the steps done and under way are
+ * in its color.
  */
 const variants = ['subtle', 'soft'] as const
 
@@ -27,18 +30,44 @@ const tiers = [
 const sections = [
   { title: 'The program', features: [{ title: 'Workshops', tiers: { talks: false, all: 1 } }] },
 ]
+
+const speaker = { alt: 'Ana Marković' }
+
+const tabs = [
+  { label: 'Ana', avatar: speaker },
+  { label: 'Milan', avatar: { alt: 'Milan Petrović' } },
+]
+
+const steps = [
+  { title: 'Registered', icon: 'i-lucide-check' },
+  { title: 'Paid', icon: 'i-lucide-credit-card' },
+  { title: 'Attended', icon: 'i-lucide-ticket' },
+]
+
+/** A file that is not an image, which the file upload draws as an icon in an avatar. */
+const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/plain' })]
 </script>
 
 <template>
   <GallerySection
     id="raised"
     title="bg-raised"
-    lead="The raised color is the fill of the neutral tag and of an avatar without an image, and of the subtle and soft panels. On a panel of that color, a card's, a page card's, a call to action's, an empty state's, a pricing plan's, a highlighted plan's column, a blog post's, or a neutral alert's or banner's, the tag and the avatar have a thin edge in the border color, inside their size, so that they keep their shape. A tag of another color, an avatar with an image, and either off the raised color stay as they are."
+    lead="The raised color is the fill of the neutral tag and of an avatar without an image, and of many a panel and control. On a fill of that color, a subtle or soft panel, a neutral alert or banner, a highlighted plan's column, a neutral soft or subtle button, a neutral tag, a subtle field, the current pill tab, the item under the pointer, the tag and the avatar have a thin edge in the border color, inside their size, so that they keep their shape. On any other fill, even inside a raised panel, they have none, and neither has a tag of another color or an avatar with an image."
   >
     <GalleryRow label="card" align="start">
       <GalleryItem v-for="variant in variants" :key="variant" :caption="variant" data-raised="on">
         <UCard :variant="variant" class="w-72">
           <GalleryNeutralParts />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a naked empty state on a soft card, its avatar" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UEmpty variant="naked" icon="i-lucide-inbox" title="No talks yet" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="an outlined button at rest on a soft card" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UButton color="neutral" variant="outline" :avatar="speaker" label="Ana" />
         </UCard>
       </GalleryItem>
       <GalleryItem caption="a ghost page card on a soft card" data-raised="on">
@@ -155,6 +184,47 @@ const sections = [
       </GalleryItem>
     </GalleryRow>
 
+    <GalleryRow label="control" align="start">
+      <GalleryItem
+        v-for="variant in variants"
+        :key="variant"
+        :caption="`a neutral ${variant} button`"
+        data-raised="on"
+      >
+        <UButton color="neutral" :variant="variant" :avatar="speaker" label="Ana" />
+      </GalleryItem>
+      <GalleryItem caption="a subtle input" data-raised="on">
+        <UInput variant="subtle" :avatar="speaker" model-value="Ana Marković" class="w-56" />
+      </GalleryItem>
+      <GalleryItem caption="a subtle select menu" data-raised="on">
+        <USelectMenu
+          variant="subtle"
+          :avatar="speaker"
+          :items="['Ana Marković']"
+          model-value="Ana Marković"
+          aria-label="Speaker"
+          class="w-56"
+        />
+      </GalleryItem>
+      <GalleryItem caption="a neutral tag's avatar" data-raised="on">
+        <UBadge color="neutral" size="lg" :avatar="speaker" label="Ana Marković" />
+      </GalleryItem>
+      <GalleryItem caption="pill tabs, the current one" data-raised="state">
+        <UTabs color="neutral" variant="pill" :items="tabs" :content="false" class="w-56" />
+      </GalleryItem>
+    </GalleryRow>
+
+    <GalleryRow label="timeline" align="start">
+      <GalleryItem
+        caption="on a soft card, the steps done and under way in its color"
+        data-raised="state"
+      >
+        <UCard variant="soft" class="w-72">
+          <UTimeline :items="steps" :default-value="1" />
+        </UCard>
+      </GalleryItem>
+    </GalleryRow>
+
     <GalleryRow label="off the raised color" align="start">
       <GalleryItem caption="an outlined card" data-raised="off">
         <UCard class="w-72">
@@ -167,6 +237,39 @@ const sections = [
             <GalleryNeutralParts />
           </UCard>
         </UCard>
+      </GalleryItem>
+      <GalleryItem caption="an outlined input on a soft card" data-raised="off">
+        <UCard variant="soft" class="w-72">
+          <UInput :avatar="speaker" model-value="Ana Marković" class="w-full" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="an outlined select menu on a soft card" data-raised="off">
+        <UCard variant="soft" class="w-72">
+          <USelectMenu
+            :avatar="speaker"
+            :items="['Ana Marković']"
+            model-value="Ana Marković"
+            aria-label="Speaker"
+            class="w-full"
+          />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a solid button on a soft card" data-raised="off">
+        <UCard variant="soft" class="w-72">
+          <UButton color="neutral" :avatar="speaker" label="Ana" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a file upload on a soft card, a file of text in it" data-raised="off">
+        <UCard variant="soft" class="w-72">
+          <UFileUpload :model-value="program" multiple label="The program" class="w-full" />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a soft page card with a spotlight" data-raised="off">
+        <UPageCard variant="soft" spotlight title="Workshops" class="w-72">
+          <template #footer>
+            <GalleryNeutralParts />
+          </template>
+        </UPageCard>
       </GalleryItem>
       <GalleryItem caption="an info alert, an avatar of its own" data-raised="off">
         <UAlert

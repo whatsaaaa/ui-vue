@@ -1,5 +1,6 @@
 import {
   fieldCompoundVariants,
+  fieldRootFills,
   fieldSizes,
   fieldVariants,
   fieldWithinCompoundVariants,
@@ -98,6 +99,7 @@ export default {
     ...bareIcons,
     ...tagsFields,
     ...fieldCompoundVariants,
+    ...fieldRootFills,
     ...inGroupRoot,
     // with several values the field shows the focus of the text field inside it
     ...fieldWithinCompoundVariants.map((compound) => ({ ...compound, multiple: true })),

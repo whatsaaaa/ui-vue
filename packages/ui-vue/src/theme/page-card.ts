@@ -63,7 +63,10 @@ export default {
   slots: {
     root: 'rounded-lg',
     spotlight: 'bg-surface/90 motion-reduce:hidden',
-    container: 'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-space-20)',
+    // with a spotlight, its content lies on the veil of the surface, but for a reader who asks for
+    // less motion, who has no veil
+    container:
+      'p-(--ws-space-16) sm:p-(--ws-space-16) lg:p-(--ws-space-20) motion-safe:[[data-slot=spotlight]~&]:other-fill',
     leadingIcon: markIcon,
     title: cardTitle,
     description: cardDescription,

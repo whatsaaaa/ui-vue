@@ -6,12 +6,14 @@
  *
  * In this order: the design system's Tailwind entry, Tailwind and the system in their layers,
  * then Nuxt UI, then the system's dark: and light: variants again, over Nuxt UI's, whose own
- * follow only the class, then the bridge of Nuxt UI's variables to the system's roles,
- * nuxt-ui.css, outside any layer. See the design system's tailwind.css for the layers.
+ * follow only the class, then the utilities a fill says its color with, fills.css, and last
+ * the bridge of Nuxt UI's variables to the system's roles, nuxt-ui.css, outside any layer. See
+ * the design system's tailwind.css for the layers.
  */
 @import '@whatsaaaa/design-system/tailwind.css';
 @import '@nuxt/ui';
 @import '@whatsaaaa/design-system/tailwind/variants.css';
+@import './fills.css';
 @import './nuxt-ui.css';
 
 /*
@@ -44,25 +46,18 @@
 }
 
 /*
- * On the raised color, the fill of Nuxt UI's neutral avatar, an avatar without an image has a thin
- * edge in the border color, so that it keeps its shape. The themes of the panels on the raised
- * color set the edge's width, which the avatar inherits, and those of the panels on another fill
- * take it off: see shared.ts. The property is registered so that it has no width where nothing
- * sets it.
- *
- * The edge is a border, which forced colors keep, inside the avatar's size, which it keeps. The
- * package does not theme the avatar, so the rule is here: the neutral avatar is the one on Nuxt
- * UI's elevated fill, the raised color, and an avatar draws its image as its child. In the
- * components layer, so that an app's own classes on an avatar win over it.
+ * The avatar's edge. The package does not theme the avatar, so the rule is here: an avatar, round
+ * or a tile as a file upload's, on the raised color, Nuxt UI's elevated fill or the system's raised
+ * one, without an image, which it draws as its child. Not a timeline's indicator of a step done or under way, which Nuxt UI fills
+ * with the color of the timeline whatever classes the avatar keeps. The edge is a border, which
+ * forced colors keep, inside the avatar's size, which it keeps. In the components layer, so that
+ * an app's own classes on an avatar win over it.
  */
-@property --raised-edge-width {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0;
-}
-
 @layer components {
-  .rounded-full.select-none.bg-elevated:not(:has(> [data-slot='image'])) {
+  .select-none.align-middle:is(.bg-elevated, .bg-raised):not(
+      :has(> [data-slot='image']),
+      :is([data-state='completed'], [data-state='active']) > [data-slot='container'] > *
+    ) {
     border: var(--raised-edge-width) solid var(--ws-color-border);
   }
 }

@@ -25,7 +25,7 @@ export const selectSlots = {
   leadingIcon: `text-(--ws-field-icon-rest) ${forcedIcon}`,
   trailingIcon: `text-(--ws-field-icon-rest) ${forcedIcon}`,
   content:
-    'bg-(--ws-overlay-bg-rest) rounded-(--ws-overlay-list-radius) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]',
+    'bg-(--ws-overlay-bg-rest) other-fill rounded-(--ws-overlay-list-radius) border-(length:--ws-overlay-border-width) border-(--ws-overlay-border-rest) ring-0 [box-shadow:none]',
   arrow: 'fill-(--ws-overlay-bg-rest) stroke-(--ws-overlay-border-rest)',
   viewport: 'divide-y divide-border',
   group: 'p-(--ws-overlay-list-padding)',
@@ -36,7 +36,7 @@ export const selectSlots = {
   // or the border and the fill would draw a line of two
   separator:
     '-mx-(--ws-overlay-list-padding) my-(--ws-overlay-list-padding) h-0 bg-transparent border-b-thin border-border',
-  item: `cursor-pointer font-sans before:rounded-(--ws-radius-sm) data-disabled:opacity-100 data-disabled:text-text-faint text-text data-highlighted:not-data-disabled:text-text data-highlighted:not-data-disabled:before:bg-raised ${forcedHighlight} ${transition} motion-reduce:before:transition-none`,
+  item: `cursor-pointer font-sans before:rounded-(--ws-radius-sm) data-disabled:opacity-100 data-disabled:text-text-faint text-text data-highlighted:not-data-disabled:text-text data-highlighted:not-data-disabled:before:bg-raised data-highlighted:not-data-disabled:raised-fill ${forcedHighlight} ${transition} motion-reduce:before:transition-none`,
   itemLeadingIcon: `text-text-secondary group-data-highlighted:not-group-data-disabled:text-text ${forcedIcon} ${transition}`,
   // the chosen option's tick, centered on the option's first line
   itemTrailing: 'h-lh',
@@ -109,7 +109,7 @@ export const selectVariants = {
   variant: {
     ...fieldVariants,
     outline: `${fieldVariants.outline} hover:bg-(--ws-field-bg-rest) disabled:bg-(--ws-field-bg-rest)`,
-    subtle: `${fieldVariants.subtle} hover:bg-raised disabled:bg-transparent`,
+    subtle: `${fieldVariants.subtle} hover:bg-raised disabled:bg-transparent disabled:no-fill`,
   },
   position: {
     popper: { content: listMotion },

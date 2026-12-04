@@ -26,16 +26,17 @@ const toggle =
 
 /** Under the pointer, and pressed by it: raised, in the text color, edged in the secondary one. */
 const hover =
-  'hover:bg-raised hover:border-text-secondary hover:text-text active:bg-raised active:border-text-secondary active:text-text'
+  'hover:bg-raised hover:raised-fill hover:border-text-secondary hover:text-text active:bg-raised active:raised-fill active:border-text-secondary active:text-text'
 
 /**
  * Pressed: raised, in the text color, with the interactive edge twice as thick, over the
  * pointer's. A disabled toggle is faint, pressed too, and keeps its inset edge, as ws-segmented's.
  */
 const pressed =
-  'aria-pressed:enabled:bg-raised aria-pressed:enabled:border-interactive aria-pressed:enabled:text-text aria-pressed:[box-shadow:inset_0_0_0_var(--ws-border-width-thin)_var(--ws-color-interactive)]'
+  'aria-pressed:enabled:bg-raised aria-pressed:enabled:raised-fill aria-pressed:enabled:border-interactive aria-pressed:enabled:text-text aria-pressed:[box-shadow:inset_0_0_0_var(--ws-border-width-thin)_var(--ws-color-interactive)]'
 
-const disabled = 'disabled:bg-transparent disabled:border-text-faint disabled:text-text-faint'
+const disabled =
+  'disabled:bg-transparent disabled:no-fill disabled:border-text-faint disabled:text-text-faint'
 
 /**
  * In forced colors the pressed toggle takes the selection's colors, kept as they are, its icon

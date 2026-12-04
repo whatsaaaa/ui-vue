@@ -17,9 +17,9 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, solid } from './shared.t
  * holds the edge, as .ws-tag--outline draws it. Its icons are the system's icon size at every
  * size: a tag does not grow its icon as a control does.
  *
- * The neutral tag's tint is the raised color, the fill of the subtle and soft panels: on such a
- * panel it has a thin edge in the border color, drawn inside it, so that it keeps its shape and its
- * size. A tag of another color keeps its tint there, which is its shape.
+ * The neutral tag's tint is the raised color, the fill of many a panel and control: on a fill of
+ * that color it has a thin edge in the border color, drawn inside it, so that it keeps its shape
+ * and its size (see shared.ts). A tag of another color keeps its tint there, which is its shape.
  *
  * In forced colors a tag with a fill in a chosen row of a table is in the page's colors,
  * CanvasText on Canvas, named here: the browser paints the fill in Canvas, but Firefox leaves the
@@ -62,6 +62,20 @@ const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
  */
 const raisedEdge =
   'not-forced-colors:outline-(length:--raised-edge-width) not-forced-colors:outline-solid not-forced-colors:outline-border not-forced-colors:-outline-offset-(--raised-edge-width)'
+
+/**
+ * What the tag's fill is, for an avatar in it: the neutral tint is the raised color, every other
+ * tint and fill another. Said on the avatar's slot, not on the tag, whose own edge reads what is
+ * behind the tag (see shared.ts). The outlined tag has no fill.
+ */
+const avatarFill: ByColor = {
+  primary: 'other-fill',
+  success: 'other-fill',
+  info: 'other-fill',
+  warning: 'other-fill',
+  error: 'other-fill',
+  neutral: 'raised-fill',
+}
 
 /** The edge of a subtle badge, over its tint. */
 const subtleRing: ByColor = {
@@ -110,6 +124,9 @@ export default {
     ...byColor(subtleRing, { variant: 'subtle' }),
     // on the raised color, the neutral tag's fill, it has an edge
     { color: 'neutral', variant: ['soft', 'subtle'], class: raisedEdge },
+    // and an avatar in it, on its fill, has one on the neutral tag's
+    ...byColor(avatarFill, { variant: ['soft', 'subtle'] }, 'leadingAvatar'),
+    { variant: 'solid', class: { leadingAvatar: 'other-fill' } },
     // in forced colors a tag with a fill in a chosen row is in the page's colors
     {
       variant: ['solid', 'soft', 'subtle'],

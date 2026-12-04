@@ -134,6 +134,12 @@ const borderWidthGroups = {
 }
 
 /**
+ * What a fill says of its color, for the edge of the parts on it: raised-fill, other-fill and
+ * no-fill set the same property, so the last of them is the one, as with a color. See shared.ts.
+ */
+const fillGroups = { 'raised-edge': ['raised-fill', 'other-fill', 'no-fill'] }
+
+/**
  * The module options: the theme's colors, without secondary. Nuxt UI's transitions stay on:
  * the component themes take them off for a reader who asks for less motion. Turned off here,
  * Nuxt UI's generated theme types would no longer take a variant's classes slot by slot.
@@ -151,7 +157,7 @@ export const ui = {
     twMergeConfig: {
       extend: {
         theme: { text: textStyles, spacing: sizes, ease: ['standard'] },
-        classGroups: borderWidthGroups,
+        classGroups: { ...borderWidthGroups, ...fillGroups },
       },
     },
   },

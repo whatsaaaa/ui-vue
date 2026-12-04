@@ -16,7 +16,7 @@ import { fadeIn, fadeOut, overlayPanel } from './shared.ts'
  */
 
 /** A window's surface. */
-export const windowSurface = 'bg-(--ws-overlay-bg-rest)'
+export const windowSurface = 'bg-(--ws-overlay-bg-rest) other-fill'
 
 /**
  * The color of a window's edge, with Nuxt UI's ring and shadow taken off: each window gives the

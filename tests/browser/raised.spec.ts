@@ -1,43 +1,56 @@
-import { expect, test, type Locator } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { open, playground } from './pages.ts'
 
 /*
  * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar without an
- * image, and of the subtle and soft panels. On such a panel the two would lose their shape, so
- * there they have a thin edge, inside their size. The gallery's bg-raised section has an example
- * of each panel drawn on the raised color, holding the two and an avatar with an image, and
- * examples off it: each example says which it is by data-raised.
+ * image, and of many a panel and control. On a fill of that color the two would lose their shape,
+ * so there, and only there, they have a thin edge, inside their size. The gallery's bg-raised
+ * section has an example of each fill of the raised color, holding the two and an avatar with an
+ * image, and examples of other fills inside a raised panel: each example says which it is by
+ * data-raised, or, where it changes with the state, by the state of the tab or the timeline's step
+ * the part is in.
  */
 
 /** A part of an example: a tag, an avatar without an image or one with an image. */
 interface Part {
-  kind: 'tag' | 'initials' | 'image'
-  /** Where it is: the example's caption and, for one the component draws, its slot. */
+  kind: 'tag' | 'avatar' | 'image'
+  /** Where it is: the example's row and caption and, for one the component draws, its slot. */
   where: string
-  /** Its fill, and the first fill behind it. */
+  /** Whether it lies on the raised color, as its example says. */
+  raised: boolean
+  /** Its fill, and the fill drawn under its middle. */
   fill: string
   behind: string
   /** The edge it shows against what it lies on, a border or an outline inside it, or none. */
   edge: string | null
-  /** Its outline and its border, as computed, for what forced colors draw. */
+  /** Its outline, as computed, for what forced colors draw. */
   outline: string
-  border: string
   width: number
   height: number
   /** Whether it is one of the parts the gallery puts in each example, not the component's own. */
   given: boolean
 }
 
-/** The parts of every example on the raised color, or off it. */
-function partsOf(examples: Locator): Promise<Part[]> {
-  return examples.evaluateAll((figures) => {
+/** The parts of every example of the bg-raised section. */
+function partsOf(page: Page): Promise<Part[]> {
+  return page.locator('#raised figure[data-raised]').evaluateAll((figures) => {
     const clear = (color: string) =>
       color === 'transparent' || /^rgba\((?:[^,]+,){3}\s*0\)$|\/\s*0\)$/.test(color)
+    // The fill drawn under the part's middle: the first of the elements there, under the part,
+    // with a fill, or with one drawn before it, as a menu item and a pill's tab draw theirs. Its
+    // ancestors would miss a field's, which the avatar lies over beside it.
     const behindOf = (part: Element) => {
-      let behind = 'rgba(0, 0, 0, 0)'
-      for (let under = part.parentElement; under && clear(behind); under = under.parentElement)
-        behind = getComputedStyle(under).backgroundColor
-      return behind
+      const box = part.getBoundingClientRect()
+      const stack = document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      for (const under of stack) {
+        if (under === part || part.contains(under)) continue
+        const fill = getComputedStyle(under).backgroundColor
+        if (!clear(fill)) return fill
+        const before = getComputedStyle(under, '::before')
+        if (before.content !== 'none' && !clear(before.backgroundColor))
+          return before.backgroundColor
+      }
+      return getComputedStyle(document.body).backgroundColor
     }
     const edgeOf = (part: Element, behind: string) => {
       const style = getComputedStyle(part)
@@ -62,35 +75,50 @@ function partsOf(examples: Locator): Promise<Part[]> {
         return `outline ${style.outlineWidth} ${style.outlineColor}`
       return null
     }
+    // Whether the part lies on the raised color: as its example says, or, for a pill's tabs, on
+    // the current one, and for a timeline, on a step not done or under way, which are in its color
+    const raisedOf = (part: Element) => {
+      const mark = part.closest<HTMLElement>('[data-raised]')!.dataset.raised
+      if (mark !== 'state') return mark === 'on'
+      const tab = part.closest('[role=tab]')
+      if (tab) return tab.getAttribute('data-state') === 'active'
+      return !part.closest('[data-state=completed], [data-state=active]')
+    }
+    // An avatar is a circle around its initials, its icon or its image, or a part a component
+    // names as its avatar, as a file upload's tile
+    const circle = (element: Element) =>
+      parseFloat(getComputedStyle(element).borderRadius) > 999 ||
+      /avatar$/i.test((element as HTMLElement).dataset.slot ?? '')
     return figures.flatMap((figure) => {
-      // the row's label, the component, and the example's caption
-      const caption = `${figure.parentElement!.previousElementSibling!.textContent!.trim()}, ${figure.querySelector('figcaption')!.textContent!.trim()}`
+      const where = `${figure.parentElement!.previousElementSibling!.textContent!.trim()}, ${figure.querySelector('figcaption')!.textContent!.trim()}`
       const tags = [...figure.querySelectorAll('[data-slot=label]')]
         .filter((label) => label.textContent!.trim() === 'Draft')
         .map((label) => ({ kind: 'tag' as const, element: label.parentElement! }))
-      const initials = [...figure.querySelectorAll('[data-slot=fallback]')].map((fallback) => ({
-        kind: 'initials' as const,
-        element: fallback.parentElement!,
-      }))
+      const avatars = [...figure.querySelectorAll('[data-slot=fallback], [data-slot=icon]')]
+        .map((inside) => inside.parentElement!)
+        .filter(circle)
+        .map((element) => ({ kind: 'avatar' as const, element }))
       const images = [...figure.querySelectorAll('img')]
-        .filter((image) => image.closest('[data-testid=neutral-parts]'))
-        .map((image) => ({ kind: 'image' as const, element: image.parentElement! }))
+        .map((image) => image.parentElement!)
+        .filter(circle)
+        .map((element) => ({ kind: 'image' as const, element }))
       // the pricing table draws its plans twice, as a table and as a list, and shows one
-      const shown = [...tags, ...initials, ...images].filter(({ element }) =>
+      const shown = [...tags, ...avatars, ...images].filter(({ element }) =>
         element.checkVisibility(),
       )
       return shown.map(({ kind, element }) => {
+        element.scrollIntoView({ block: 'center' })
         const style = getComputedStyle(element)
         const behind = behindOf(element)
         const slot = (element as HTMLElement).dataset.slot
         return {
           kind,
-          where: slot && slot !== 'base' && slot !== 'root' ? `${caption}, ${slot}` : caption,
+          where: slot && slot !== 'base' && slot !== 'root' ? `${where}, ${slot}` : where,
+          raised: raisedOf(element),
           fill: style.backgroundColor,
           behind,
           edge: edgeOf(element, behind),
           outline: `${style.outlineWidth} ${style.outlineStyle}`,
-          border: style.borderTopWidth,
           width: element.getBoundingClientRect().width,
           height: element.getBoundingClientRect().height,
           given: !!element.closest('[data-testid=neutral-parts]'),
@@ -108,52 +136,85 @@ function sizesOf(parts: Part[]) {
   return sizes
 }
 
+/** A part of the list for a finding: where it is and what it shows. */
+const named = ({ kind, where, fill, behind, edge }: Part) =>
+  `${kind} in ${where}: ${fill} on ${behind}, edge ${edge}`
+
+/** The examples, by where they are, so that a missing one fails by its name. */
+const whereOf = (parts: Part[]) => [...new Set(parts.map((part) => part.where))].sort()
+
 for (const colorScheme of ['dark', 'light'] as const) {
   test.describe(`on a ${colorScheme} system`, () => {
     test.use({ colorScheme })
 
-    test('a neutral tag and an avatar without an image have an edge on the raised color, and keep their colors and their size', async ({
+    test('a neutral tag and an avatar without an image have an edge exactly where they lie on the raised color, and keep their colors and their size', async ({
       page,
     }, testInfo) => {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
       await open(page)
-      const on = await partsOf(page.locator('#raised figure[data-raised=on]'))
-      const off = await partsOf(page.locator('#raised figure[data-raised=off]'))
+      const parts = await partsOf(page)
+      const on = parts.filter((part) => part.raised)
+      const off = parts.filter((part) => !part.raised)
 
-      // every panel on the raised color is in the examples, with the parts it draws itself
-      const where = new Set(on.map((part) => part.where.split(',')[0]))
-      expect([...where].sort()).toEqual([
-        'alert',
-        'banner',
-        'blog post',
-        'call to action',
-        'card',
-        'empty state',
-        'page card',
-        'pricing plan',
-        'pricing table',
-      ])
-      for (const kind of ['tag', 'initials', 'image'])
-        expect(
-          on.filter((part) => part.kind === kind),
-          kind,
-        ).not.toHaveLength(0)
-
-      // on the raised color, the tag and the initials lie on their own fill, with an edge
-      const shapeless = on.filter(
-        (part) => part.kind !== 'image' && (part.fill !== part.behind || part.edge === null),
+      // every fill of the raised color is in the examples, with the parts it draws itself, and
+      // every fill of another color inside a raised panel the review named
+      expect(whereOf(on.filter((part) => part.kind !== 'image'))).toEqual(
+        expect.arrayContaining([
+          'alert, neutral, soft, an avatar of its own, avatar',
+          'banner, neutral',
+          'blog post, soft, its badge and its author, avatar',
+          'blog post, soft, its badge and its author, badge',
+          'call to action, soft',
+          'card, a ghost page card on a soft card',
+          'card, a naked empty state on a soft card, its avatar, avatar',
+          'card, an outlined button at rest on a soft card, leadingAvatar',
+          'card, soft',
+          'control, a neutral soft button, leadingAvatar',
+          'control, a neutral subtle button, leadingAvatar',
+          "control, a neutral tag's avatar, leadingAvatar",
+          'control, a subtle input, leadingAvatar',
+          'control, a subtle select menu, itemLeadingAvatar',
+          'control, pill tabs, the current one, leadingAvatar',
+          'empty state, soft',
+          'page card, soft',
+          'pricing plan, soft, a neutral badge of its own',
+          'pricing plan, soft, a neutral badge of its own, badge',
+          "pricing table, a highlighted plan's column, its neutral badge, tierBadge",
+          'timeline, on a soft card, the steps done and under way in its color, indicator',
+        ]),
       )
-      expect(shapeless).toEqual([])
+      expect(whereOf(off.filter((part) => part.kind !== 'image'))).toEqual(
+        expect.arrayContaining([
+          'control, pill tabs, the current one, leadingAvatar',
+          'off the raised color, a file upload on a soft card, a file of text in it, fileLeadingAvatar',
+          'off the raised color, a soft page card with a spotlight',
+          'off the raised color, a solid button on a soft card, leadingAvatar',
+          'off the raised color, an outlined card',
+          'off the raised color, an outlined card on a soft card',
+          'off the raised color, an outlined input on a soft card, leadingAvatar',
+          'off the raised color, an outlined select menu on a soft card, itemLeadingAvatar',
+          'timeline, on a soft card, the steps done and under way in its color, indicator',
+        ]),
+      )
+
+      // on the raised color, the tag and the avatar lie on their own fill, with an edge
+      expect
+        .soft(
+          on
+            .filter((part) => part.kind !== 'image' && (part.fill !== part.behind || !part.edge))
+            .map(named),
+        )
+        .toEqual([])
       // an avatar with an image keeps none
-      expect(on.filter((part) => part.kind === 'image' && part.edge !== null)).toEqual([])
-      // off the raised color, nothing has one
-      expect(off.filter((part) => part.edge !== null)).toEqual([])
+      expect.soft(on.filter((part) => part.kind === 'image' && part.edge).map(named)).toEqual([])
+      // on any other fill, nothing has one, even inside a raised panel
+      expect.soft(off.filter((part) => part.edge).map(named)).toEqual([])
 
       // the same parts have the same fill and size on the raised color and off it
       expect(sizesOf(on)).toEqual(sizesOf(off))
-      for (const kind of ['tag', 'initials'] as const) {
-        const fills = (parts: Part[]) => [
-          ...new Set(parts.filter((part) => part.given && part.kind === kind).map((p) => p.fill)),
+      for (const kind of ['tag', 'avatar'] as const) {
+        const fills = (list: Part[]) => [
+          ...new Set(list.filter((part) => part.given && part.kind === kind).map((p) => p.fill)),
         ]
         expect(fills(on), kind).toEqual(fills(off))
       }
@@ -165,17 +226,18 @@ for (const colorScheme of ['dark', 'light'] as const) {
       test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
       await page.emulateMedia({ forcedColors: 'active' })
       await open(page)
-      const on = await partsOf(page.locator('#raised figure[data-raised=on]'))
-      const off = await partsOf(page.locator('#raised figure[data-raised=off]'))
+      const parts = await partsOf(page)
       // every tag is outlined by its border in forced colors, and no outline doubles it
-      for (const part of [...on, ...off].filter((part) => part.kind === 'tag')) {
+      for (const part of parts.filter((part) => part.kind === 'tag')) {
         expect(part.edge, part.where).toMatch(/^border 1px/)
         expect(part.outline, part.where).toMatch(/^0px|none$/)
       }
-      // the avatar's edge stays where its fill is gone, on the raised panels
-      for (const part of on.filter((part) => part.kind === 'initials'))
+      // the avatar's edge stays where its fill is gone, on the raised fills
+      for (const part of parts.filter((part) => part.raised && part.kind === 'avatar'))
         expect(part.edge, part.where).toMatch(/^border 1px/)
-      expect(sizesOf(on)).toEqual(sizesOf(off))
+      expect(sizesOf(parts.filter((part) => part.raised))).toEqual(
+        sizesOf(parts.filter((part) => !part.raised)),
+      )
     })
   })
 }

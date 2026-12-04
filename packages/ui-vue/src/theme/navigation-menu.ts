@@ -127,7 +127,7 @@ export default {
       false: {
         link: 'text-text-secondary',
         linkLeadingIcon: 'text-text-secondary',
-        childLink: `text-(--ws-menu-item-text-rest) hover:text-(--ws-menu-item-text-rest) hover:before:bg-(--ws-menu-item-bg-hover) transition-none before:transition-none`,
+        childLink: `text-(--ws-menu-item-text-rest) hover:text-(--ws-menu-item-text-rest) hover:before:bg-(--ws-menu-item-bg-hover) hover:raised-fill transition-none before:transition-none`,
         childLinkIcon: 'text-(--ws-menu-item-icon-rest) transition-none',
       },
     },
@@ -159,15 +159,21 @@ export default {
     {
       variant: 'pill',
       disabled: false,
-      class: { link: 'hover:before:bg-(--ws-menu-item-bg-hover)' },
+      class: { link: 'hover:before:bg-(--ws-menu-item-bg-hover) hover:raised-fill' },
     },
     {
       variant: 'pill',
       disabled: false,
       orientation: 'horizontal',
-      class: { link: 'data-[state=open]:before:bg-(--ws-menu-item-bg-hover)' },
+      class: {
+        link: 'data-[state=open]:before:bg-(--ws-menu-item-bg-hover) data-[state=open]:raised-fill',
+      },
     },
-    { variant: 'pill', active: true, class: { link: 'before:bg-(--ws-menu-item-bg-hover)' } },
+    {
+      variant: 'pill',
+      active: true,
+      class: { link: 'before:bg-(--ws-menu-item-bg-hover) raised-fill' },
+    },
     // where you are: the label in the color's text color, over the bar of the highlight's color
     ...colors.flatMap((color) => [
       { color, active: true, class: { link: currentText[color] } },

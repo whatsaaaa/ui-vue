@@ -70,7 +70,7 @@ const buttons = (['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => ({
 
 export default {
   slots: {
-    base: `bg-(--ws-field-bg-rest) border-(length:--ws-control-border-width-rest) border-solid border-(--ws-field-border-rest) rounded-(--ws-control-radius) ${forcedControlEdge} ${transition}`,
+    base: `bg-(--ws-field-bg-rest) other-fill border-(length:--ws-control-border-width-rest) border-solid border-(--ws-field-border-rest) rounded-(--ws-control-radius) ${forcedControlEdge} ${transition}`,
     icon: `text-(--ws-field-icon-rest) ${forcedIcon}`,
     avatar: 'bg-raised',
     label: 'mt-(--ws-space-8) font-mono font-normal text-label text-(--ws-field-label-text-rest)',
