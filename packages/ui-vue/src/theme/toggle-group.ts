@@ -22,7 +22,7 @@
  * change at once, as the segmented control's do, where a button's fade.
  */
 const toggle =
-  'font-mono font-normal px-(--toggle-padding-inline) text-(length:--toggle-font-size) leading-(--toggle-line-height) bg-transparent border-field-border text-text-secondary transition-none'
+  'font-mono font-normal px-(--toggle-padding-inline) text-(length:--toggle-font-size) leading-(--toggle-line-height) bg-transparent no-fill border-field-border text-text-secondary transition-none'
 
 /** Under the pointer, and pressed by it: raised, in the text color, edged in the secondary one. */
 const hover =

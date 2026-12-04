@@ -33,6 +33,11 @@ const sections = [
 
 const speaker = { alt: 'Ana Marković' }
 
+const toggles = [
+  { value: 'ana', label: 'Ana', avatar: speaker },
+  { value: 'milan', label: 'Milan', avatar: { alt: 'Milan Petrović' } },
+]
+
 const tabs = [
   { label: 'Ana', avatar: speaker },
   { label: 'Milan', avatar: { alt: 'Milan Petrović' } },
@@ -90,6 +95,11 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
             aria-label="Labels"
             class="w-full"
           />
+        </UCard>
+      </GalleryItem>
+      <GalleryItem caption="a solid toggle group at rest on a soft card" data-raised="on">
+        <UCard variant="soft" class="w-72">
+          <UToggleGroup color="neutral" variant="solid" :items="toggles" aria-label="Speakers" />
         </UCard>
       </GalleryItem>
       <GalleryItem caption="a ghost page card on a soft card" data-raised="on">
@@ -270,6 +280,9 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
       </GalleryItem>
       <GalleryItem caption="a ghost input at rest" data-raised="off">
         <UInput variant="ghost" :avatar="speaker" model-value="Ana Marković" class="w-56" />
+      </GalleryItem>
+      <GalleryItem caption="a soft toggle group at rest" data-raised="off">
+        <UToggleGroup color="neutral" variant="soft" :items="toggles" aria-label="Speakers" />
       </GalleryItem>
       <GalleryItem caption="a ghost tag field at rest" data-raised="off">
         <UInputTags variant="ghost" :model-value="['Draft']" aria-label="Labels" class="w-56" />
