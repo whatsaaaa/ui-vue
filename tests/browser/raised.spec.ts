@@ -203,6 +203,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         expect.arrayContaining([
           'control, pill tabs, the current one, leadingAvatar',
           'off the raised color, a file upload on a soft card, a file of text in it, fileLeadingAvatar',
+          'off the raised color, a ghost input at rest, leadingAvatar',
           'off the raised color, a soft page card with a spotlight',
           'off the raised color, a solid button on a soft card, leadingAvatar',
           'off the raised color, an outlined card',
@@ -297,6 +298,44 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await expect
         .poll(edges)
         .toEqual(['pinned left: 0px', 'pinned false: 0px', 'pinned right: 0px'])
+    })
+
+    test("an avatar in a ghost field has the edge exactly while the field's own fill is raised: with the pointer on the field or the focus in it, not with the pointer on the avatar alone", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The examples are in the gallery')
+      await open(page)
+      // The avatar lies over the field's input, beside its value, and takes the pointer itself:
+      // the input, which has the fill, is then not under the pointer
+      const field = page.locator('#raised figure', {
+        has: page.locator('figcaption', { hasText: /^a ghost input at rest$/ }),
+      })
+      const input = field.locator('input')
+      const avatar = field.locator('[data-slot=leadingAvatar]')
+      await field.scrollIntoViewIfNeeded()
+      const state = () =>
+        avatar.evaluate((avatar) => {
+          const fill = getComputedStyle(
+            avatar.closest('[data-slot=root]')!.querySelector('[data-slot=base]')!,
+          ).backgroundColor
+          const own = getComputedStyle(avatar).backgroundColor
+          return `${fill === own ? 'on its own fill' : `on ${fill}`}, edge ${getComputedStyle(avatar).borderTopWidth}`
+        })
+      const clear = 'on rgba(0, 0, 0, 0), edge 0px'
+      const raised = 'on its own fill, edge 1px'
+
+      await expect.poll(state).toBe(clear)
+
+      await avatar.hover()
+      await expect.poll(state).toBe(clear)
+
+      const { width, height } = (await input.boundingBox())!
+      await input.hover({ position: { x: width - 8, y: height / 2 } })
+      await expect.poll(state).toBe(raised)
+
+      await input.focus()
+      await page.mouse.move(0, 0)
+      await expect.poll(state).toBe(raised)
     })
   })
 }

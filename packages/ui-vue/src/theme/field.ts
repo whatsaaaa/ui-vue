@@ -117,15 +117,19 @@ export const fieldVariants = {
 /**
  * The same said on the field's root, for a field whose avatar or icon sits beside the part with
  * the fill, not in it: a text field, a text area and an input menu draw their value in an input,
- * and what leads it after it, over it.
+ * and what leads it after it, over it. What leads and follows it can take the pointer and the
+ * focus without the input, so the root reads the input's own state, as its fill does: under the
+ * pointer where there is one, with the focus, disabled.
  */
 export const fieldRootFills = [
   { variant: 'outline', class: { root: 'other-fill' } },
-  { variant: 'soft', class: { root: 'raised-fill has-disabled:no-fill' } },
+  { variant: 'soft', class: { root: 'raised-fill has-[>[data-slot=base]:disabled]:no-fill' } },
   { variant: 'subtle', class: { root: 'raised-fill' } },
   {
     variant: 'ghost',
-    class: { root: 'hover:raised-fill has-focus:raised-fill has-disabled:no-fill' },
+    class: {
+      root: '[@media(hover:hover)]:has-[>[data-slot=base]:hover:enabled]:raised-fill has-[>[data-slot=base]:focus]:raised-fill',
+    },
   },
 ]
 

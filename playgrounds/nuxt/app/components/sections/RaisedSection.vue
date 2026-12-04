@@ -251,6 +251,9 @@ const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/
           <UInput :avatar="speaker" model-value="Ana Marković" class="w-full" />
         </UCard>
       </GalleryItem>
+      <GalleryItem caption="a ghost input at rest" data-raised="off">
+        <UInput variant="ghost" :avatar="speaker" model-value="Ana Marković" class="w-56" />
+      </GalleryItem>
       <GalleryItem caption="an outlined select menu on a soft card" data-raised="off">
         <UCard variant="soft" class="w-72">
           <USelectMenu
