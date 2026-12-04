@@ -49,8 +49,15 @@ const steps = [
   { title: 'Attended', icon: 'i-lucide-ticket' },
 ]
 
-/** A file that is not an image, which the file upload draws as an icon in an avatar. */
-const program = [new File(['Talks and workshops'], 'program.txt', { type: 'text/plain' })]
+/**
+ * A file that is not an image, which the file upload draws as an icon in an avatar. The page makes
+ * it once it runs, as the file upload's section does: the file upload shows a file from a URL of
+ * the browser's own, which a file made in the server's render would not have.
+ */
+const program = shallowRef<File[]>([])
+onMounted(() => {
+  program.value = [new File(['Talks and workshops'], 'program.txt', { type: 'text/plain' })]
+})
 </script>
 
 <template>
