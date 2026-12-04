@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { expect, test, type Locator } from '@playwright/test'
 import { createTV } from 'tailwind-variants'
 import { ui } from '../../packages/ui-vue/src/index.ts'
-import { open, playground } from './pages.ts'
+import { open } from './pages.ts'
 
 /*
  * What a control draws of the props a UFormField gives it, where its spec has no error and no
@@ -48,10 +48,7 @@ function drawn(root: Locator) {
 // colors read at once, not on their way
 test.use({ reducedMotion: 'reduce' })
 
-test('a switch draws no required mark, and no error in a form field with one', async ({
-  page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The switches are in the gallery')
+test('a switch draws no required mark, and no error in a form field with one', async ({ page }) => {
   await open(page)
   // off and on, and disabled, at md
   const switches = await page

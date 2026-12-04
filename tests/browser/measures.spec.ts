@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { open, playground, resolveColor } from './pages.ts'
+import { open, resolveColor } from './pages.ts'
 
 /** The length a CSS value resolves to, in pixels. */
 function resolveLength(page: Page, value: string) {
@@ -88,8 +88,7 @@ function layoutOf(field: Locator) {
 
 test("a field's icons start where a field's value does, the control's gap from its own value", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The fields are in the gallery')
+}) => {
   await open(page)
   for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
     const gap = await resolveLength(page, `var(--ws-control-gap-${size})`)
@@ -129,8 +128,7 @@ test("a field's icons start where a field's value does, the control's gap from i
 
 test("a field's value and its icons stay where they are when its edge widens in an error", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The fields are in the gallery')
+}) => {
   await open(page)
   const edges = [
     await resolveLength(page, 'var(--ws-control-border-width-rest)'),
@@ -162,8 +160,7 @@ test("a field's value and its icons stay where they are when its edge widens in 
 
 test("a bare field's icon starts where its value would, the control's gap from its value", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The select menus are in the gallery')
+}) => {
   // a list that does not grow as it opens, to measure in
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -221,8 +218,7 @@ function separatorsOf(field: Locator) {
 
 test("a date's and a time's separators have the same room on each side, one figure or two", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The fields are in the gallery')
+}) => {
   await open(page)
   // the room of the tint around a value, which a literal follows straight after; the dash of a
   // range has its own margin of the same room on each side, beyond the tint
@@ -262,8 +258,7 @@ test("a date's and a time's separators have the same room on each side, one figu
 
 test("a date's and a time's focus tint has the same room on each side of a value, one figure or two", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The fields are in the gallery')
+}) => {
   // a tint that is drawn at once as the focus comes, not faded in
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
@@ -300,8 +295,7 @@ test("a date's and a time's focus tint has the same room on each side of a value
 
 test("a field's and a button's corners follow the tier's control radius as it changes", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The fields are in the gallery')
+}) => {
   await open(page)
   // a radius no token has, on the page's tier
   await page.evaluate(() =>
@@ -318,8 +312,7 @@ test("a field's and a button's corners follow the tier's control radius as it ch
 
 test("a badge takes the tag's colors, room and radius from the tier as it changes", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The badges are in the gallery')
+}) => {
   await open(page)
   // values no token has, on the page's tier
   const tier = {
@@ -351,8 +344,7 @@ test("a badge takes the tag's colors, room and radius from the tier as it change
 
 test("a progress bar's track and fill are the range's track at each size, 2xs as xs and 2xl as xl, along the line and up the page, as the tier changes", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The progress bars are in the gallery')
+}) => {
   await open(page)
   // Nuxt UI's seven, each as the system size it draws as
   const sizes = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const
@@ -405,8 +397,7 @@ test("a progress bar's track and fill are the range's track at each size, 2xs as
 
 test("a checkbox's tick is drawn at the system's icon size, and at four fifths of each box", async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The checkboxes are in the gallery')
+}) => {
   await open(page)
   const icon = await resolveLength(page, 'var(--ws-size-icon)')
   const check = await resolveLength(page, 'var(--ws-size-check)')
@@ -428,8 +419,7 @@ test("a checkbox's tick is drawn at the system's icon size, and at four fifths o
 
 test('a card without its control centers its label in the card: the hidden control takes no room', async ({
   page,
-}, testInfo) => {
-  test.skip(playground(testInfo) !== 'nuxt', 'The cards are in the gallery')
+}) => {
   await open(page)
   // the cards of the radio group without the circle, each label's block from the card's padding
   const cards = page
@@ -497,11 +487,7 @@ for (const forcedColors of ['none', 'active'] as const) {
 
     test("a card's and an empty state's variants take the same room for their edge, drawn or not, so their content stays in place and the empty states are one height; a soft card takes none across, so its lines reach its sides", async ({
       page,
-    }, testInfo) => {
-      test.skip(
-        playground(testInfo) !== 'nuxt',
-        'The cards and the empty states are in the gallery',
-      )
+    }) => {
       await open(page)
       for (const [kind, panels] of [
         ['card', page.locator('#card .grid > *')],
@@ -547,8 +533,7 @@ for (const forcedColors of ['none', 'active'] as const) {
 
     test('where two controls of a field group meet, their edges lie over each other as one line, at every size', async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The field groups are in the gallery')
+    }) => {
       await open(page)
       const found = await seams(page)
       // the rows of states and controls, the five sizes and the two columns
@@ -567,10 +552,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
   test.describe(`on a ${colorScheme} system`, () => {
     test.use({ colorScheme })
 
-    test("a select's placeholder is the secondary text, at 4.5:1 or more", async ({
-      page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The selects are in the gallery')
+    test("a select's placeholder is the secondary text, at 4.5:1 or more", async ({ page }) => {
       await open(page)
       const placeholders = page.locator('#select [data-slot="placeholder"]')
       // a select and a select menu
@@ -585,8 +567,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
     // a tag is a shape: on what it lies on, it shows by a fill of another color or by an edge
     test("a blog post's badge and its authors' pictures stand apart from what they lie on, in every variant, and keep the color and the size they are given", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The blog posts are in the gallery')
+    }) => {
       await open(page)
       const { unseen, pictures, badges, widths } = await page
         .locator('#blog-post')
@@ -652,8 +633,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 
     test("a pagination's current page marks where you are on the secondary button, or is the button an app names by its active color and variant, its number at 4.5:1 or more", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The paginations are in the gallery')
+    }) => {
       await open(page)
       const currentOf = (id: string) => page.getByTestId(id).locator('[aria-current=page]')
       // the theme's: the secondary button, its edge in brand and twice as wide, its number in
@@ -695,8 +675,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The marks are in the gallery')
+    }) => {
       await open(page)
       const red = await resolveColor(page, 'var(--ws-field-required-text-rest)')
       for (const section of ['#input', '#select', '#checkbox', '#radio-group']) {

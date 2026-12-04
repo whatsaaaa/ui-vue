@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { expectDrawn, open, playground } from './pages.ts'
+import { expectDrawn, open } from './pages.ts'
 
 /*
  * A table with pinned columns: a pinned cell is filled, to hide what scrolls under it, and lies
@@ -237,8 +237,7 @@ for (const { name, use } of systems) {
 
     test("a row's focus ring shows over its pinned cells, as the columns scroll under them", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+    }) => {
       await open(page)
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
@@ -277,8 +276,7 @@ for (const { name, use } of systems) {
 
     test("a row that is a stop itself is ringed over its pinned cells, the ends in its lines' color", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+    }) => {
       await open(page)
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
@@ -310,8 +308,7 @@ for (const { name, use } of systems) {
 
     test("a pinned cell between a ringed row's first and last shows the ring's lines, and draws no end of it", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+    }) => {
       await open(page)
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()
@@ -342,8 +339,7 @@ for (const { name, use } of systems) {
 
     test("a pinned cell hides what scrolls under it, in its row's fill, at rest and once chosen", async ({
       page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The tables are in the gallery')
+    }) => {
       await open(page)
       const table = page.getByTestId('table-pinned')
       await table.scrollIntoViewIfNeeded()

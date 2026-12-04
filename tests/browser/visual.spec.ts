@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { open, playground } from './pages.ts'
+import { open } from './pages.ts'
 
 /**
  * Every section of every page of the gallery against its stored screenshot, in both themes at
@@ -28,10 +28,6 @@ const DESKTOP = { width: 1440, height: 900 }
  * run. Out of the months the examples show, so that none marks it.
  */
 const NOW = new Date('2027-01-04T10:00:00Z')
-
-test.beforeEach(() => {
-  test.skip(playground(test.info()) !== 'nuxt', 'The gallery is the Nuxt playground')
-})
 
 test('every tab of the gallery has its screenshots', async ({ page }) => {
   await open(page)

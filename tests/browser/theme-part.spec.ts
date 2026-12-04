@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { colorModeOption, open, playground, resolveColor } from './pages.ts'
+import { colorModeOption, open, resolveColor } from './pages.ts'
 
 /*
  * The gallery's part in the other theme: a dark or light class on it puts what is inside it in
@@ -28,10 +28,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
   test.describe(`on a ${colorScheme} system`, () => {
     test.use({ colorScheme })
 
-    test(`the part is in the ${other} theme, and switches with the page`, async ({
-      page,
-    }, testInfo) => {
-      test.skip(playground(testInfo) !== 'nuxt', 'The gallery has the part')
+    test(`the part is in the ${other} theme, and switches with the page`, async ({ page }) => {
       await open(page)
       expect(await shownPart(page)).toEqual({
         class: other,

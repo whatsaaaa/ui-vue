@@ -8,7 +8,7 @@ import {
   shownOn,
 } from '../../packages/ui-vue/levels.ts'
 import { type Finding, alike, edges, icons, openWithSystemColors, settle } from './forced.ts'
-import { open, playground, reportsOf } from './pages.ts'
+import { open, reportsOf } from './pages.ts'
 
 /*
  * Level 1 of packages/ui-vue/levels.ts, as tests over the gallery and its page of the others, in
@@ -317,10 +317,6 @@ async function closed(page: Page, part: Locator): Promise<void> {
     await expect(part).toHaveCount(0, { timeout: 2_000 })
   }).toPass()
 }
-
-test.beforeEach(() => {
-  test.skip(playground(test.info()) !== 'nuxt', 'The gallery is the Nuxt playground')
-})
 
 test('the page of the others has an example of every component the levels file says it shows, and of no other', async ({
   page,
