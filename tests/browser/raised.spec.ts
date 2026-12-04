@@ -54,7 +54,12 @@ function partsOf(page: Page): Promise<Part[]> {
     }
     // The fill drawn under the part's middle: the first of the elements there, under the part,
     // with a fill, or with one drawn before it, as a menu item and a pill's tab draw theirs. Its
-    // ancestors would miss a field's, which the avatar lies over beside it.
+    // ancestors would miss a field's, which the avatar lies over beside it. The browser lists only
+    // what takes the pointer there, and a fill can let it through, as a page card's spotlight,
+    // which lies over the card under its content: while the fills are read, every element takes it.
+    const reading = document.createElement('style')
+    reading.textContent = '* { pointer-events: auto !important; }'
+    document.head.append(reading)
     const behindOf = (part: Element) => {
       const box = part.getBoundingClientRect()
       const stack = document.elementsFromPoint(box.x + box.width / 2, box.y + box.height / 2)
@@ -105,7 +110,7 @@ function partsOf(page: Page): Promise<Part[]> {
     const circle = (element: Element) =>
       parseFloat(getComputedStyle(element).borderRadius) > 999 ||
       /avatar$/i.test((element as HTMLElement).dataset.slot ?? '')
-    return figures.flatMap((figure) => {
+    const parts = figures.flatMap((figure) => {
       const where = `${figure.parentElement!.previousElementSibling!.textContent!.trim()}, ${figure.querySelector('figcaption')!.textContent!.trim()}`
       const tags = [
         ...figure.querySelectorAll(
@@ -146,6 +151,8 @@ function partsOf(page: Page): Promise<Part[]> {
         }
       })
     })
+    reading.remove()
+    return parts
   })
 }
 
@@ -231,8 +238,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
         .toEqual([])
       // an avatar with an image keeps none
       expect.soft(on.filter((part) => part.kind === 'image' && part.edge).map(named)).toEqual([])
-      // on any other fill, nothing has one, even inside a raised panel
+      // on any other fill, nothing has one, even inside a raised panel, and no part said to be
+      // off the raised color lies on it
       expect.soft(off.filter((part) => part.edge).map(named)).toEqual([])
+      expect.soft(off.filter((part) => part.kind !== 'image' && part.onFill).map(named)).toEqual([])
 
       // the same parts have the same fill and size on the raised color and off it
       expect(sizesOf(on)).toEqual(sizesOf(off))
