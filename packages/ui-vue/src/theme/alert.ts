@@ -1,5 +1,5 @@
 import { closeButton } from './button.ts'
-import { type ByColor, byColor, forcedIcon } from './shared.ts'
+import { type ByColor, byColor, forcedIcon, raised, unraised } from './shared.ts'
 
 /*
  * The alert of the design system's spec, specs/alert.spec.json: the system's callout, ws-callout,
@@ -24,14 +24,18 @@ import { type ByColor, byColor, forcedIcon } from './shared.ts'
  * passes it.
  */
 
-/** The tint, its bar and the text on it: the status group of the tier. */
+/**
+ * The tint, its bar and the text on it: the status group of the tier. The neutral kind's tint is
+ * the raised color, where a neutral tag and an avatar without an image have an edge (see
+ * shared.ts); a status's is not.
+ */
 const tint: ByColor = {
-  primary: 'bg-(--ws-status-neutral-bg-rest) border-(--ws-status-neutral-border-rest) text-text',
-  success: 'bg-(--ws-status-success-bg-rest) border-(--ws-status-success-border-rest) text-text',
-  info: 'bg-(--ws-status-info-bg-rest) border-(--ws-status-info-border-rest) text-text',
-  warning: 'bg-(--ws-status-warning-bg-rest) border-(--ws-status-warning-border-rest) text-text',
-  error: 'bg-(--ws-status-danger-bg-rest) border-(--ws-status-danger-border-rest) text-text',
-  neutral: 'bg-(--ws-status-neutral-bg-rest) border-(--ws-status-neutral-border-rest) text-text',
+  primary: `bg-(--ws-status-neutral-bg-rest) ${raised} border-(--ws-status-neutral-border-rest) text-text`,
+  success: `bg-(--ws-status-success-bg-rest) ${unraised} border-(--ws-status-success-border-rest) text-text`,
+  info: `bg-(--ws-status-info-bg-rest) ${unraised} border-(--ws-status-info-border-rest) text-text`,
+  warning: `bg-(--ws-status-warning-bg-rest) ${unraised} border-(--ws-status-warning-border-rest) text-text`,
+  error: `bg-(--ws-status-danger-bg-rest) ${unraised} border-(--ws-status-danger-border-rest) text-text`,
+  neutral: `bg-(--ws-status-neutral-bg-rest) ${raised} border-(--ws-status-neutral-border-rest) text-text`,
 }
 
 /**
@@ -123,6 +127,7 @@ export default {
     {
       variant: 'solid',
       class: {
+        root: unraised,
         title: 'text-bg',
         description: 'text-bg',
         icon: 'text-bg',

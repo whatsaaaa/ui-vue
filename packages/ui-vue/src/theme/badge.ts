@@ -17,6 +17,10 @@ import { type ByColor, byColor, forcedEdge, forcedIcon, solid } from './shared.t
  * holds the edge, as .ws-tag--outline draws it. Its icons are the system's icon size at every
  * size: a tag does not grow its icon as a control does.
  *
+ * The neutral tag's tint is the raised color, the fill of the subtle and soft panels: on such a
+ * panel it has a thin edge in the border color, drawn inside it, so that it keeps its shape and its
+ * size. A tag of another color keeps its tint there, which is its shape.
+ *
  * In forced colors a tag with a fill in a chosen row of a table is in the page's colors,
  * CanvasText on Canvas, named here: the browser paints the fill in Canvas, but Firefox leaves the
  * text the color it inherits, the row's HighlightText, near Canvas. Everywhere else a tag keeps
@@ -47,8 +51,17 @@ const outline: ByColor = {
   neutral: 'ring-0 bg-transparent border-border text-(--ws-tag-outline-text-rest)',
 }
 
-/** The outlined tag's edge, a border: a blog post on a raised panel gives its badge one too. */
-export const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
+/** The outlined tag's edge, a border. */
+const outlineTagEdge = 'border-(length:--ws-border-width-thin) border-solid'
+
+/**
+ * The neutral tag on the raised color, its own fill: an edge in the border color, of the width a
+ * panel on the raised color sets, none elsewhere (see shared.ts). An outline inside the tag, which
+ * takes no room, so that the tag keeps its size; the subtle tag's ring, where it has one, is drawn
+ * on the same pixels. Not in forced colors, where every tag has its edge, a border.
+ */
+const raisedEdge =
+  'not-forced-colors:outline-(length:--raised-edge-width) not-forced-colors:outline-solid not-forced-colors:outline-border not-forced-colors:-outline-offset-(--raised-edge-width)'
 
 /** The edge of a subtle badge, over its tint. */
 const subtleRing: ByColor = {
@@ -95,6 +108,8 @@ export default {
     ...byColor(tag, { variant: 'soft' }),
     ...byColor(tag, { variant: 'subtle' }),
     ...byColor(subtleRing, { variant: 'subtle' }),
+    // on the raised color, the neutral tag's fill, it has an edge
+    { color: 'neutral', variant: ['soft', 'subtle'], class: raisedEdge },
     // in forced colors a tag with a fill in a chosen row is in the page's colors
     {
       variant: ['solid', 'soft', 'subtle'],

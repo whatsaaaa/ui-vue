@@ -1,4 +1,5 @@
 import { billingCycle, billingPeriod, discount, featureIcon, price } from './pricing-plan.ts'
+import { raised } from './shared.ts'
 
 /*
  * A pricing table: the plans side by side over the features each holds, a table on a wide screen
@@ -9,7 +10,8 @@ import { billingCycle, billingPeriod, discount, featureIcon, price } from './pri
  *
  * A plan at the head of its column is the pricing plan's: its name a minor heading in mono, its
  * price, its billing and its badge the plan's. A highlighted plan's column is on the raised
- * color, in an edge of the border color, and so is its panel in the list. A feature it holds is
+ * color, in an edge of the border color, and so is its panel in the list: there a neutral badge
+ * has an edge, as on every panel of the raised color (see shared.ts). A feature it holds is
  * the plan's tick, in the tip's color, and one it does not a dash in the secondary text.
  */
 
@@ -50,9 +52,9 @@ export default {
     },
     highlight: {
       true: {
-        tier: 'bg-raised border-x-thin border-t-thin border-border',
-        td: 'bg-raised border-x-thin border-border',
-        item: 'bg-raised',
+        tier: `bg-raised ${raised} border-x-thin border-t-thin border-border`,
+        td: `bg-raised ${raised} border-x-thin border-border`,
+        item: `bg-raised ${raised}`,
       },
     },
   },

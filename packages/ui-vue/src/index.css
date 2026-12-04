@@ -43,6 +43,30 @@
   --text-color-primary-600: var(--ws-color-text);
 }
 
+/*
+ * On the raised color, the fill of Nuxt UI's neutral avatar, an avatar without an image has a thin
+ * edge in the border color, so that it keeps its shape. The themes of the panels on the raised
+ * color set the edge's width, which the avatar inherits, and those of the panels on another fill
+ * take it off: see shared.ts. The property is registered so that it has no width where nothing
+ * sets it.
+ *
+ * The edge is a border, which forced colors keep, inside the avatar's size, which it keeps. The
+ * package does not theme the avatar, so the rule is here: the neutral avatar is the one on Nuxt
+ * UI's elevated fill, the raised color, and an avatar draws its image as its child. In the
+ * components layer, so that an app's own classes on an avatar win over it.
+ */
+@property --raised-edge-width {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  .rounded-full.select-none.bg-elevated:not(:has(> [data-slot='image'])) {
+    border: var(--raised-edge-width) solid var(--ws-color-border);
+  }
+}
+
 /* A control that does something when clicked says so with the pointer, as in the sample apps. */
 @layer base {
   button:not(:disabled),

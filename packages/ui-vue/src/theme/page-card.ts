@@ -1,5 +1,5 @@
 import { cardDescription, cardEdge, cardNoEdge, cardPanel, cardSolid, cardTitle } from './card.ts'
-import { type ByColor, byColor, forcedEdge, markIcon, transition } from './shared.ts'
+import { type ByColor, byColor, forcedEdge, markIcon, raised, transition } from './shared.ts'
 
 /*
  * A page card: a block of a landing page, an icon, a title and a sentence on a panel, often a
@@ -15,7 +15,9 @@ import { type ByColor, byColor, forcedEdge, markIcon, transition } from './share
  * page color. The system has no inverted panel, so solid is outside it, as the card has it. The
  * ones that draw no edge have one of the same width in no color, so that every variant is one
  * size. In forced colors the soft and solid ones, whose fill is gone, take an edge in the text
- * color; the ghost and naked ones, which have no panel, keep none.
+ * color; the ghost and naked ones, which have no panel, keep none. On the subtle and soft ones, of
+ * the raised color, a neutral tag and an avatar without an image have an edge, and on the ghost
+ * and naked ones they have what is around them (see shared.ts).
  *
  * A card that is a link keeps its fill under the pointer and underlines its title, as a link's
  * words are, and shows the system's focus ring around it while its link has the focus. A
@@ -79,11 +81,11 @@ export default {
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${cardNoEdge} ${forcedEdge}`,
+        root: `bg-raised ${raised} ${cardNoEdge} ${forcedEdge}`,
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${cardEdge}`,
+        root: `bg-raised ${raised} ${cardEdge}`,
         description: 'text-text-secondary',
       },
       ghost: {

@@ -1,0 +1,5 @@
+---
+'@whatsaaaa/ui-vue': patch
+---
+
+A neutral `UBadge` and a `UAvatar` without an image keep their shape on every panel of the raised color. The raised color is the neutral tag's tint, Nuxt UI's neutral avatar's fill and the fill of the subtle and soft panels, so on such a panel the two had lost their shape: only the blog post gave them an edge. Now, wherever they sit on the raised color, they have a thin edge in the border color, inside their size: on the subtle and soft `UCard`, `UPageCard`, `UPageCTA`, `UEmpty`, `UPricingPlan` and `UBlogPost`, a highlighted plan's column of a `UPricingTable`, and a neutral `UAlert` or `UBanner`, including the badges and avatars these components draw themselves. A part on a panel without a fill of its own, as a ghost page card, takes the edge of the panel it lies on. Their colors and sizes stay as they are, and nothing changes for a tag of another color, an avatar with an image, or either off the raised color. The blog post's badge no longer grows by its edge, and a badge in another color on its raised panels no longer has one. In forced colors every tag keeps its one edge, and the avatar keeps its edge on the raised panels.

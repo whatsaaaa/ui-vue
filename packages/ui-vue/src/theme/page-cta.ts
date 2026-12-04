@@ -1,5 +1,5 @@
 import { cardEdge, cardNoEdge, cardPanel, cardSolid } from './card.ts'
-import { forcedEdge, sectionDescription, sectionTitle } from './shared.ts'
+import { forcedEdge, raised, sectionDescription, sectionTitle } from './shared.ts'
 
 /*
  * A call to action: a block of a landing page with a title, a sentence and buttons, on a panel
@@ -13,6 +13,8 @@ import { forcedEdge, sectionDescription, sectionTitle } from './shared.ts'
  * the card has it. The soft, solid and naked ones, which draw no edge, have one of the same width
  * in no color, so that every variant is one size. In forced colors the soft and solid ones, whose
  * fill is gone, take an edge in the text color; the naked one, which has no panel, keeps none.
+ * On the subtle and soft ones, of the raised color, a neutral tag and an avatar without an image
+ * have an edge (see shared.ts).
  */
 export default {
   slots: {
@@ -32,11 +34,11 @@ export default {
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised ${cardNoEdge} ${forcedEdge}`,
+        root: `bg-raised ${raised} ${cardNoEdge} ${forcedEdge}`,
         description: 'text-text-secondary',
       },
       subtle: {
-        root: `bg-raised ${cardEdge}`,
+        root: `bg-raised ${raised} ${cardEdge}`,
         description: 'text-text-secondary',
       },
       naked: {

@@ -60,6 +60,23 @@ export const panelNoEdge = `border-(length:--ws-border-width-thin) border-transp
 export const noPanelEdge =
   'border-(length:--ws-border-width-thin) border-transparent forced-colors:border-[Canvas]'
 
+/*
+ * The raised color is the fill of the neutral tag and of Nuxt UI's neutral avatar, and of the
+ * subtle and soft panels. On such a panel the tag and an avatar without an image would lose their
+ * shape, so there they have a thin edge in the border color, inside their size: the tag's is
+ * in badge.ts, the avatar's in index.css, as the package does not theme the avatar. A panel says
+ * whether it is on the raised color by --raised-edge-width, the width of that edge, which what it
+ * holds inherits: the thin border's on the raised color, none on another fill. A part without a
+ * fill of its own, as a ghost card, keeps the one around it. index.css registers the property,
+ * with no width where nothing sets it.
+ */
+
+/** A panel on the raised color: the tag and the avatar on it have an edge. */
+export const raised = '[--raised-edge-width:var(--ws-border-width-thin)]'
+
+/** A panel of another fill, which can lie on a raised one: the tag and the avatar have none. */
+export const unraised = '[--raised-edge-width:0px]'
+
 /**
  * A checked control's fill: the selection's colors, gray in a disabled control, kept as they are,
  * so that its mark, painted in the text color, keeps the fill's text color.

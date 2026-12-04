@@ -1,4 +1,4 @@
-import { forcedEdge } from './shared.ts'
+import { forcedEdge, raised, unraised } from './shared.ts'
 
 /*
  * An empty state: what a list or a view shows while it has nothing, a panel with an icon, a
@@ -13,7 +13,9 @@ import { forcedEdge } from './shared.ts'
  * room where a ring did not, and without it they would be shorter than the others and their
  * content a pixel off theirs. In forced colors the solid and soft panels, whose fill is gone, take
  * an edge in the text color, CanvasText. The naked one, which has no panel, keeps none: its border
- * is in the page color, Canvas, where forced colors would paint one in no color.
+ * is in the page color, Canvas, where forced colors would paint one in no color. On the subtle and
+ * soft ones, of the raised color, a neutral tag and an avatar without an image have an edge (see
+ * shared.ts).
  *
  * Its icon is in an avatar on the raised color, on the surface on a raised panel, at the system's
  * icon sizes. While it loads the icon turns, only for a reader who has not asked for less
@@ -69,21 +71,21 @@ export default {
     ),
     variant: {
       solid: {
-        root: `bg-text border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
+        root: `bg-text ${unraised} border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
         title: 'text-bg',
         description: 'text-bg',
       },
       outline: {
-        root: 'bg-surface border-(length:--ws-border-width-thin) border-border ring-0',
+        root: `bg-surface ${unraised} border-(length:--ws-border-width-thin) border-border ring-0`,
         description: 'text-text-secondary',
       },
       soft: {
-        root: `bg-raised border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
+        root: `bg-raised ${raised} border-(length:--ws-border-width-thin) border-transparent ${forcedEdge}`,
         avatar: 'bg-surface',
         description: 'text-text-secondary',
       },
       subtle: {
-        root: 'bg-raised border-(length:--ws-border-width-thin) border-border ring-0',
+        root: `bg-raised ${raised} border-(length:--ws-border-width-thin) border-border ring-0`,
         avatar: 'bg-surface',
         description: 'text-text-secondary',
       },

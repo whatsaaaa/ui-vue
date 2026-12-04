@@ -1,5 +1,12 @@
-import { outlineTagEdge } from './badge.ts'
-import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './shared.ts'
+import {
+  focusRing,
+  noPanelEdge,
+  panelEdge,
+  panelNoEdge,
+  raised,
+  transition,
+  unraised,
+} from './shared.ts'
 
 /*
  * A blog post: a panel of the system, as a card is, with an image over its title, a date and the
@@ -14,31 +21,19 @@ import { focusRing, noPanelEdge, panelEdge, panelNoEdge, transition } from './sh
  * Its title is a subsection heading in mono, its description the body's small text and its date
  * a caption, both in the secondary text. Its badge is the tag, a tint under its text, the badge's
  * subtle kind without its ring. The subtle and soft panels are the raised color, the neutral tag's
- * own tint and the fill of an author's picture without an image, so there the badge and each
- * author's picture have a thin edge in the border color, and still read apart from the panel. The
- * badge keeps its fill, its words and the room of its size, and grows by its edge, so a subtle or
- * soft post is two edges' width taller than the others; a badge outlined in a color shows the
- * neutral edge there. A picture keeps its size, its edge inside it. A horizontal post on a panel
- * keeps its words off the panel's edge from 64rem up, where Nuxt UI runs them to it: at its end,
- * and at its start where it has no image. A post that is a link changes no color under the
- * pointer: its title is underlined, as a link's words are, and its image grows a little, only for
- * a reader who has not asked for less motion. The focus ring is the system's, around the post,
- * and around an author's picture that is a link.
+ * own tint and the fill of an author's picture without an image: there the neutral badge and each
+ * such picture have a thin edge in the border color, inside their size, as on every panel of the
+ * raised color (see shared.ts). A horizontal post on a panel keeps its words off the panel's edge
+ * from 64rem up, where Nuxt UI runs them to it: at its end, and at its start where it has no
+ * image. A post that is a link changes no color under the pointer: its title is underlined, as a
+ * link's words are, and its image grows a little, only for a reader who has not asked for less
+ * motion. The focus ring is the system's, around the post, and around an author's picture that is
+ * a link.
  */
 
 /** An image that grows under the pointer, only with motion: Nuxt UI grows it with or without. */
 const grows =
   'duration-(--ws-motion-duration-slow) ease-standard group-hover/blog-post:scale-100 motion-safe:group-hover/blog-post:scale-110'
-
-/** A badge's edge on a raised panel: the outlined tag's, in the border color. */
-const raisedBadge = `border-border ${outlineTagEdge}`
-
-/**
- * An author's picture on a raised panel: an edge in the border color, inside its size. One author's
- * is the user's avatar, several authors' each an avatar of the group.
- */
-const raisedAuthors =
-  '[&_[data-slot=avatar]]:border-(length:--ws-border-width-thin) [&_[data-slot=avatar]]:border-border [&_[data-slot=base]>[data-slot=root]]:border-(length:--ws-border-width-thin) [&_[data-slot=base]>[data-slot=root]]:border-border'
 
 /** The date and the description in the secondary text, where Nuxt UI's variants tone them. */
 const secondary = { date: 'text-text-secondary', description: 'text-text-secondary' }
@@ -64,20 +59,16 @@ export default {
     },
     variant: {
       outline: {
-        root: `bg-surface ${panelEdge}`,
+        root: `bg-surface ${unraised} ${panelEdge}`,
         ...secondary,
       },
       soft: {
-        root: `bg-raised ${panelNoEdge}`,
+        root: `bg-raised ${raised} ${panelNoEdge}`,
         ...secondary,
-        badge: raisedBadge,
-        authors: raisedAuthors,
       },
       subtle: {
-        root: `bg-raised ${panelEdge}`,
+        root: `bg-raised ${raised} ${panelEdge}`,
         ...secondary,
-        badge: raisedBadge,
-        authors: raisedAuthors,
       },
       ghost: {
         root: noPanelEdge,
