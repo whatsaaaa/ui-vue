@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@nuxt/ui": "4.13.1",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.0.0",
     "@whatsaaaa/design-system": "^1.7.0",
     "@whatsaaaa/tsconfig": "^1.0.0",
     "tailwindcss": "^4.3.5",
