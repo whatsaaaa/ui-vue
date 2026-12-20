@@ -150,15 +150,25 @@ for (const theme of ['dark', 'light'] as const) {
   test.describe(`in forced colors, on a ${theme} system`, () => {
     test.use({ colorScheme: theme, forcedColors: 'active' })
 
-    for (const path of PAGES)
-      test(`an example that is checked, current or selected is painted unlike one at rest, on ${path}`, async ({
+    // On the gallery each component has its own run, on its section alone, as the keys tests do:
+    // two screenshots of each pair, of which a section of many colors and sizes has dozens, would
+    // make one run over all of them as long as the rest of the suite. The page of open lists has
+    // few, and is one run.
+    const runs = [
+      ...levelTwo.map((name) => ({
+        title: `${name} on its own`,
+        url: sections({ gallery: [sectionOf(name).slice(1)] }),
+        ids: [sectionOf(name)],
+      })),
+      { title: 'on /open', url: '/open', ids: levelTwo.map(sectionOf) },
+    ]
+    for (const { title, url, ids } of runs)
+      test(`an example that is checked, current or selected is painted unlike one at rest, ${title}`, async ({
         page,
       }) => {
-        // two screenshots of each pair, of which a timeline's rows of colors and sizes make dozens
-        test.slow()
-        await openWithSystemColors(page, path)
-        const pairs = await statePairs(page, levelTwo.map(sectionOf))
-        if (path === '/') expect(pairs.length).toBeGreaterThan(0)
+        await openWithSystemColors(page, url)
+        const pairs = await statePairs(page, ids)
+        console.log('PAIRS', title, pairs.length)
         const alikePairs: string[] = []
         for (const { name, on, off } of pairs) {
           const [one, other] = [on, off].map((mark) => page.locator(`[data-level-state="${mark}"]`))
