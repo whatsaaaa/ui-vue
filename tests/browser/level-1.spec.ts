@@ -136,6 +136,9 @@ async function states(page: Page): Promise<Finding[]> {
         const { width, height } = control.getBoundingClientRect()
         return `${Math.round(width)} ${Math.round(height)}`
       }
+      // a rating's star below the chosen one is painted as chosen too, as its part says: it is
+      // no star that is off
+      const painted = (control: HTMLElement) => control.dataset.state === 'active'
       const kinds = new Set<string>()
       for (const on of controls.filter(isOn)) {
         const kind = kindOf(on)
@@ -143,6 +146,7 @@ async function states(page: Page): Promise<Finding[]> {
         const off = controls.find(
           (control) =>
             !isOn(control) &&
+            !painted(control) &&
             kindOf(control) === kind &&
             control.textContent === on.textContent &&
             sizeOf(control) === sizeOf(on),

@@ -8,8 +8,6 @@ const seats = [
   { label: 'Held', value: 6, color: 'warning' },
   { label: 'Free', value: 10, color: 'neutral' },
 ]
-
-const reminders = ref(true)
 </script>
 
 <template>
@@ -66,12 +64,5 @@ const reminders = ref(true)
 
   <OthersSample name="UProgressGroup">
     <UProgressGroup :items="seats" :max="40" class="w-64" aria-label="Seats" />
-  </OthersSample>
-
-  <OthersSample name="UToggle">
-    <UToggle v-model="reminders" label="Reminders" icon="i-lucide-bell" />
-    <UToggle :default-value="false" label="Newsletter" icon="i-lucide-mail" />
-    <UToggle :default-value="true" icon="i-lucide-star" aria-label="Favorite, on" />
-    <UToggle :default-value="false" icon="i-lucide-star" aria-label="Favorite, off" />
   </OthersSample>
 </template>

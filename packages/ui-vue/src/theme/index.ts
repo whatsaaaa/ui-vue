@@ -58,6 +58,7 @@ import table from './table.ts'
 import tabs from './tabs.ts'
 import textarea from './textarea.ts'
 import toast from './toast.ts'
+import toggle from './toggle.ts'
 import toggleGroup from './toggle-group.ts'
 import tooltip from './tooltip.ts'
 import tree from './tree.ts'
@@ -220,6 +221,7 @@ export const ui = {
   tabs,
   textarea,
   toast,
+  toggle,
   toggleGroup,
   tooltip,
   tree,

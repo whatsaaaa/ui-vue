@@ -137,9 +137,9 @@ export default {
     trailingIcon: forcedIcon,
   },
   variants: {
-    // Each size also gives a toggle of a toggle group its padding and its type, which differ
-    // from a button's at md and xl: the toggle group draws its toggles as buttons and passes its
-    // own theme no size, so only the button knows it. toggle-group.ts reads them.
+    // Each size also gives a toggle, alone or of a toggle group, its padding and its type, which
+    // differ from a button's at md and xl: a toggle is drawn as a button and its own theme has no
+    // size, so only the button knows it. toggle.ts reads them.
     size: {
       xs: {
         base: 'h-(--ws-control-height-xs) px-(--ws-space-10) py-0 gap-(--ws-control-gap-xs) text-label-sm [--toggle-padding-inline:var(--ws-space-10)] [--toggle-font-size:var(--ws-text-label-sm-font-size)] [--toggle-line-height:var(--ws-text-label-sm-line-height)]',
@@ -217,7 +217,7 @@ export default {
     // In a field group the button with the focus comes over a field in a color or under the
     // pointer, which field.ts raises, so that its ring shows whole.
     { fieldGroup: ['horizontal', 'vertical'], class: 'focus-visible:z-[3]' },
-    // An icon button is as wide as it is tall, and so is a toggle of a toggle group that has
+    // An icon button is as wide as it is tall, and so is a toggle that has
     // only an icon.
     {
       square: true,

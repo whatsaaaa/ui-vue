@@ -128,19 +128,7 @@ export const components = {
   UProgressGroup: { family: 'element', today: 1, target: 1 },
   USeparator: { family: 'element', today: 2, target: 2 },
   USkeleton: { family: 'element', today: 2, target: 2 },
-  UToggle: {
-    family: 'element',
-    today: 1,
-    target: 2,
-    fails: [
-      {
-        check: 'forced-state',
-        themes: ['dark', 'light'],
-        slots: ['pressed'],
-        note: 'Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group',
-      },
-    ],
-  },
+  UToggle: { family: 'element', today: 2, target: 2 },
   UToggleGroup: { family: 'element', today: 3, target: 3 },
 
   // form
@@ -154,19 +142,7 @@ export const components = {
   UInputDate: { family: 'form', today: 2, target: 2 },
   UInputMenu: { family: 'form', today: 2, target: 2 },
   UInputNumber: { family: 'form', today: 3, target: 3 },
-  UInputRating: {
-    family: 'form',
-    today: 1,
-    target: 1,
-    fails: [
-      {
-        check: 'forced-state',
-        themes: ['dark', 'light'],
-        slots: ['radio'],
-        note: 'A chosen star is the same icon as one that is not, in another color, which forced colors take away',
-      },
-    ],
-  },
+  UInputRating: { family: 'form', today: 1, target: 1 },
   UInputTags: { family: 'form', today: 2, target: 2 },
   UInputTime: { family: 'form', today: 2, target: 2 },
   UListbox: { family: 'form', today: 2, target: 2 },
@@ -286,35 +262,11 @@ export const components = {
   UEditorToolbar: { family: 'editor', today: 1, target: 1 },
 
   // content
-  UContentNavigation: {
-    family: 'content',
-    today: 1,
-    target: 1,
-    fails: [
-      {
-        check: 'overflow',
-        themes: ['dark', 'light'],
-        slots: ['root'],
-        note: "Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it",
-      },
-    ],
-  },
+  UContentNavigation: { family: 'content', today: 1, target: 1 },
   UContentSearch: { family: 'content', today: 1, target: 1 },
   UContentSearchButton: { family: 'content', today: 1, target: 1 },
   UContentSurround: { family: 'content', today: 1, target: 1 },
-  UContentToc: {
-    family: 'content',
-    today: 1,
-    target: 1,
-    fails: [
-      {
-        check: 'overflow',
-        themes: ['dark', 'light'],
-        slots: ['root'],
-        note: "It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it",
-      },
-    ],
-  },
+  UContentToc: { family: 'content', today: 1, target: 1 },
 
   // color-mode
   UColorModeAvatar: { family: 'color-mode', today: 1, target: 1 },

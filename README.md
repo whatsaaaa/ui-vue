@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirty-six more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-four core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirty-seven more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -123,8 +123,8 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 6             | 5             | 8             | 18                       | 1                    | 0                  | 6                 | 10                | 3                 |
-| Form           | 21         | 11            | 7             | 3             | 20                       | 1                    | 0                  | 11                | 7                 | 3                 |
+| Element        | 19         | 6             | 6             | 7             | 19                       | 0                    | 0                  | 6                 | 10                | 3                 |
+| Form           | 21         | 11            | 7             | 3             | 21                       | 0                    | 0                  | 11                | 7                 | 3                 |
 | Data           | 10         | 1             | 2             | 7             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 2             | 4             | 2             | 8                        | 0                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 6             | 2             | 0             | 8                        | 0                    | 0                  | 6                 | 2                 | 0                 |
@@ -133,25 +133,14 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Dashboard      | 10         | 0             | 0             | 10            | 10                       | 0                    | 0                  | 0                 | 0                 | 10                |
 | Chat           | 9          | 0             | 0             | 9             | 9                        | 0                    | 0                  | 0                 | 0                 | 9                 |
 | Editor         | 6          | 0             | 0             | 6             | 6                        | 0                    | 0                  | 0                 | 0                 | 6                 |
-| Content        | 5          | 0             | 0             | 5             | 3                        | 2                    | 0                  | 0                 | 0                 | 5                 |
+| Content        | 5          | 0             | 0             | 5             | 5                        | 0                    | 0                  | 0                 | 0                 | 5                 |
 | Color mode     | 5          | 0             | 0             | 5             | 5                        | 0                    | 0                  | 0                 | 0                 | 5                 |
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 26            | 36            | 124           | 175                      | 4                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 26            | 37            | 123           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
-
-For a component that fails a level 1 check and is to reach a higher level for 1.0.0, the fix comes with the restyling or the spec that level asks for. For `UInputRating`, `UContentNavigation` and `UContentToc` the fix is open work: they stay at level 1 for 1.0.0, so no new level brings it.
-
-The components that do not pass level 1 yet, with each check they fail:
-
-| Component            | Today | For 1.0.0 | Check it fails | In          | Parts   | What fails                                                                                                                                                                                                         |
-| -------------------- | ----- | --------- | -------------- | ----------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `UToggle`            | 1     | 2         | forced-state   | dark, light | pressed | Pressed is a fill alone, which forced colors take away: a pressed state comes when it is restyled with the toggle group                                                                                            |
-| `UInputRating`       | 1     | 1         | forced-state   | dark, light | radio   | A chosen star is the same icon as one that is not, in another color, which forced colors take away                                                                                                                 |
-| `UContentNavigation` | 1     | 1         | overflow       | dark, light | root    | Its list is pulled 10 px out on each side by a negative margin, so that a link's text lines up with the page and its highlight reaches out: past the frame's edge on the left. Taking the margin away would fit it |
-| `UContentToc`        | 1     | 1         | overflow       | dark, light | root    | It is pulled 16 px out on each side by a negative margin, so that it spans the screen as a bar on a phone: past the frame's edge on the left. Taking the margin away would fit it                                  |
 
 <details>
 
@@ -176,7 +165,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UProgressGroup`            | Element        | 1     | 1         | Others               | Yes                                   |
 | `USeparator`                | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `USkeleton`                 | Element        | 2     | 2         | Gallery              | Yes                                   |
-| `UToggle`                   | Element        | 1     | 2         | Others               | No: forced-state                      |
+| `UToggle`                   | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UToggleGroup`              | Element        | 3     | 3         | Gallery              | Yes                                   |
 | `UCheckbox`                 | Form           | 3     | 3         | Gallery              | Yes                                   |
 | `UCheckboxGroup`            | Form           | 3     | 3         | Gallery              | Yes                                   |
@@ -188,7 +177,7 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UInputDate`                | Form           | 2     | 2         | Gallery              | Yes                                   |
 | `UInputMenu`                | Form           | 2     | 2         | Gallery              | Yes                                   |
 | `UInputNumber`              | Form           | 3     | 3         | Gallery              | Yes                                   |
-| `UInputRating`              | Form           | 1     | 1         | Others               | No: forced-state                      |
+| `UInputRating`              | Form           | 1     | 1         | Others               | Yes                                   |
 | `UInputTags`                | Form           | 2     | 2         | Gallery              | Yes                                   |
 | `UInputTime`                | Form           | 2     | 2         | Gallery              | Yes                                   |
 | `UListbox`                  | Form           | 2     | 2         | Gallery              | Yes                                   |
@@ -282,11 +271,11 @@ The components that do not pass level 1 yet, with each check they fail:
 | `UEditorMentionMenu`        | Editor         | 1     | 1         | Others               | Yes                                   |
 | `UEditorSuggestionMenu`     | Editor         | 1     | 1         | Others               | Yes                                   |
 | `UEditorToolbar`            | Editor         | 1     | 1         | Others               | Yes                                   |
-| `UContentNavigation`        | Content        | 1     | 1         | Others               | No: overflow                          |
+| `UContentNavigation`        | Content        | 1     | 1         | Others               | Yes                                   |
 | `UContentSearch`            | Content        | 1     | 1         | Others               | Yes                                   |
 | `UContentSearchButton`      | Content        | 1     | 1         | Others               | Yes                                   |
 | `UContentSurround`          | Content        | 1     | 1         | Others               | Yes                                   |
-| `UContentToc`               | Content        | 1     | 1         | Others               | No: overflow                          |
+| `UContentToc`               | Content        | 1     | 1         | Others               | Yes                                   |
 | `UColorModeAvatar`          | Color mode     | 1     | 1         | Others               | Yes                                   |
 | `UColorModeButton`          | Color mode     | 1     | 1         | Others               | Yes                                   |
 | `UColorModeImage`           | Color mode     | 1     | 1         | Others               | Yes                                   |
