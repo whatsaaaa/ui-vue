@@ -127,8 +127,8 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
 | Element        | 19         | 6             | 6             | 7             | 19                       | 0                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 7             | 3             | 21                       | 0                    | 0                  | 11                | 7                 | 3                 |
-| Data           | 10         | 1             | 2             | 7             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
-| Navigation     | 8          | 2             | 4             | 2             | 8                        | 0                    | 0                  | 3                 | 4                 | 1                 |
+| Data           | 10         | 2             | 2             | 6             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
+| Navigation     | 8          | 3             | 4             | 1             | 8                        | 0                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 6             | 2             | 0             | 8                        | 0                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 3             | 6             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
 | Page           | 23         | 0             | 13            | 10            | 23                       | 0                    | 0                  | 0                 | 13                | 10                |
@@ -140,7 +140,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 26            | 37            | 123           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 28            | 37            | 121           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
