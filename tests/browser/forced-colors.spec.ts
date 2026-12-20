@@ -808,8 +808,12 @@ for (const colorScheme of ['dark', 'light'] as const) {
               findings.push(
                 `day ${index}: chosen, in ${style.backgroundColor} ${style.color} ${style.borderTopColor}`,
               )
-          } else if (style.backgroundColor === color(day, 'Highlight'))
-            findings.push(`day ${index}: not chosen, in the selection color`)
+          } else {
+            if (style.backgroundColor === color(day, 'Highlight'))
+              findings.push(`day ${index}: not chosen, in the selection color`)
+            if (style.borderTopColor !== color(day, 'Canvas'))
+              findings.push(`day ${index}: not chosen, its edge is ${style.borderTopColor}`)
+          }
         }
         if (chosen < 10) findings.push(`${chosen} chosen days`)
         return findings

@@ -1,6 +1,7 @@
 /*
  * A calendar: a month's days in a grid, a day a small control, under a heading of the month and
- * weekday names in the mono label face, the weekdays in the overline style. Its arrows are
+ * weekday names in the mono label face, the weekdays in the overline style at the two smallest
+ * sizes and in the caption, small label and label styles at the three above. Its arrows are
  * buttons, which the button's theme draws. The days keep Nuxt UI's sizes, 24 to 40 px, which a
  * grid of seven needs to fit a phone, in the system's text styles.
  *
@@ -10,7 +11,7 @@
  * fill, soft on its tint under its text color, outline in an edge of its color, subtle in both.
  * Today, when it is not chosen, is in the color's text color and underlined, so that it is not
  * marked by color alone. A day outside the month is in the secondary text color, and one that
- * cannot be chosen is faint and struck through.
+ * is disabled is faint, and one that is unavailable is faint and struck through.
  *
  * Every day has a thin edge, in no color but a chosen outline's, so that the days are one size
  * whether chosen or not; in forced colors a day's edge is in the page color, and a chosen one is

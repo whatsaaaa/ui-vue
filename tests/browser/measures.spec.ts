@@ -781,7 +781,7 @@ test('today in a calendar is underlined and semibold, in the interactive color, 
   page,
 }) => {
   // the clock is set before the page loads: Reka asks the browser for the date
-  await page.clock.install({ time: new Date(2027, 4, 20, 9, 0) })
+  await page.clock.install({ time: new Date(2021, 4, 20, 9, 0) })
   await open(page, sections({ gallery: ['calendar'] }))
   const today = page.getByTestId('calendar').locator('[data-slot=cellTrigger][data-today]')
   await expect(today).toHaveText('20')

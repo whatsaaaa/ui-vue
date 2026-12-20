@@ -4,8 +4,8 @@ import { forcedEdge } from './shared.ts'
  * An avatar: a person or a thing as a circle, an image or, with none, the person's initials or an
  * icon in the mono label face. Its nine sizes are Nuxt UI's, 16 to 48 px, kept as they are: Nuxt
  * UI reads an avatar's size from its size-N class to size the image it loads. The initials are in
- * the system's smallest text styles, which a 16 px avatar can only just hold, so that the two
- * smallest sizes clip a second letter rather than draw it as an ellipsis.
+ * the system's smallest text styles, which a 16 px avatar can only just hold: two letters fit with no room
+ * to spare, and anything wider is clipped by the circle, not drawn as an ellipsis or outside it.
  *
  * Without an image it is a tag's circle: neutral on the raised color, by its role bg-raised, which
  * index.css's rule of the avatar's edge reads, and a color on its tag tint, as the badge draws it,
@@ -32,7 +32,7 @@ const inherit = { fallback: 'text-inherit', icon: 'text-inherit' }
 export default {
   slots: {
     root: `rounded-(--ws-radius-full) ${forcedEdge}`,
-    fallback: 'font-mono font-normal text-clip',
+    fallback: 'font-mono font-normal overflow-hidden whitespace-nowrap text-clip',
   },
   variants: {
     color: {

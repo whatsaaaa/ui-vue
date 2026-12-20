@@ -4,16 +4,20 @@
  * shadow, which they take away. The rim is as wide as Nuxt UI's, at the system's border widths:
  * thin, medium and thick. Its overlap is Nuxt UI's.
  *
+ * The rim is in the page color only while the avatar has no focus: a part that makes an avatar a
+ * link, as a blog post's author, sets the focus ring's color on it at rest, which the rim would
+ * otherwise show, and the ring on focus is in the interactive color, not in the page's.
+ *
  * In forced colors the rim is the page color, so the avatars, each with the border of an avatar
  * there, keep apart where they overlap.
  */
 
 const rim = {
-  thin: 'outline-solid outline-(length:--ws-border-width-thin) outline-bg forced-colors:outline-[Canvas]',
+  thin: 'outline-solid outline-(length:--ws-border-width-thin) not-focus-visible:outline-bg forced-colors:not-focus-visible:outline-[Canvas]',
   medium:
-    'outline-solid outline-(length:--ws-border-width-medium) outline-bg forced-colors:outline-[Canvas]',
+    'outline-solid outline-(length:--ws-border-width-medium) not-focus-visible:outline-bg forced-colors:not-focus-visible:outline-[Canvas]',
   thick:
-    'outline-solid outline-(length:--ws-border-width-thick) outline-bg forced-colors:outline-[Canvas]',
+    'outline-solid outline-(length:--ws-border-width-thick) not-focus-visible:outline-bg forced-colors:not-focus-visible:outline-[Canvas]',
 }
 
 export default {
