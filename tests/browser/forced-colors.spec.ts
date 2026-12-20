@@ -533,6 +533,96 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(findings).toEqual([])
     })
 
+    // The parity helper reads the color of an icon drawn as an SVG alone, where the gallery draws
+    // its icons as masks, and holds a current part only to look unlike one at rest.
+    test("an accordion's lines and icons and a breadcrumb's current line and slash are painted in the system colors their specs name", async ({
+      page,
+    }, testInfo) => {
+      test.skip(
+        playground(testInfo) !== 'nuxt',
+        'The accordions and the breadcrumbs are in the gallery',
+      )
+      await openWithSystemColors(page, sections({ gallery: ['accordion', 'breadcrumb'] }))
+      await settle(page)
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        const system = (near: Element, name: string) => window.systemColor(near, name)
+        const painted = (icon: Element) => {
+          const style = getComputedStyle(icon)
+          return icon instanceof SVGElement ? style.color : style.backgroundColor
+        }
+
+        // the line along an item's foot is a border in the text color, and the last has none
+        const items = document.querySelectorAll<HTMLElement>(
+          '[data-spec="accordion.plain.rest"] [data-slot=item]',
+        )
+        items.forEach((item, index) => {
+          const style = getComputedStyle(item)
+          const line = style.borderBottomWidth
+          if (index < items.length - 1) {
+            if (
+              parseFloat(line) < 1 ||
+              style.borderBottomStyle !== 'solid' ||
+              style.borderBottomColor !== system(item, 'CanvasText')
+            )
+              findings.push(
+                `accordion item ${index}: the line is ${line} ${style.borderBottomStyle} ${style.borderBottomColor}`,
+              )
+          } else if (parseFloat(line) !== 0)
+            findings.push(`the last accordion item has a line of ${line}`)
+        })
+
+        // the icons take the label's color: the text color, and gray in a disabled item
+        for (const [id, name, color] of [
+          ['accordion.plain.rest', 'leadingIcon', 'ButtonText'],
+          ['accordion.plain.rest', 'trailingIcon', 'ButtonText'],
+          ['accordion.plain.disabled', 'leadingIcon', 'GrayText'],
+          ['accordion.plain.disabled', 'trailingIcon', 'GrayText'],
+        ] as const) {
+          const icon = document.querySelector(`[data-spec="${id}"] [data-slot=${name}]`)
+          if (!icon) findings.push(`${id}: no ${name}`)
+          else {
+            const accepted =
+              color === 'GrayText'
+                ? [system(icon, 'GrayText')]
+                : [system(icon, 'ButtonText'), system(icon, 'CanvasText')]
+            if (!accepted.includes(painted(icon)))
+              findings.push(`${id}: the ${name} is ${painted(icon)}, not ${color}`)
+          }
+        }
+
+        // the current part is over a line in the text color, a border; a part at rest has none drawn
+        const current = document.querySelector<HTMLElement>(
+          '[data-spec="breadcrumb.slash.current"] [data-slot=link]',
+        )!
+        const mark = getComputedStyle(current)
+        if (
+          current.getAttribute('aria-current') !== 'page' ||
+          parseFloat(mark.borderBottomWidth) < 1 ||
+          mark.borderBottomStyle !== 'solid' ||
+          mark.borderBottomColor !== system(current, 'CanvasText')
+        )
+          findings.push(
+            `current part: the line is ${mark.borderBottomWidth} ${mark.borderBottomStyle} ${mark.borderBottomColor}`,
+          )
+        const rest = document.querySelector<HTMLElement>(
+          '[data-spec="breadcrumb.slash.rest"] [data-slot=link]',
+        )!
+        if (getComputedStyle(rest).borderBottomColor !== system(rest, 'Canvas'))
+          findings.push(`a part at rest has a line: ${getComputedStyle(rest).borderBottomColor}`)
+
+        // the slash is drawn, in the text color
+        const separator = document.querySelector<HTMLElement>(
+          '[data-spec="breadcrumb.slash.rest"] [data-slot=separator]',
+        )!
+        const slash = getComputedStyle(separator, '::before')
+        if (slash.content !== '"/"' || slash.color !== system(separator, 'CanvasText'))
+          findings.push(`the slash is ${slash.content} in ${slash.color}`)
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test("a progress bar's track is the page with an edge in the text color, and its fill in the selection color", async ({
       page,
     }, testInfo) => {

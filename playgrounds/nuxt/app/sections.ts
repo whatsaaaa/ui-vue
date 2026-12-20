@@ -67,6 +67,8 @@ export const sections: Record<SectionPage, Section[]> = {
     { id: 'table', label: 'UTable', component: 'TableSection' },
     { id: 'tree', label: 'UTree', component: 'TreeSection' },
     { id: 'tabs', label: 'UTabs', component: 'TabsSection' },
+    { id: 'breadcrumb', label: 'UBreadcrumb', component: 'BreadcrumbSection' },
+    { id: 'accordion', label: 'UAccordion', component: 'AccordionSection' },
     { id: 'navigation-menu', label: 'UNavigationMenu', component: 'NavigationMenuSection' },
     { id: 'pagination', label: 'UPagination', component: 'PaginationSection' },
     { id: 'link', label: 'ULink', component: 'LinkSection' },
