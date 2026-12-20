@@ -39,7 +39,10 @@ const headings = [
 
 <template>
   <OthersSample name="UContentNavigation">
-    <UContentNavigation :navigation="navigation" class="w-64" />
+    <!-- inside the page's side padding, as Nuxt UI's layouts place it: its list reaches 10 px into it -->
+    <div class="px-2.5">
+      <UContentNavigation :navigation="navigation" class="w-64" />
+    </div>
   </OthersSample>
 
   <OthersSample name="UContentSearch" :with="['UContentSearchButton']">
@@ -56,6 +59,9 @@ const headings = [
   </OthersSample>
 
   <OthersSample name="UContentToc">
-    <UContentToc :links="headings" title="On this page" class="w-64" />
+    <!-- inside the page's side padding: it reaches 16 px into it, as a bar across a phone -->
+    <div class="px-4">
+      <UContentToc :links="headings" title="On this page" class="w-64" />
+    </div>
   </OthersSample>
 </template>

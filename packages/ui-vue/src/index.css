@@ -170,19 +170,3 @@
     outline-offset: calc(-1 * var(--ring-outline-width, 1px));
   }
 }
-
-/*
- * Two components lay their list out past the box they are in, with a negative margin: the
- * navigation of a content page, whose list reaches 10 px out on each side so that a link's text
- * lines up with the page and its highlight reaches out, and the table of contents, which reaches
- * 16 px out, 24 from the small breakpoint, so that it spans the screen as a bar on a phone. In a
- * narrow box both reach past its edge. Neither has a class of its own to tell it by, so the rules
- * name Nuxt UI's classes of the margin, with more classes than the margin's own utility has, to
- * win over it, in its layer.
- */
-@layer utilities {
-  ul.isolate.-mx-2\.5,
-  [data-slot='root'].sticky.-mx-4 {
-    margin-inline: 0;
-  }
-}
