@@ -51,7 +51,7 @@ export default {
     trigger: `cursor-pointer rounded-none bg-transparent text-start font-mono font-normal text-text text-label min-h-(--ws-control-height-md) gap-(--ws-control-gap-md) px-(--ws-space-14) py-(--ws-space-8) hover:not-disabled:bg-raised hover:not-disabled:raised-fill outline-interactive focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 ${triggerSizes}`,
     leadingIcon: `size-(--ws-control-icon-size-md) ${icon} ${iconSizes}`,
     trailingIcon: `size-(--ws-control-icon-size-md) duration-(--ws-motion-duration-base) ease-standard ${icon} ${iconSizes}`,
-    content: `px-(--ws-space-14) pb-(--ws-space-12) text-body-sm text-text data-[state=open]:animate-[accordion-down_var(--ws-motion-duration-base)_var(--ws-motion-easing-standard)] data-[state=closed]:animate-[accordion-up_var(--ws-motion-duration-base)_var(--ws-motion-easing-standard)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none ${contentSizes}`,
+    content: `px-(--ws-space-14) pb-(--ws-space-12) text-body-sm text-text data-[state=open]:animate-[ws-accordion-down_var(--ws-motion-duration-base)_var(--ws-motion-easing-standard)] data-[state=closed]:animate-[ws-accordion-up_var(--ws-motion-duration-base)_var(--ws-motion-easing-standard)] motion-reduce:data-[state=open]:animate-none motion-reduce:data-[state=closed]:animate-none ${contentSizes}`,
     body: 'text-body-sm pb-0',
   },
   variants: {

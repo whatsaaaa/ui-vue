@@ -23,12 +23,12 @@ import { type ByColor, byColor, focusRing, forcedIcon } from './shared.ts'
 
 /** The current part's label, and its line: the text color and the brand color, or a status's. */
 const current: ByColor = {
-  primary: 'text-text border-brand forced-colors:border-[CanvasText]',
-  success: 'text-tip-text border-tip forced-colors:border-[CanvasText]',
-  info: 'text-note-text border-note forced-colors:border-[CanvasText]',
-  warning: 'text-warning-text border-warning forced-colors:border-[CanvasText]',
-  error: 'text-danger-text border-danger forced-colors:border-[CanvasText]',
-  neutral: 'text-text border-text forced-colors:border-[CanvasText]',
+  primary: 'text-text border-brand',
+  success: 'text-tip-text border-tip',
+  info: 'text-note-text border-note',
+  warning: 'text-warning-text border-warning',
+  error: 'text-danger-text border-danger',
+  neutral: 'text-text border-text',
 }
 
 export default {
@@ -38,12 +38,13 @@ export default {
     link: 'rounded-none font-mono text-caption border-b-medium border-solid border-transparent forced-colors:border-[Canvas]',
     linkLeadingIcon: `size-(--ws-control-icon-size-xs) ${forcedIcon}`,
     linkLabel: 'overflow-visible whitespace-normal break-words',
-    separator: "font-mono text-caption text-text-faint px-(--ws-space-4) before:content-['/']",
+    separator:
+      "font-mono text-caption text-text-faint px-(--ws-space-4) pb-(--ws-border-width-medium) before:content-['/']",
     separatorIcon: 'hidden',
   },
   variants: {
     active: {
-      true: { link: 'font-normal' },
+      true: { link: 'font-normal forced-colors:border-[CanvasText]' },
       false: { link: 'font-normal text-text-secondary' },
     },
     disabled: {

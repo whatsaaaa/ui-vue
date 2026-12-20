@@ -363,10 +363,27 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         expect(motion.name).toBe('none')
         expect(turn.property).toBe('none')
       } else {
-        expect(motion.name).toBe('accordion-down')
+        expect(motion.name).toBe('ws-accordion-down')
         expect(milliseconds(motion.duration)).toBe(base)
         expect(turn.property).toContain('transform')
         expect(milliseconds(turn.duration)).toBe(base)
+        // the first frame of an opening item has no height: its padding does not hold a band open
+        const button = list.getByRole('button', { name: 'Can I cancel?' })
+        await button.click()
+        await expect(content).toBeHidden()
+        const first = await button.evaluate(async (element) => {
+          element.click()
+          await new Promise((resolve) => requestAnimationFrame(resolve))
+          const opening = document.querySelector(
+            '[data-spec="accordion.plain.rest"] [data-slot=content][data-state=open]',
+          )
+          const animation = opening?.getAnimations()[0]
+          if (!opening || !animation) return null
+          animation.pause()
+          animation.currentTime = 0
+          return opening.getBoundingClientRect().height
+        })
+        expect(first).toBe(0)
       }
     })
 

@@ -13,7 +13,7 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-14, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-12-20, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/ui` 4.13.1:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -576,7 +576,7 @@ One size: the caption style, 12 px, whatever the size of the controls around it.
 | ----- | ---------------------------------------- |
 | plain | Nuxt UI's defaults, with the sizes below |
 
-Sizes: Nuxt UI's accordion has no size, so the theme reads `xs` to `xl` from `data-size` on its root and draws `md` without one: `<UAccordion :items="items" data-size="sm" />`. A row is as tall as a control at that size, its icons and its gap the control's, and the content under an open item starts where the label does. Nuxt UI's `ProseAccordion` draws through `UAccordion`, so it takes the same look.
+Sizes: Nuxt UI's accordion has no size, so the theme reads `xs` to `xl` from `data-size` on its root and draws `md` without one: `<UAccordion :items="items" data-size="sm" />`. A row is as tall as a control at that size, its icons and its gap the control's, and the content under an open item starts where the label does. Nuxt UI's `ProseAccordion` draws through `UAccordion` too, but its prose theme sets the trigger's text and adds room of its own, so it does not take this look in full.
 
 **Parts:** `leading-icon` is `leadingIcon` and `trailing-icon` `trailingIcon`. `root`, `item`, `trigger`, `label` and `content` are the slots of those names.
 
