@@ -109,6 +109,27 @@
 }
 
 /*
+ * A chosen star of a rating is the same icon as one that is not, drawn over it in another color,
+ * which forced colors take away: both are the text color, and the rating shows no value. Here the
+ * chosen star, the rating's indicator that is active, is on the selection's fill in its text
+ * color, as a pressed toggle is, so that it differs from an unchosen one. A color alone would not
+ * do: the selection's color is near the text color on a light system. A mask icon is its
+ * background, an SVG icon its color, which the indicator keeps and the icon takes from it.
+ */
+@media (forced-colors: active) {
+  button[role='radio'][data-slot='indicator'][data-state='active'] {
+    forced-color-adjust: none;
+    border-radius: inherit;
+    background-color: highlight;
+    color: highlighttext;
+
+    & .iconify:not(svg) {
+      background-color: highlighttext;
+    }
+  }
+}
+
+/*
  * An edge drawn as a ring, as an outline of the ring's width in the text color: where the ring
  * is, outside the box or inside it, and taking no room either. Added to Tailwind's own ring
  * utilities, so it follows every variant a ring is written with.

@@ -99,6 +99,7 @@ export const sections: Record<SectionPage, Section[]> = {
     { id: 'error', label: 'UError', component: 'ErrorSection' },
     { id: 'theme-part', component: 'ThemePartSection' },
     { id: 'raised', component: 'RaisedSection' },
+    { id: 'toggle', label: 'UToggle', component: 'ToggleSection' },
   ],
   open: [
     {

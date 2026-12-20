@@ -304,6 +304,18 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
     )
   },
 
+  async UToggle(page) {
+    // the first toggle takes the focus, and Enter and Space each press it or release it
+    const toggle = page.locator('#toggle [aria-pressed]').first()
+    await toggle.focus()
+    await expect(toggle).toBeFocused()
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await page.keyboard.press('Enter')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Space')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  },
+
   async UHeader(page) {
     // below 64rem, Enter on the menu button opens the menu, and Escape closes it and gives the
     // focus back to the button
