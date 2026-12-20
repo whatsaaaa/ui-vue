@@ -1,15 +1,19 @@
 import accordion from './accordion.ts'
 import alert from './alert.ts'
 import authForm from './auth-form.ts'
+import avatarGroup from './avatar-group.ts'
+import avatar from './avatar.ts'
 import badge from './badge.ts'
 import banner from './banner.ts'
 import blogPost from './blog-post.ts'
 import breadcrumb from './breadcrumb.ts'
 import button from './button.ts'
+import calendar from './calendar.ts'
 import card from './card.ts'
 import changelogVersion from './changelog-version.ts'
 import checkboxGroup from './checkbox-group.ts'
 import checkbox from './checkbox.ts'
+import chip from './chip.ts'
 import commandPalette from './command-palette.ts'
 import container from './container.ts'
 import contextMenu from './context-menu.ts'
@@ -62,8 +66,10 @@ import textarea from './textarea.ts'
 import toast from './toast.ts'
 import toggle from './toggle.ts'
 import toggleGroup from './toggle-group.ts'
+import timeline from './timeline.ts'
 import tooltip from './tooltip.ts'
 import tree from './tree.ts'
+import user from './user.ts'
 
 /*
  * The names the design system's Tailwind entry adds to Tailwind's. tailwind-merge, which Nuxt UI
@@ -167,15 +173,19 @@ export const ui = {
   accordion,
   alert,
   authForm,
+  avatar,
+  avatarGroup,
   badge,
   banner,
   blogPost,
   breadcrumb,
   button,
+  calendar,
   card,
   changelogVersion,
   checkbox,
   checkboxGroup,
+  chip,
   commandPalette,
   container,
   contextMenu,
@@ -224,9 +234,11 @@ export const ui = {
   table,
   tabs,
   textarea,
+  timeline,
   toast,
   toggle,
   toggleGroup,
   tooltip,
   tree,
+  user,
 }

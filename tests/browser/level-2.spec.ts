@@ -154,6 +154,8 @@ for (const theme of ['dark', 'light'] as const) {
       test(`an example that is checked, current or selected is painted unlike one at rest, on ${path}`, async ({
         page,
       }) => {
+        // two screenshots of each pair, of which a timeline's rows of colors and sizes make dozens
+        test.slow()
         await openWithSystemColors(page, path)
         const pairs = await statePairs(page, levelTwo.map(sectionOf))
         if (path === '/') expect(pairs.length).toBeGreaterThan(0)
@@ -241,6 +243,9 @@ function statePairs(page: Page, sections: string[]) {
  * of its own.
  */
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
+  UAvatar: 'none',
+  UAvatarGroup: 'none',
+  UChip: 'none',
   UContainer: 'none',
   UEmpty: 'none',
   UError: 'none',
@@ -254,6 +259,51 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
   UProgress: 'none',
   USeparator: 'none',
   USkeleton: 'none',
+  UTimeline: 'none',
+
+  async UCalendar(page) {
+    const calendar = page.getByTestId('calendar')
+    const day = (number: number) =>
+      calendar.locator('[data-slot=cellTrigger]:not([data-outside-view])', {
+        hasText: new RegExp(`^${number}$`),
+      })
+    await expect(day(10)).toHaveAttribute('data-selected')
+    await day(10).focus()
+    // the arrow keys move the focus a day or a week, and Enter chooses the day it is on
+    await page.keyboard.press('ArrowRight')
+    await expect(day(11)).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(day(18)).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(day(18)).toHaveAttribute('data-selected')
+    await expect(day(10)).not.toHaveAttribute('data-selected')
+    // the focus is the system's ring, two pixels of the interactive color, three out from the day
+    await expect(day(18)).toHaveCSS('outline-style', 'solid')
+    await expect(day(18)).toHaveCSS('outline-width', '2px')
+    await expect(day(18)).toHaveCSS('outline-offset', '3px')
+    await expect(day(18)).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
+  },
+
+  async UUser(page) {
+    // the user that is a link takes the focus, shows the system's ring around the whole user, and
+    // Enter follows it
+    const link = page.getByTestId('user-link')
+    const user = page.locator('#user [data-slot=root]').filter({ has: link })
+    await link.focus()
+    await expect(link).toBeFocused()
+    await expect(user).toHaveCSS('outline-style', 'solid')
+    await expect(user).toHaveCSS('outline-width', '2px')
+    await expect(user).toHaveCSS('outline-offset', '3px')
+    await expect(user).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#user$/)
+  },
 
   async UAuthForm(page) {
     // Enter in a field sends the form

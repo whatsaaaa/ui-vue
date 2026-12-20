@@ -94,11 +94,12 @@ async function holdPart(page: Page, selector: string): Promise<void> {
  * Opens a page of the gallery and waits for the app: the status line's switch of the shortcut
  * keys, on every page, shows once the app has mounted it. The page that keeps the dark theme has
  * no color mode control to wait for, as the others do. The switch is found by its attribute: the
- * page of open lists and windows hides the rest of the page from assistive technology.
+ * page of open lists and windows hides the rest of the page from assistive technology. The gallery
+ * page has some 16,000 elements and takes some 10 seconds to mount, more on a runner that is busy.
  */
 async function openPage(page: Page, path: string): Promise<void> {
   await page.goto(path)
-  await expect(page.locator('[data-ws-keys-switch]')).toBeVisible({ timeout: 30_000 })
+  await expect(page.locator('[data-ws-keys-switch]')).toBeVisible({ timeout: 90_000 })
 }
 
 /**
