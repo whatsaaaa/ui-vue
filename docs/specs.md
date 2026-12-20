@@ -7,13 +7,13 @@ How ui-vue meets each component spec of the [Whatsaaaa design system](https://gi
 - **Deviations**: where ui-vue does not meet the spec yet, and where that shows in this repository.
 - **Parity**: whether the gallery passes the parity test, `tests/browser/spec.spec.ts`, and against which versions.
 
-Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [slideover](#slideover), [popover](#popover), [tooltip](#tooltip), [dropdown-menu](#dropdown-menu), [badge](#badge), [alert](#alert), [toast](#toast), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs) and [stepper](#stepper).
+Each spec has a section of its own, whose anchor is the spec's name: [button](#button), [input](#input), [textarea](#textarea), [number-field](#number-field), [select](#select), [select-menu](#select-menu), [checkbox](#checkbox), [checkbox-group](#checkbox-group), [radio-group](#radio-group), [switch](#switch), [toggle-group](#toggle-group), [slider](#slider), [modal](#modal), [slideover](#slideover), [popover](#popover), [tooltip](#tooltip), [dropdown-menu](#dropdown-menu), [badge](#badge), [alert](#alert), [toast](#toast), [kbd](#kbd), [card](#card), [table](#table), [tabs](#tabs), [stepper](#stepper), [breadcrumb](#breadcrumb) and [accordion](#accordion).
 
 ## Parity
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-03, against `@whatsaaaa/design-system` 1.7.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-12-20, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/ui` 4.13.1:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -42,6 +42,8 @@ Last checked on 2026-12-03, against `@whatsaaaa/design-system` 1.7.0 and `@nuxt/
 | [table](#table)                   | `UTable`                     | Passes | 2          |
 | [tabs](#tabs)                     | `UTabs`                      | Passes | None       |
 | [stepper](#stepper)               | `UStepper`                   | Passes | 5          |
+| [breadcrumb](#breadcrumb)         | `UBreadcrumb`                | Passes | 3          |
+| [accordion](#accordion)           | `UAccordion`                 | Passes | 3          |
 
 Every component token a spec's rows name is read by name in the theme, so a change of the design system's component tier reaches ui-vue.
 
@@ -543,6 +545,46 @@ One size and one look: Nuxt UI's sizes and colors all draw the spec's. Steps in 
 - A step that cannot be gone to is a disabled button, where the spec's is text: Reka UI disables the button of every step past the next one, in a stepper that is `linear`, its default. Not recorded elsewhere in this repository yet.
 - Only the circle is a button, named by the title, where the spec's step is a button whole: a press on the title does not go to the step. Reka UI puts the title outside the button. Not recorded elsewhere in this repository yet.
 - The tick is the design system's own, `--ws-icon-check`, drawn as a mask before the number, which the theme moves out of the circle, where the spec names Lucide's `check`: Nuxt UI draws a step's icon only where the app passes one, whatever its state. A done step does not say so in its name unless the app adds the words, hidden on screen after its title, in the `#title` slot, as the gallery does. Shows in the stepper's theme, `packages/ui-vue/src/theme/stepper.ts`, and in the README, under the things Nuxt UI leaves to the app.
+
+**Parity:** passes.
+
+## Breadcrumb
+
+`UBreadcrumb`, its parts `items`, each with its `label`, a `to` for a link to its page, and `active: true` for the current part. The spec's one look is the system's path, `.ws-crumb`, in the order Nuxt UI draws it: the parts from the top of the site down, the current one last.
+
+| Kind  | Props                                                    |
+| ----- | -------------------------------------------------------- |
+| slash | Nuxt UI's defaults, with the current part's `active` set |
+
+One size: the caption style, 12 px, whatever the size of the controls around it. A part's `icon`, an `avatar` and Nuxt UI's `color`, which only changes what marks the current part, as the tabs' does, keep working outside the spec. A path that does not fit its line wraps between two parts and keeps each part whole, where Nuxt UI cuts a part short.
+
+**Parts:** every part is the slot of its name. The slash is the `separator` item, which the theme draws as generated content, over Nuxt UI's chevron, which it hides: a `#separator` slot or `separator-icon` the app passes adds to the slash or is hidden.
+
+**Deviations:**
+
+- The current part has `aria-current` only where the app says it is active: Nuxt UI sets it on the last part when its link is active, which a part with no `to` never is by itself, and draws that part as a `span`, which the spec allows. The gallery gives the current part `active: true`. Shows in the README, under the things Nuxt UI leaves to the app.
+- The slashes are items of the list too, one `li` between each two parts, hidden from assistive technology, where the spec's list has an item for each part and no other. The theme draws the slash as generated content of that item, in place of Nuxt UI's chevron icon. Not recorded elsewhere in this repository yet.
+- The nav is named breadcrumb, in lower case, where the spec's is Breadcrumb: Nuxt UI's locale has the name, and an `aria-label` the app passes takes its place. Not recorded elsewhere in this repository yet.
+
+**Parity:** passes.
+
+## Accordion
+
+`UAccordion`, its items `items`, each with its `label`, `icon`, `content` and `value`, and, for a disabled item, `disabled: true`. An item is open by `default-value` or `v-model`, one at a time unless `type="multiple"`.
+
+| Kind  | Props                                    |
+| ----- | ---------------------------------------- |
+| plain | Nuxt UI's defaults, with the sizes below |
+
+Sizes: Nuxt UI's accordion has no size, so the theme reads `xs` to `xl` from `data-size` on its root and draws `md` without one: `<UAccordion :items="items" data-size="sm" />`. A row is as tall as a control at that size, its icons and its gap the control's, and the content under an open item starts where the label does. Nuxt UI's `ProseAccordion` draws through `UAccordion` too, but its prose theme sets the trigger's text and adds room of its own, so it does not take this look in full.
+
+**Parts:** `leading-icon` is `leadingIcon` and `trailing-icon` `trailingIcon`. `root`, `item`, `trigger`, `label` and `content` are the slots of those names.
+
+**Deviations:**
+
+- The size is ui-vue's `data-size`, not a prop of Nuxt UI's accordion: an app that wants a size sets the attribute, and one that sets none draws `md`. Shows in the README, under the things Nuxt UI leaves to the app.
+- The trigger's header is a `div`, where the spec's is a heading at the level the page's outline gives it: Nuxt UI draws it with `as="div"` and has no prop for another element. Not recorded elsewhere in this repository yet.
+- A trigger's `aria-controls` is empty in the built gallery, where the spec's names its content: Reka UI sets it, and the gallery's page has it blank once drawn, though the content's `aria-labelledby` names its trigger. Not recorded elsewhere in this repository yet.
 
 **Parity:** passes.
 

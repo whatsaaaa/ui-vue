@@ -9,9 +9,14 @@
  */
 
 export const parts = {
+  // the items are the slots of their names, and the icons the leading and trailing ones
+  accordion: { 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon' },
   // every part is the slot of its name: the close button is the button Nuxt UI marks close
   alert: {},
   badge: { root: 'base', 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon' },
+  // the nav, a part's link and the slash between two, which the theme draws as generated content
+  // of the separator's item: every part is the slot of its name
+  breadcrumb: {},
   button: { root: 'base', 'leading-icon': 'leadingIcon', 'trailing-icon': 'trailingIcon' },
   card: {},
   // the box the check is drawn in, the required mark after the label's words, and the error's

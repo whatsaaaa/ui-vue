@@ -1,8 +1,10 @@
+import accordion from './accordion.ts'
 import alert from './alert.ts'
 import authForm from './auth-form.ts'
 import badge from './badge.ts'
 import banner from './banner.ts'
 import blogPost from './blog-post.ts'
+import breadcrumb from './breadcrumb.ts'
 import button from './button.ts'
 import card from './card.ts'
 import changelogVersion from './changelog-version.ts'
@@ -162,11 +164,13 @@ export const ui = {
       },
     },
   },
+  accordion,
   alert,
   authForm,
   badge,
   banner,
   blogPost,
+  breadcrumb,
   button,
   card,
   changelogVersion,

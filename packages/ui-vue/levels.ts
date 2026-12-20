@@ -155,7 +155,7 @@ export const components = {
   UTextarea: { family: 'form', today: 3, target: 3 },
 
   // data
-  UAccordion: { family: 'data', today: 1, target: 3 },
+  UAccordion: { family: 'data', today: 3, target: 3 },
   UCarousel: { family: 'data', today: 1, target: 1 },
   UChart: { family: 'data', today: 1, target: 1 },
   UEmpty: { family: 'data', today: 2, target: 2 },
@@ -167,7 +167,7 @@ export const components = {
   UUser: { family: 'data', today: 1, target: 2 },
 
   // navigation
-  UBreadcrumb: { family: 'navigation', today: 1, target: 3 },
+  UBreadcrumb: { family: 'navigation', today: 3, target: 3 },
   UCommandPalette: { family: 'navigation', today: 2, target: 2 },
   UFooterColumns: { family: 'navigation', today: 1, target: 1 },
   ULink: { family: 'navigation', today: 2, target: 2 },

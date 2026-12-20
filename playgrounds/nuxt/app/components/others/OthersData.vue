@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const questions = [
-  { label: 'What do I need to bring?', content: 'A laptop and its charger.', value: 'bring' },
-  { label: 'Can I cancel?', content: 'Up to a week before the first day.', value: 'cancel' },
-  { label: 'Is lunch included?', content: 'On all three days.', value: 'lunch' },
-]
-
 const talks = [
   { title: 'Forms that check themselves', speaker: 'Milica Jovanović' },
   { title: 'Tokens in three tiers', speaker: 'Nikola Petrović' },
@@ -41,10 +35,6 @@ const history = [
 </script>
 
 <template>
-  <OthersSample name="UAccordion">
-    <UAccordion :items="questions" default-value="bring" class="w-full max-w-md" />
-  </OthersSample>
-
   <OthersSample name="UCarousel">
     <!-- The arrows stand beside the slides and the dots under them, in the room left here. -->
     <div class="w-full max-w-xl px-12 pb-8">

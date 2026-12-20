@@ -1,10 +1,4 @@
 <script setup lang="ts">
-const crumbs = [
-  { label: 'Home', icon: 'i-lucide-house', to: '#navigation' },
-  { label: 'Workshops', to: '#navigation' },
-  { label: 'Forms that check themselves' },
-]
-
 const columns = [
   {
     label: 'Conference',
@@ -25,10 +19,6 @@ const columns = [
 </script>
 
 <template>
-  <OthersSample name="UBreadcrumb">
-    <UBreadcrumb :items="crumbs" />
-  </OthersSample>
-
   <OthersSample name="UFooterColumns">
     <UFooterColumns :columns="columns" class="w-full max-w-md" />
   </OthersSample>

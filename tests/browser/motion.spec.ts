@@ -326,5 +326,77 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         slow,
       ])
     })
+
+    test("an accordion's item opens at the base duration and its chevron turns with it, or both at once, and the fill under the pointer comes at once", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The accordions are in the gallery')
+      await open(page, sections({ gallery: ['accordion'] }))
+      // an item that opens as the reader presses it: Reka holds the animation of one that is open
+      // as it mounts
+      const list = page.locator('[data-spec="accordion.plain.rest"]')
+      await list.getByRole('button', { name: 'Can I cancel?' }).click()
+      const content = list.locator('[data-slot=content][data-state=open]')
+      await expect(content).toBeVisible()
+      const chevron = list
+        .getByRole('button', { name: 'Can I cancel?' })
+        .locator('[data-slot=trailingIcon]')
+      const motion = await content.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { name: style.animationName, duration: style.animationDuration }
+      })
+      const turn = await chevron.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return {
+          property: style.transitionProperty,
+          duration: style.transitionDuration,
+        }
+      })
+      const trigger = await page
+        .locator('[data-spec="accordion.plain.rest"] [data-slot=trigger]')
+        .first()
+        .evaluate((element) => getComputedStyle(element).transitionDuration)
+      const base = milliseconds(await token(page, 'duration-base'))
+      await expect(chevron).toHaveCSS('rotate', '180deg')
+      expect(milliseconds(trigger)).toBe(0)
+      if (reducedMotion === 'reduce') {
+        expect(motion.name).toBe('none')
+        expect(turn.property).toBe('none')
+      } else {
+        expect(motion.name).toBe('ws-accordion-down')
+        expect(milliseconds(motion.duration)).toBe(base)
+        expect(turn.property).toContain('transform')
+        expect(milliseconds(turn.duration)).toBe(base)
+        // the first frame of an opening item has no height: its padding does not hold a band open
+        const button = list.getByRole('button', { name: 'Can I cancel?' })
+        await button.click()
+        await expect(content).toBeHidden()
+        const first = await button.evaluate(async (element: HTMLElement) => {
+          element.click()
+          await new Promise((resolve) => requestAnimationFrame(resolve))
+          const opening = document.querySelector(
+            '[data-spec="accordion.plain.rest"] [data-slot=content][data-state=open]',
+          )
+          const animation = opening?.getAnimations()[0]
+          if (!opening || !animation) return null
+          animation.pause()
+          animation.currentTime = 0
+          return opening.getBoundingClientRect().height
+        })
+        expect(first).toBe(0)
+      }
+    })
+
+    test("a breadcrumb's link changes color at once, with or without motion", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The breadcrumbs are in the gallery')
+      await open(page, sections({ gallery: ['breadcrumb'] }))
+      const link = page.locator('[data-spec="breadcrumb.slash.rest"] a[data-slot=link]').first()
+      const duration = await link.evaluate(
+        (element) => getComputedStyle(element).transitionDuration,
+      )
+      expect(milliseconds(duration)).toBe(0)
+    })
   })
 }

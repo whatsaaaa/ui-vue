@@ -17,6 +17,40 @@
 @import './nuxt-ui.css';
 
 /*
+ * An accordion's content opens and closes with its bottom padding, not only its height: under
+ * border-box a box cannot be shorter than its padding, so animating the height alone holds a
+ * band of the padding's height, half cut, for most of the close. The side left out is the
+ * content's own padding, so a #content slot keeps whatever room it has.
+ */
+/* stylelint-disable csstools/value-no-unknown-custom-properties -- Reka UI sets the height on the element */
+@keyframes ws-accordion-down {
+  from {
+    height: 0;
+    padding-block-end: 0;
+    overflow: hidden;
+  }
+
+  to {
+    height: var(--reka-accordion-content-height);
+    overflow: hidden;
+  }
+}
+
+@keyframes ws-accordion-up {
+  from {
+    height: var(--reka-accordion-content-height);
+    overflow: hidden;
+  }
+
+  to {
+    height: 0;
+    padding-block-end: 0;
+    overflow: hidden;
+  }
+}
+/* stylelint-enable csstools/value-no-unknown-custom-properties */
+
+/*
  * The classes the component themes use, read from the themes as the build compiles them: the
  * same files an app runs, whether it has the package from the workspace or from npm.
  */

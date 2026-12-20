@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { open, resolveColor, sections } from './pages.ts'
+import { open, playground, resolveColor, sections } from './pages.ts'
 
 /** The length a CSS value resolves to, in pixels. */
 function resolveLength(page: Page, value: string) {
@@ -696,6 +696,27 @@ for (const colorScheme of ['dark', 'light'] as const) {
         expect(marks.length, section).toBeGreaterThan(0)
         for (const mark of marks) expect(mark, section).toBe(red)
       }
+    })
+
+    test("a breadcrumb's slashes stand on the same line, top to bottom, as its parts", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The breadcrumbs are in the gallery')
+      await open(page, sections({ gallery: ['breadcrumb'] }))
+      // a part carries a 2 px foot for its current line; the slash's item must have the same box,
+      // or the slash sits a pixel off the labels' baseline
+      const boxes = await page.locator('[data-spec="breadcrumb.slash.rest"]').evaluate((list) => {
+        const box = (element: Element) => {
+          const { top, bottom } = element.getBoundingClientRect()
+          return { top, bottom }
+        }
+        return {
+          part: box(list.querySelector('[data-slot=link]')!),
+          slashes: [...list.querySelectorAll('[data-slot=separator]')].map(box),
+        }
+      })
+      expect(boxes.slashes).toHaveLength(2)
+      for (const slash of boxes.slashes) expect(slash).toEqual(boxes.part)
     })
   })
 }

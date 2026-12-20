@@ -18,6 +18,8 @@ import { parts } from './parts.ts'
  * modal's, the slideover's and the popover's are in a section of the page of the open ones.
  */
 const specs: Record<keyof typeof parts, Parameters<typeof sections>[0]> = {
+  accordion: { gallery: ['accordion'] },
+  breadcrumb: { gallery: ['breadcrumb'] },
   alert: { gallery: ['alert'] },
   badge: { gallery: ['badge'] },
   button: { gallery: ['button'] },
