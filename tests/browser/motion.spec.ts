@@ -371,7 +371,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
         const button = list.getByRole('button', { name: 'Can I cancel?' })
         await button.click()
         await expect(content).toBeHidden()
-        const first = await button.evaluate(async (element) => {
+        const first = await button.evaluate(async (element: HTMLElement) => {
           element.click()
           await new Promise((resolve) => requestAnimationFrame(resolve))
           const opening = document.querySelector(
