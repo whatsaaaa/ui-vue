@@ -14,7 +14,8 @@ import { open, reportsOf } from './pages.ts'
  * Level 1 of packages/ui-vue/levels.ts, as tests over the gallery and its page of the others, in
  * both themes: axe finds no contrast failure, in forced colors every icon is painted, every part
  * with a ring keeps an edge and a control that is on differs from one that is off, the page logs
- * no error, and at 390 px no example reaches past the frame it is in.
+ * no error, and at 390 px no example reaches past the frame it is in, nor what opens from one past
+ * the viewport.
  *
  * A check a component still fails is listed with it in the levels file: it does not pass level 1
  * yet. Each test holds what it finds to that list, both ways: a failure that is not listed fails
@@ -176,6 +177,10 @@ async function states(page: Page): Promise<Finding[]> {
  * hides what reaches past its window, so the page itself never scrolls sideways, and each example
  * is measured against that box instead.
  *
+ * What opens over the page from an example is not in the frame, and is laid out against the
+ * viewport: a part of the page that is open is given, and is measured against the viewport, as
+ * far as the part clips what is in it.
+ *
  * What an example draws is measured as it is drawn: the box of each element, and each line of
  * each text, which can reach past the element it is in. What a part of the component clips or
  * scrolls inside itself is measured as far as it shows. The box that stands for a screen, in
@@ -185,17 +190,20 @@ async function states(page: Page): Promise<Finding[]> {
  *
  * A finding is the outermost part that reaches past the box: what is in it reaches with it.
  */
-async function overflows(page: Page): Promise<Finding[]> {
+async function overflows(page: Page, opened?: Locator): Promise<Finding[]> {
   await page.evaluate(() => document.fonts.ready)
   await settle(page)
-  return page.evaluate(() => {
+  const handle = await opened?.elementHandle()
+  return page.evaluate((opened) => {
     const frame = document.querySelector('.window__main > div')!
     const style = getComputedStyle(frame)
     const { left, right } = frame.getBoundingClientRect()
-    const box = {
-      left: left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
-      right: right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
-    }
+    const box = opened
+      ? { left: 0, right: document.documentElement.clientWidth }
+      : {
+          left: left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
+          right: right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
+        }
     function* ancestors(element: Element | null) {
       for (let at = element; at; at = at.parentElement) yield at
     }
@@ -212,7 +220,10 @@ async function overflows(page: Page): Promise<Finding[]> {
       return range.getClientRects()
     }
     const reaching = new Map<Element, string>()
-    for (const sample of document.querySelectorAll<HTMLElement>('[data-sample]')) {
+    const roots = opened ? [opened] : document.querySelectorAll<HTMLElement>('[data-sample]')
+    for (const sample of roots) {
+      // what is around an open part, such as the box it is placed in, does not clip it
+      const around = opened ? opened.parentElement : sample
       const walker = document.createTreeWalker(
         sample,
         NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
@@ -226,7 +237,7 @@ async function overflows(page: Page): Promise<Finding[]> {
           let [from, to] = [rect.left, rect.right]
           // as far as the parts of the component around it show it
           const start = node instanceof Element ? node.parentElement : element
-          for (let at = start; at && at !== sample; at = at.parentElement) {
+          for (let at = start; at && at !== around; at = at.parentElement) {
             const clips = getComputedStyle(at)
             if (clips.overflowX === 'visible' || at.matches('.others-screen')) continue
             const edges = at.getBoundingClientRect()
@@ -247,7 +258,7 @@ async function overflows(page: Page): Promise<Finding[]> {
         [...ancestors(element.parentElement)].every((ancestor) => !reaching.has(ancestor)),
       )
       .map(([element, detail]) => ({ ...window.partOf(element), detail }))
-  })
+  }, handle)
 }
 
 /** A window over the page. */
@@ -276,7 +287,13 @@ interface Opening {
 const openings: Opening[] = [
   {
     name: 'UDashboardSearch',
-    open: (page) => page.getByTestId('open-UDashboardSearch').click(),
+    // the button is in the sidebar, which a narrow screen keeps behind its toggle: the search
+    // opens by its shortcut there
+    open: async (page) => {
+      const button = page.getByTestId('open-UDashboardSearch')
+      if (await button.isVisible()) await button.click()
+      else await page.keyboard.press('ControlOrMeta+k')
+    },
     opened: DIALOG,
   },
   {
@@ -411,11 +428,24 @@ for (const theme of ['dark', 'light'] as const) {
     test.describe('at 390 px, the width of a phone', () => {
       test.use({ viewport: { width: 390, height: 800 } })
 
-      test('no example on the page of the others overflows the frame, but the known ones', async ({
+      test('no example on the page of the others overflows the frame, nor what opens from one the viewport, but the known ones', async ({
         page,
       }) => {
+        // the whole page, and each thing that opens from it, one after another
+        test.slow()
         await openWithSystemColors(page, PAGE)
-        expectKnown(await overflows(page), 'overflow', theme)
+        const findings = await overflows(page)
+        for (const opening of openings) {
+          const part = await opened(page, opening)
+          findings.push(
+            ...(await overflows(page, part)).map((finding) => ({
+              ...finding,
+              where: opening.name,
+            })),
+          )
+          await closed(page, part)
+        }
+        expectKnown(findings, 'overflow', theme)
       })
     })
   })
