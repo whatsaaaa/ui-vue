@@ -724,7 +724,15 @@ for (const colorScheme of ['dark', 'light'] as const) {
       )
       const findings = await page.evaluate(() => {
         const findings: string[] = []
-        const color = (near: Element, name: string) => window.systemColor(near, name)
+        // Each reading puts a probe in the page, which restyles the whole of it: a calendar's
+        // thousands of days read each color once for its section, not once for each day.
+        const colors = new Map<string, string>()
+        const color = (near: Element, name: string) => {
+          const key = `${near.closest('[id]')?.id} ${name}`
+          let value = colors.get(key)
+          if (value === undefined) colors.set(key, (value = window.systemColor(near, name)))
+          return value
+        }
 
         // every avatar, with an image or without, is a border in the text color: its fill is gone
         const avatars = [...document.querySelectorAll<HTMLElement>('#avatar [data-slot=root]')]
