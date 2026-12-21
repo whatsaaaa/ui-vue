@@ -1,5 +1,48 @@
 # @whatsaaaa/ui-vue
 
+## 1.0.0
+
+### Major Changes
+
+- [#108](https://github.com/whatsaaaa/ui-vue/pull/108) [`15ea704`](https://github.com/whatsaaaa/ui-vue/commit/15ea70486046e185d6975a638f23f60a824c7183) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - ui-vue 1.0.0. Every component of Nuxt UI follows the design system at the level recorded for it in `levels.ts`, and each level is a test: level 1 inherits the system's colors, radius and fonts, level 2 restyles the component on the system's tiers, and level 3 holds it to the system's spec. None is below its target and none fails a level 1 check at it, the internal parts included: the dropdown menu's list and the toaster at level 3, and the context menu's list at level 2.
+
+  What the release promises:
+
+  - The Nuxt UI range is `~4.13.0`, one minor.
+  - The design system range is `^1.10.0`: its minors and patches, never a new major.
+  - Breaking is a change that makes an app need a change: a component dropped below its level, a removed export, theme prop or custom property, a peer range moved to a new major of the design system or a new minor of Nuxt UI, or a higher Node version. A component raised to a higher level is a minor, and a fix is a patch.
+
+### Minor Changes
+
+- [#102](https://github.com/whatsaaaa/ui-vue/pull/102) [`5c1f58d`](https://github.com/whatsaaaa/ui-vue/commit/5c1f58d4fe22cc987404b51f016cd1c3fef0d0cb) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UBreadcrumb` and `UAccordion` follow their specs in `@whatsaaaa/design-system` 1.8.0, which the package takes as its peer, `^1.8.0`, and reach level 3.
+
+  - A breadcrumb is the system's path, `.ws-crumb`: its parts in the mono caption face in the secondary text color, a drawn slash between two in the faint text color, the text color under the pointer, and the current part in the text color over a line of the brand color. The line is a border, so forced colors keep it. A path that does not fit wraps between two parts and keeps each part whole. Nuxt UI sets `aria-current` on a part with no link only where the app passes `active: true`.
+  - An accordion is a row of mono labels as tall as a control, its icons and gap the control's, a line under each item that is a real border, a raised fill across the row under the pointer, and the open item's text under its title in the body face. The sizes `xs` to `xl` are read from `data-size` on its root, `md` without one, as Nuxt UI's accordion has no size. An item opens and closes, and its chevron turns, at the base duration only for a reader who has not asked for less motion.
+
+  What Nuxt UI and Reka UI still do otherwise, such as an accordion's header not being a heading, is recorded in `docs/specs.md`.
+
+- [#105](https://github.com/whatsaaaa/ui-vue/pull/105) [`79782b7`](https://github.com/whatsaaaa/ui-vue/commit/79782b7b17ac3d9896fc4e3c487c2e059ae2a168) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - Follows the design system 1.10.0: the dependency and the peer range are raised to `^1.10.0`, and every spec is stable in it. The gallery's table has the pinned columns the table spec now draws, at rest, on hover, on focus and chosen, and the parity test holds them to it, with the pinned head cell, the pinned body cell and the end of the focus ring mapped to their parts.
+
+- [#101](https://github.com/whatsaaaa/ui-vue/pull/101) [`3ece226`](https://github.com/whatsaaaa/ui-vue/commit/3ece226623ecca41a4c91013dc761d6799ad732c) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UToggle` is restyled on the design system's tiers, as a toggle of the toggle group is: a mono label after its icon, edged in the field border, and pressed, raised with an edge of the interactive color twice as thick, so that a pressed toggle differs from one at rest in both themes and in forced colors, where it takes the selection's colors. The toggle group draws its toggles from the same classes. The gallery has a section for it, and it reaches level 2.
+
+  `UInputRating` passes the forced-colors check it failed: a chosen star is drawn on the selection's fill in forced colors, so that it differs from an unchosen one.
+
+- [#106](https://github.com/whatsaaaa/ui-vue/pull/106) [`02b0f02`](https://github.com/whatsaaaa/ui-vue/commit/02b0f028253070084f65c9767cda3b3377215750) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - `UAvatar`, `UAvatarGroup`, `UChip`, `UUser`, `UTimeline` and `UCalendar` are on the design system's tiers (level 2), each with a gallery section, a stored screenshot and a check for axe in both themes, forced colors, keys and a phone 320 px wide.
+
+  - An avatar's initials, a chip's count and a calendar's days are in the system's text styles, not Nuxt UI's pixel sizes, and the colors are the roles' and tags': a chip is a tag's solid dot, a chosen day is by its variant and color, and an event done or under way is an avatar on the timeline's solid.
+  - A group's avatars are cut out of each other by a rim in the page color, and a user is an avatar over a name in the label style and a description in the secondary text color.
+  - In forced colors an avatar has an edge in the text color, a chip is the text color with its count in the page color, the events done or under way and a chosen day are in the selection colors, and the line ahead of an event is gray.
+  - At 320 px a timeline's words wrap and a calendar of the largest size has smaller days and arrows, so that neither goes beyond the column.
+
+### Patch Changes
+
+- [#94](https://github.com/whatsaaaa/ui-vue/pull/94) [`ee981be`](https://github.com/whatsaaaa/ui-vue/commit/ee981be86215f87310e6789357fa1d2412eccefd) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - A neutral `UBadge`, the tags of a `UInputTags` or of a `UInputMenu` of several values, and a `UAvatar` without an image keep their shape wherever they lie on the raised color. The raised color is the neutral tag's tint and Nuxt UI's neutral avatar's fill, and the fill of many a panel and control, so there they had lost their shape: only the blog post gave them an edge. Now they have a thin edge in the border color exactly when the fill directly behind them is the raised color, and never otherwise.
+
+  - The raised fills: the subtle and soft `UCard`, `UPageCard`, `UPageCTA`, `UEmpty`, `UPricingPlan` and `UBlogPost`, a highlighted plan's column of a `UPricingTable`, a neutral `UAlert` or `UBanner`, a neutral soft or subtle `UButton`, and a neutral one, ghost or outlined, under the pointer or pressed, a neutral soft or subtle `UBadge`, which gives an avatar in it the edge, a soft or subtle field, a ghost field under the pointer or with the focus, the current pill `UTabs` tab, a menu's or a list's item under the pointer, a table's row under it, a choice card under the pointer, a checked neutral choice card and a pressed toggle. A soft field's raised color at 60%, and a choice card's at 50% under the pointer, count as raised wherever they lie, on the page as on a raised panel, so an avatar in a soft field keeps its edge as the field is hovered or focused. The badges and avatars these components draw themselves take it too, as an alert's avatar, a pricing plan's badge or `UEmpty`'s icon.
+  - Every other fill turns it off for what lies on it, even inside a raised panel: an outlined field, a solid button, a file upload's field, a page card's spotlight, a tag or a button of another color, an overlay, a table, a header. A soft or subtle tag field draws its tags on the page color, so they have none. A part on no fill of its own, as a ghost page card or an outlined button at rest, takes the fill behind it. A timeline's indicator of a step done or under way, filled in the timeline's color, has none.
+  - The tag's edge is drawn inside it, so it keeps its size, and a tag field's tag the arrow keys are on shows its focus ring in its place, and the avatar's is a border inside its size, round or a file upload's tile. Colors and sizes stay as they are, and nothing changes for a tag of another color or an avatar with an image, but on the blog post, whose own edge this replaces: its badge no longer grows by its edge, a badge in another color on its raised panels no longer has one, and an author's photo there no longer has the edge it had. In forced colors every tag keeps its one edge, and the avatar keeps its edge on a raised fill.
+  - Each fill of the themes says which it is with three utilities of the stylesheet, `raised-fill`, `other-fill` and `no-fill`, in the state its color is in, so a theme that adds a fill says it the same way.
+
 ## 0.6.0
 
 ### Minor Changes
