@@ -13,7 +13,7 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-20, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt/ui` 4.13.1. All 28 specs are stable in that release, and the gallery passes each of them:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -39,7 +39,7 @@ Last checked on 2026-12-20, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/
 | [toast](#toast)                   | `UToast`, `UToaster`         | Passes | 5          |
 | [kbd](#kbd)                       | `UKbd`                       | Passes | 1          |
 | [card](#card)                     | `UCard`                      | Passes | 1          |
-| [table](#table)                   | `UTable`                     | Passes | 2          |
+| [table](#table)                   | `UTable`                     | Passes | 3          |
 | [tabs](#tabs)                     | `UTabs`                      | Passes | None       |
 | [stepper](#stepper)               | `UStepper`                   | Passes | 5          |
 | [breadcrumb](#breadcrumb)         | `UBreadcrumb`                | Passes | 3          |
@@ -498,13 +498,15 @@ One size. The title is `title` or the `#title` slot, the description `descriptio
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | plain      | `data` and `columns`                                                                                                                                                                    |
 | selectable | A first column of a `UCheckbox` in each row, named for the row, and one in the head that chooses every row, with `v-model:row-selection`, as the gallery's `TableSection.vue` builds it |
+| pinned     | A selectable table with `:column-pinning`, the checkbox column pinned at the start and an action column at the end, as the gallery's `TableSection.vue` builds it                       |
 
 One size. The loading line is `loading`, in the primary color, Nuxt UI's default `loading-color`; Nuxt UI sets `aria-busy` on the table while it loads. A row is chosen by its checkbox, not by `@select`: with a handler for its rows Nuxt UI makes each row a stop of the Tab key, which the spec's rows are not. The theme draws such a row too, outside the spec.
 
-**Parts:** a row and a cell of the body, not of the head: `tr` is `tbody tr` and `td` is `tbody td`. The loading line is `thead::after`. `root` and `th` are the slots of those names, and `amount` is the app's own element, below.
+**Parts:** a row and a cell of the body, not of the head: `tr` is `tbody tr` and `td` is `tbody td`. The loading line is `thead::after`. `root` and `th` are the slots of those names, and `amount` is the app's own element, below. The pinned variant's parts are `pinned-th`, a head cell, which is `th`; `pinned-td`, a body cell, which is `tbody td`; and `ring-end`, the end of a ringed row's focus ring, which the first and the last pinned cell draw, which is `tbody td::after`.
 
 **Deviations:**
 
+- The gallery shows the hover of a pinned row with `data-demo="hover"`, which the theme's custom variant does not reach in a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own. `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell the hover fill under that attribute, so that the parity test can read it; a real pointer needs nothing. Shows in the gallery only.
 - An amount has no slot of Nuxt UI's, so the theme cannot draw it at the end of its column in figures of one width. The app gives its column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`; the gallery also draws each amount in an element with `data-slot="amount"`, which the parity test finds. Shows in the README, under the things Nuxt UI leaves to the app.
 - A table wider than its frame cannot take the focus as its frame while a control is in it, such as the checkboxes of a selectable table, so the arrow keys cannot scroll it. Neither Nuxt UI's table nor the theme gives the frame a `tabindex`, and Chromium makes a frame that scrolls a stop of the Tab key only when nothing in it takes the focus. The theme draws the frame's focus ring, so an app can pass `tabindex="0"` to `UTable`, whose frame takes the attribute. Not recorded elsewhere in this repository yet.
 

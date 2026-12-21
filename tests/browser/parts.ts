@@ -101,7 +101,16 @@ export const parts = {
   // the track, and the fill over it, which is there only while the switch is on
   switch: { track: 'base', indicator: 'base::before' },
   // a row and a cell of the body, not of the head, and the loading bar under the head
-  table: { tr: 'tbody tr', td: 'tbody td', 'loading-bar': 'thead::after' },
+  // the row, its cell and the loading line under the head; a pinned head cell, a pinned body cell
+  // and the end of the focus ring, which the first and the last pinned cell of a ringed row draw
+  table: {
+    tr: 'tbody tr',
+    td: 'tbody td',
+    'loading-bar': 'thead::after',
+    'pinned-th': 'th',
+    'pinned-td': 'tbody td',
+    'ring-end': 'tbody td::after',
+  },
   tabs: { 'leading-icon': 'leadingIcon' },
   // the bar at the start, which the theme draws before the toast's content, inside its edge
   toast: { bar: 'root::before' },
