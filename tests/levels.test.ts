@@ -47,7 +47,7 @@ describe('the levels file', () => {
     }
   })
 
-  test('has at level 2 or 3 today exactly the components the package themes, and its internal parts', () => {
+  test('has at level 2 or 3 today exactly the components the package themes, apart from the internal parts', () => {
     const themed = Object.keys(ui)
       .filter((key) => key !== 'tv')
       .map((key) => `U${key[0]!.toUpperCase()}${key.slice(1)}`)
