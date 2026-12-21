@@ -12,82 +12,109 @@ import {
   waitForPage,
 } from './pages.ts'
 
+type Ring = {
+  again: boolean
+  element: string
+  style: string
+  width: number
+  color: string
+  offset: number
+  interactive: string
+}
+
 /**
- * The ring of the element with the focus: the design system's is two pixels of interactive,
- * three pixels out. Where the window or a bar would cut it off, as on a tab, it is drawn inside
- * the element instead. A control drawn as a card, such as a checkbox card, draws it on the card
- * around it. Its color is the interactive color of the theme where it is, which in a part of the
- * page kept in the other theme is that theme's.
+ * The ring of each element the focus reaches, read in the page as it gets it and kept there, so
+ * that the Tab key can be pressed many times for one call to the page: each call is a stop's
+ * cost, at the gallery's thousand and more stops. The design system's ring is two pixels of
+ * interactive, three pixels out. Where the window or a bar would cut it off, as on a tab, it is
+ * drawn inside the element instead. A control drawn as a card, such as a checkbox card, draws it
+ * on the card around it. Its color is the interactive color of the theme where it is, which in a
+ * part of the page kept in the other theme is that theme's.
  */
-function focusRing(page: Page) {
+function recordRings(page: Page) {
   return page.evaluate(() => {
-    const element = document.activeElement
-    if (!element || element === document.body) return null
-    let ringed: Element = element
-    for (let parent = element.parentElement, depth = 0; parent && depth < 3; depth++) {
-      if (getComputedStyle(ringed).outlineStyle !== 'none') break
-      if (getComputedStyle(parent).outlineStyle !== 'none') ringed = parent
-      parent = parent.parentElement
-    }
-    // Found by a set in the page, not by the element's place among the page's: counting the
-    // elements before it takes as long as the gallery is big, at each of its stops. It is read
-    // here, not by a call of its own: each call to the page is a stop's cost too.
-    const visited = ((window as { visitedByTab?: WeakSet<Element> }).visitedByTab ??= new WeakSet())
-    const again = visited.has(element)
-    visited.add(element)
-    const style = getComputedStyle(ringed)
-    // A probe put in the body costs a style pass over the whole page at each of the gallery's
-    // thousand stops, about a seventh of the test's time; the same value is read once.
-    const variable = style.getPropertyValue('--ws-color-interactive')
-    const cache = ((window as { interactiveColors?: Map<string, string> }).interactiveColors ??=
-      new Map())
-    let interactive = cache.get(variable)
-    if (interactive === undefined) {
-      const probe = document.createElement('span')
-      probe.style.color = variable
-      document.body.append(probe)
-      interactive = getComputedStyle(probe).color
-      probe.remove()
-      cache.set(variable, interactive)
-    }
-    return {
-      again,
-      element: `${element.tagName.toLowerCase()} ${element.getAttribute('aria-label') ?? element.textContent?.trim().slice(0, 30) ?? ''}`,
-      style: style.outlineStyle,
-      width: parseFloat(style.outlineWidth),
-      color: style.outlineColor,
-      offset: parseFloat(style.outlineOffset),
-      interactive,
-    }
+    const rings: Ring[] = []
+    // Found by a set, not by the element's place among the page's: counting the elements before
+    // it takes as long as the gallery is big, at each of its stops.
+    const visited = new WeakSet<Element>()
+    // A probe put in the body costs a style pass over the whole page, so the same value is read
+    // once.
+    const colors = new Map<string, string>()
+    document.addEventListener('focusin', () => {
+      const element = document.activeElement
+      if (!element || element === document.body) return
+      let ringed: Element = element
+      for (let parent = element.parentElement, depth = 0; parent && depth < 3; depth++) {
+        if (getComputedStyle(ringed).outlineStyle !== 'none') break
+        if (getComputedStyle(parent).outlineStyle !== 'none') ringed = parent
+        parent = parent.parentElement
+      }
+      const again = visited.has(element)
+      visited.add(element)
+      const style = getComputedStyle(ringed)
+      const variable = style.getPropertyValue('--ws-color-interactive')
+      let interactive = colors.get(variable)
+      if (interactive === undefined) {
+        const probe = document.createElement('span')
+        probe.style.color = variable
+        document.body.append(probe)
+        interactive = getComputedStyle(probe).color
+        probe.remove()
+        colors.set(variable, interactive)
+      }
+      rings.push({
+        again,
+        element: `${element.tagName.toLowerCase()} ${element.getAttribute('aria-label') ?? element.textContent?.trim().slice(0, 30) ?? ''}`,
+        style: style.outlineStyle,
+        width: parseFloat(style.outlineWidth),
+        color: style.outlineColor,
+        offset: parseFloat(style.outlineOffset),
+        interactive,
+      })
+    })
+    ;(window as unknown as { takeRings: () => Ring[] }).takeRings = () => rings.splice(0)
   })
 }
 
-/** How many stops the Tab key may make before the focus comes round: the gallery has some 1,100. */
-const MAX_STOPS = 1500
+/** How many stops the Tab key may make before the focus comes round: the gallery has over a thousand. */
+const MAX_STOPS = 2000
+
+/** The stops between two readings of the rings kept in the page. */
+const BATCH = 25
 
 test('every control the Tab key reaches shows the focus ring', async ({ page }) => {
-  // a stop takes a reading of the page
+  // a stop takes a press of the key and a reading of its ring
   test.slow()
   await open(page)
+  await recordRings(page)
   let seen = 0
   let stops = 0
+  let round = false
   // Tab through the whole page, until the focus comes round to where it started.
-  for (; stops < MAX_STOPS; stops++) {
-    await page.keyboard.press('Tab')
-    const ring = await focusRing(page)
-    if (!ring) continue
-    if (ring.again) break
-    seen++
-    expect(ring.style, `${ring.element} has a ring`).toBe('solid')
-    expect(ring.width, `${ring.element} has a ring two pixels wide`).toBe(2)
-    expect(ring.color, `${ring.element} has a ring in the interactive color`).toBe(ring.interactive)
-    expect([3, -2], `${ring.element} has a ring three pixels out, or inside itself`).toContain(
-      ring.offset,
+  while (!round && stops < MAX_STOPS) {
+    for (let press = 0; press < BATCH; press++, stops++) await page.keyboard.press('Tab')
+    const rings = await page.evaluate(() =>
+      (window as unknown as { takeRings: () => Ring[] }).takeRings(),
     )
+    for (const ring of rings) {
+      if (ring.again) {
+        round = true
+        break
+      }
+      seen++
+      expect(ring.style, `${ring.element} has a ring`).toBe('solid')
+      expect(ring.width, `${ring.element} has a ring two pixels wide`).toBe(2)
+      expect(ring.color, `${ring.element} has a ring in the interactive color`).toBe(
+        ring.interactive,
+      )
+      expect([3, -2], `${ring.element} has a ring three pixels out, or inside itself`).toContain(
+        ring.offset,
+      )
+    }
   }
   // all of the gallery, and the eight stops of the Vue page
   expect(seen).toBeGreaterThanOrEqual(playground(test.info()) === 'nuxt' ? 100 : 8)
-  expect(stops).toBeLessThan(MAX_STOPS)
+  expect(round, 'the focus came round before the stops ran out').toBe(true)
 })
 
 test.describe('the gallery', () => {
