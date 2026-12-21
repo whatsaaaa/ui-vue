@@ -34,6 +34,19 @@
 }
 
 /*
+ * A pinned cell of a table marked data-demo="hover" takes its row's hover fill too. The theme gives
+ * the cell its fill from the row's real :hover, in a selector of its own, which the custom variant
+ * above does not reach. A chosen row's cell keeps the chosen fill, which the theme sets as
+ * important.
+ */
+[data-demo~='hover']
+  tbody
+  tr:is(:has(> td:first-child [role='checkbox']), [data-selectable='true'])
+  > td:not([data-pinned='false']) {
+  background-color: var(--ws-table-row-bg-hover);
+}
+
+/*
  * The focus from the pointer too, as a click puts it on a segment of a date field: on the marked
  * part alone, as it is on one part at a time.
  */

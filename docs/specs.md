@@ -13,7 +13,7 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-20, against `@whatsaaaa/design-system` 1.9.0 and `@nuxt/ui` 4.13.1:
+Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt/ui` 4.13.1. All 27 specs are stable in that release, and the gallery passes each of them:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -60,6 +60,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
 - The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover, a tooltip or a menu open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
+- The gallery shows a hover it cannot draw with a pointer, the hover of a row, with `data-demo="hover"`. The gallery's custom hover variant does not reach a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own, so `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell of a row of such a table the hover fill under that attribute. A real pointer needs nothing of it.
 
 ## Button
 
@@ -498,10 +499,11 @@ One size. The title is `title` or the `#title` slot, the description `descriptio
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | plain      | `data` and `columns`                                                                                                                                                                    |
 | selectable | A first column of a `UCheckbox` in each row, named for the row, and one in the head that chooses every row, with `v-model:row-selection`, as the gallery's `TableSection.vue` builds it |
+| pinned     | A selectable table with `:column-pinning`, the checkbox column pinned at the start and an action column at the end, as the gallery's `TableSection.vue` builds it                       |
 
 One size. The loading line is `loading`, in the primary color, Nuxt UI's default `loading-color`; Nuxt UI sets `aria-busy` on the table while it loads. A row is chosen by its checkbox, not by `@select`: with a handler for its rows Nuxt UI makes each row a stop of the Tab key, which the spec's rows are not. The theme draws such a row too, outside the spec.
 
-**Parts:** a row and a cell of the body, not of the head: `tr` is `tbody tr` and `td` is `tbody td`. The loading line is `thead::after`. `root` and `th` are the slots of those names, and `amount` is the app's own element, below.
+**Parts:** a row and a cell of the body, not of the head: `tr` is `tbody tr` and `td` is `tbody td`. The loading line is `thead::after`. `root` and `th` are the slots of those names, and `amount` is the app's own element, below. The pinned variant's parts are `pinned-th`, a head cell, which is `th`; `pinned-td`, a body cell, which is `tbody td`; and `ring-end`, the end of a ringed row's focus ring, which the first and the last pinned cell draw, which is `tbody td::after`.
 
 **Deviations:**
 
