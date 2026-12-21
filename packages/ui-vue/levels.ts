@@ -335,7 +335,7 @@ export const components = {
   // internal
   UContextMenuContent: {
     family: 'internal',
-    today: 1,
+    today: 2,
     target: 2,
     unshown: {
       why: 'part',
@@ -345,7 +345,7 @@ export const components = {
   },
   UDropdownMenuContent: {
     family: 'internal',
-    today: 1,
+    today: 3,
     target: 3,
     unshown: {
       why: 'part',
@@ -370,7 +370,7 @@ export const components = {
   },
   UToaster: {
     family: 'internal',
-    today: 1,
+    today: 3,
     target: 3,
     unshown: {
       why: 'part',

@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and forty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle, avatar, avatar group, chip, user, timeline, calendar) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. Every component of Nuxt UI follows the design system at the level `packages/ui-vue/levels.ts` records for it: level 1 inherits its colors, radius and fonts, level 2 restyles it on the system's tiers, and level 3 holds it to a spec of the system, and a test checks each. Twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and forty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle, avatar, avatar group, chip, user, timeline, calendar) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -21,7 +21,7 @@ An app adds the package next to Nuxt UI, and with it the design system and Tailw
 pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.10.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
-The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. Until the design system's 1.0.0, a release works with one minor of it too.
+The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. A release works with the design system's range too, `^1.10.0`: any minor and patch from 1.10.0 up to the next major.
 
 On Nuxt, the config takes the theme and the head script, and names the app's stylesheet:
 
@@ -139,8 +139,8 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Color mode     | 5          | 0             | 0             | 5             | 5                        | 0                    | 0                  | 0                 | 0                 | 5                 |
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
-| Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 28            | 43            | 115           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
+| Internal parts | 5          | 2             | 1             | 2             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
+| **All**        | 186        | 30            | 44            | 112           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -331,15 +331,22 @@ A component that is not in the gallery is counted apart from the ones that pass 
 | `ProseTr`                   | Prose          | 1     | 1         | Others               | Yes                                   |
 | `ProseUl`                   | Prose          | 1     | 1         | Others               | Yes                                   |
 | `ProseWarning`              | Prose          | 1     | 1         | Others               | Yes                                   |
-| `UContextMenuContent`       | Internal parts | 1     | 2         | No: an internal part | Yes (checked through `UContextMenu`)  |
-| `UDropdownMenuContent`      | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UDropdownMenu`) |
+| `UContextMenuContent`       | Internal parts | 2     | 2         | No: an internal part | Yes (checked through `UContextMenu`)  |
+| `UDropdownMenuContent`      | Internal parts | 3     | 3         | No: an internal part | Yes (checked through `UDropdownMenu`) |
 | `ULinkBase`                 | Internal parts | 1     | 1         | No: an internal part | Yes (checked through `ULink`)         |
 | `UOverlayProvider`          | Internal parts | 1     | 1         | No: draws nothing    | Not checked: draws nothing            |
-| `UToaster`                  | Internal parts | 1     | 3         | No: an internal part | Yes (checked through `UToast`)        |
+| `UToaster`                  | Internal parts | 3     | 3         | No: an internal part | Yes (checked through `UToast`)        |
 
 </details>
 
 <!-- levels:end -->
+
+## What 1.0.0 promises
+
+- Every component of Nuxt UI is at the level `packages/ui-vue/levels.ts` records for it, none below its target and none failing a level 1 check at it.
+- The Nuxt UI range is `~4.13.0`: one minor, the one the tests pass on. A new minor of Nuxt UI comes with a new minor of the package.
+- The design system range is `^1.10.0`: its minors and patches, never a new major.
+- Breaking is what makes an app that follows the install above need a change: dropping a component's level, renaming or removing an export, a prop of a theme or a CSS custom property, raising the peer ranges past what is named here (a new major of the design system, a new minor of Nuxt UI), or raising the Node version. Raising a component's level, which changes how it looks, is a minor. A fix is a patch.
 
 ## Working on it
 

@@ -15,7 +15,11 @@ import { open, resolveColor, sections } from './pages.ts'
  */
 
 const entries = Object.entries(components) as [string, ComponentLevels][]
-const levelTwo = entries.filter(([, { today }]) => today === 2).map(([name]) => name)
+// An internal part at level 2 is the level of the component that draws it: it has no theme of its
+// own and no section of the gallery, so the checks over a theme and a section leave it out.
+const levelTwo = entries
+  .filter(([, { today, unshown }]) => today === 2 && !unshown)
+  .map(([name]) => name)
 
 /** The section of the gallery a component has, by the name of its theme: #pin-input, #page-cta. */
 const sectionOf = (name: string) =>

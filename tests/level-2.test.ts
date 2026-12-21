@@ -18,7 +18,11 @@ import { ui } from '../packages/ui-vue/src/index.ts'
 const NUXT_UI_THEMES = join(import.meta.dirname, '../playgrounds/nuxt/.nuxt/ui')
 
 const entries = Object.entries(components) as [string, ComponentLevels][]
-const levelTwo = entries.filter(([, { today }]) => today === 2).map(([name]) => name)
+// An internal part at level 2 is the level of the component that draws it: it has no theme of its
+// own and no section of the gallery, so the checks over a theme and a section leave it out.
+const levelTwo = entries
+  .filter(([, { today, unshown }]) => today === 2 && !unshown)
+  .map(([name]) => name)
 
 /**
  * The key of a component in the config, and the file of its theme: pinInput, pin-input, and

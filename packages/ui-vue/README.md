@@ -2,7 +2,7 @@
 
 # @whatsaaaa/ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and forty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle, avatar, avatar group, chip, user, timeline, calendar) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. Every component of Nuxt UI follows the design system at the level `packages/ui-vue/levels.ts` records for it: level 1 inherits its colors, radius and fonts, level 2 restyles it on the system's tiers, and level 3 holds it to a spec of the system, and a test checks each. Twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and forty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle, avatar, avatar group, chip, user, timeline, calendar) are restyled on its tiers.
 
 ## Install
 
@@ -10,7 +10,7 @@
 pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.10.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
-The versions are the package's peer ranges: a release works with one minor of Nuxt UI and, until the design system's 1.0.0, one minor of it.
+The versions are the package's peer ranges: a release works with one minor of Nuxt UI, `~4.13.0`, and the design system's range `^1.10.0`, its minors and patches up to the next major. Breaking is a change that needs an app to change: a component dropped below its level, a removed export, a new major of the design system or a new minor of Nuxt UI as the peer, or a higher Node version.
 
 The package brings three things:
 
