@@ -18,10 +18,13 @@ import { forcedEdge } from './shared.ts'
  */
 
 /**
- * The type of one size, set on the avatar, where Nuxt UI sets its own: the initials take it and
- * the icon, drawn at 1em, scales with it.
+ * The type and the icon of one size, set on the avatar, where Nuxt UI sets its own: the initials
+ * take the type, and the icon one of the system's two sizes, 16 px up to xl and 20 px above.
  */
-const type = (text: string) => ({ root: text })
+const type = (text: string, icon: 'size-icon' | 'size-icon-lg' = 'size-icon') => ({
+  root: text,
+  icon,
+})
 
 /**
  * The initials and the icon take the text color of the avatar, which a part around it, a
@@ -66,8 +69,8 @@ export default {
       md: type('text-label-sm'),
       lg: type('text-label'),
       xl: type('text-label'),
-      '2xl': type('text-label'),
-      '3xl': type('text-body-sm'),
+      '2xl': type('text-label', 'size-icon-lg'),
+      '3xl': type('text-body-sm', 'size-icon-lg'),
     },
   },
 }

@@ -150,24 +150,32 @@ for (const theme of ['dark', 'light'] as const) {
   test.describe(`in forced colors, on a ${theme} system`, () => {
     test.use({ colorScheme: theme, forcedColors: 'active' })
 
+    // The components whose section has a part that is chosen or current beside one at rest, which
+    // a run of its own must find: a run that finds none passes whatever the paint. A calendar's
+    // day is marked by an attribute this pairing does not read, and a timeline's item has a
+    // line and an indicator that differ with its place, so a pair of them is unlike whatever the
+    // paint of its state: forced-colors.spec.ts checks those two.
+    const paired = ['UInputTags', 'UListbox', 'UToggle', 'UTree']
     // On the gallery each component has its own run, on its section alone, as the keys tests do:
     // two screenshots of each pair, of which a section of many colors and sizes has dozens, would
     // make one run over all of them as long as the rest of the suite. The page of open lists has
     // few, and is one run.
     const runs = [
       ...levelTwo.map((name) => ({
+        name,
         title: `${name} on its own`,
         url: sections({ gallery: [sectionOf(name).slice(1)] }),
         ids: [sectionOf(name)],
       })),
-      { title: 'on /open', url: '/open', ids: levelTwo.map(sectionOf) },
+      { name: '/open', title: 'on /open', url: '/open', ids: levelTwo.map(sectionOf) },
     ]
-    for (const { title, url, ids } of runs)
+    for (const { name, title, url, ids } of runs)
       test(`an example that is checked, current or selected is painted unlike one at rest, ${title}`, async ({
         page,
       }) => {
         await openWithSystemColors(page, url)
         const pairs = await statePairs(page, ids)
+        if (ids.length > 1 || paired.includes(name)) expect(pairs.length).toBeGreaterThan(0)
         const alikePairs: string[] = []
         for (const { name, on, off } of pairs) {
           const [one, other] = [on, off].map((mark) => page.locator(`[data-level-state="${mark}"]`))

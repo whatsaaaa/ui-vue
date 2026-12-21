@@ -36,8 +36,8 @@ function focusRing(page: Page) {
     const again = visited.has(element)
     visited.add(element)
     const style = getComputedStyle(ringed)
-    // A probe put in the body costs a style pass over the whole page, which at each of the
-    // gallery's thousand stops is most of the test's time; the same value is read once.
+    // A probe put in the body costs a style pass over the whole page at each of the gallery's
+    // thousand stops, about a seventh of the test's time; the same value is read once.
     const variable = style.getPropertyValue('--ws-color-interactive')
     const cache = ((window as { interactiveColors?: Map<string, string> }).interactiveColors ??=
       new Map())

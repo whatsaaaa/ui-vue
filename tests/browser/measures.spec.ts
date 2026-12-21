@@ -727,7 +727,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
  * initials; a chip with a count is a pill at least a pill's height; a calendar marks today by more
  * than its color.
  */
-test("an avatar's nine sizes are 16 to 48 px, its initials in mono in the system's text styles", async ({
+test("an avatar's nine sizes are 16 to 48 px, its initials in mono in the system's text styles, its icon at the system's icon sizes", async ({
   page,
 }) => {
   await open(page, sections({ gallery: ['avatar'] }))
@@ -747,6 +747,14 @@ test("an avatar's nine sizes are 16 to 48 px, its initials in mono in the system
     const initials = avatar.locator('[data-slot=fallback]')
     await expect.soft(initials, size).toHaveCSS('font-size', `${types[index]}px`)
     await expect.soft(initials, size).toHaveCSS('font-family', /mono/i)
+    // the icon is one of the system's two sizes: 16 px up to xl, 20 px above
+    const icon = page
+      .locator('#avatar figure', { has: page.getByText(size, { exact: true }) })
+      .nth(1)
+      .locator('[data-slot=icon]')
+    const iconBox = await icon.boundingBox()
+    expect.soft(iconBox?.width, `${size} icon`).toBe(index <= 6 ? 16 : 20)
+    expect.soft(iconBox?.height, `${size} icon`).toBe(index <= 6 ? 16 : 20)
   }
 })
 
