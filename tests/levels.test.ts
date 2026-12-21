@@ -47,23 +47,24 @@ describe('the levels file', () => {
     }
   })
 
-  test('has at level 2 or 3 today exactly the components the package themes', () => {
+  test('has at level 2 or 3 today exactly the components the package themes, and its internal parts', () => {
     const themed = Object.keys(ui)
       .filter((key) => key !== 'tv')
       .map((key) => `U${key[0]!.toUpperCase()}${key.slice(1)}`)
     expect(themed.length).toBeGreaterThan(10)
     expect(
       entries
-        .filter(([, component]) => component.today > 1)
+        .filter(([, component]) => component.today > 1 && component.unshown?.why !== 'part')
         .map(([name]) => name)
         .sort(),
     ).toEqual(themed.sort())
   })
 
-  test('gives a reason for a component the gallery does not show, which is then at level 1', () => {
+  test('gives a reason for a component the gallery does not show: one that draws nothing is at level 1, a part at the level of the component that draws it', () => {
+    const byName: Record<string, ComponentLevels> = components
     for (const [name, { today, unshown }] of entries)
       if (unshown) {
-        expect(today, name).toBe(1)
+        expect(today, name).toBe(unshown.why === 'part' ? byName[unshown.drawnBy]!.today : 1)
         expect(unshown.note, name).not.toBe('')
       }
   })
