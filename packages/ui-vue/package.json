@@ -54,7 +54,7 @@
     "@whatsaaaa/design-system": "^1.8.0",
     "@whatsaaaa/tsconfig": "^1.0.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.0",
     "vue": "^3.5.45"
   },
   "peerDependencies": {
