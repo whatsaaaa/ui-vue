@@ -168,7 +168,6 @@ for (const theme of ['dark', 'light'] as const) {
       }) => {
         await openWithSystemColors(page, url)
         const pairs = await statePairs(page, ids)
-        console.log('PAIRS', title, pairs.length)
         const alikePairs: string[] = []
         for (const { name, on, off } of pairs) {
           const [one, other] = [on, off].map((mark) => page.locator(`[data-level-state="${mark}"]`))
