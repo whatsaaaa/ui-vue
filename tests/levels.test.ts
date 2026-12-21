@@ -60,11 +60,14 @@ describe('the levels file', () => {
     ).toEqual(themed.sort())
   })
 
-  test('gives a reason for a component the gallery does not show: one that draws nothing is at level 1, a part at the level of the component that draws it', () => {
+  test('gives a reason for a component the gallery does not show: one that draws nothing is at level 1, a part at its level for 1.0.0, no higher than the component that draws it', () => {
     const byName: Record<string, ComponentLevels> = components
-    for (const [name, { today, unshown }] of entries)
+    for (const [name, { today, target, unshown }] of entries)
       if (unshown) {
-        expect(today, name).toBe(unshown.why === 'part' ? byName[unshown.drawnBy]!.today : 1)
+        if (unshown.why === 'part') {
+          expect(today, name).toBe(target)
+          expect(today, name).toBeLessThanOrEqual(byName[unshown.drawnBy]!.today)
+        } else expect(today, name).toBe(1)
         expect(unshown.note, name).not.toBe('')
       }
   })
