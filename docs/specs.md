@@ -13,7 +13,7 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt/ui` 4.13.1. All 28 specs are stable in that release, and the gallery passes each of them:
+Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt/ui` 4.13.1. All 27 specs are stable in that release, and the gallery passes each of them:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
@@ -39,7 +39,7 @@ Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt
 | [toast](#toast)                   | `UToast`, `UToaster`         | Passes | 5          |
 | [kbd](#kbd)                       | `UKbd`                       | Passes | 1          |
 | [card](#card)                     | `UCard`                      | Passes | 1          |
-| [table](#table)                   | `UTable`                     | Passes | 3          |
+| [table](#table)                   | `UTable`                     | Passes | 2          |
 | [tabs](#tabs)                     | `UTabs`                      | Passes | None       |
 | [stepper](#stepper)               | `UStepper`                   | Passes | 5          |
 | [breadcrumb](#breadcrumb)         | `UBreadcrumb`                | Passes | 3          |
@@ -60,6 +60,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
 - The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover, a tooltip or a menu open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
+- The gallery shows a hover it cannot draw with a pointer, the hover of a row, with `data-demo="hover"`. The theme's custom variant does not reach a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own, so `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell of a row of such a table the hover fill under that attribute. A real pointer needs nothing of it.
 
 ## Button
 
@@ -506,7 +507,6 @@ One size. The loading line is `loading`, in the primary color, Nuxt UI's default
 
 **Deviations:**
 
-- The gallery shows the hover of a pinned row with `data-demo="hover"`, which the theme's custom variant does not reach in a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own. `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell the hover fill under that attribute, so that the parity test can read it; a real pointer needs nothing. Shows in the gallery only.
 - An amount has no slot of Nuxt UI's, so the theme cannot draw it at the end of its column in figures of one width. The app gives its column `meta: { class: { th: 'text-end', td: 'text-end tabular-nums' } }`; the gallery also draws each amount in an element with `data-slot="amount"`, which the parity test finds. Shows in the README, under the things Nuxt UI leaves to the app.
 - A table wider than its frame cannot take the focus as its frame while a control is in it, such as the checkboxes of a selectable table, so the arrow keys cannot scroll it. Neither Nuxt UI's table nor the theme gives the frame a `tabindex`, and Chromium makes a frame that scrolls a stop of the Tab key only when nothing in it takes the focus. The theme draws the frame's focus ring, so an app can pass `tabindex="0"` to `UTable`, whose frame takes the attribute. Not recorded elsewhere in this repository yet.
 

@@ -42,7 +42,7 @@
 [data-demo~='hover']
   tbody
   tr:is(:has(> td:first-child [role='checkbox']), [data-selectable='true'])
-  > td[data-pinned] {
+  > td:not([data-pinned='false']) {
   background-color: var(--ws-table-row-bg-hover);
 }
 

@@ -337,6 +337,38 @@ for (const { name, use } of systems) {
       await expectNoEndBetween(page, row)
     })
 
+    test("a pinned cell takes its row's hover fill under the pointer, as the theme draws it", async ({
+      page,
+    }) => {
+      await open(page, sections({ gallery: ['table'] }))
+      const table = page.getByTestId('table-pinned')
+      await table.scrollIntoViewIfNeeded()
+      const row = table.locator('tbody tr').nth(2)
+      await page.mouse.move(0, 0)
+
+      // the hover token as the page paints it, which forced colors may change, in a box of its own
+      const hoverFill = () =>
+        page.evaluate(() => {
+          const probe = document.body.appendChild(document.createElement('div'))
+          probe.style.backgroundColor = 'var(--ws-table-row-bg-hover)'
+          const fill = getComputedStyle(probe).backgroundColor
+          probe.remove()
+          return fill
+        })
+      const pinnedFills = () =>
+        row
+          .locator(':scope > td:not([data-pinned=false])')
+          .evaluateAll((cells) => cells.map((cell) => getComputedStyle(cell).backgroundColor))
+
+      // a real pointer, on a cell that scrolls: no demo marker is on this table
+      await row.locator(':scope > td[data-pinned=false]').first().hover()
+      const hovered = await pinnedFills()
+      expect(hovered, 'both pinned cells of the hovered row').toHaveLength(2)
+      expect(new Set(hovered), 'the pinned cells are of one fill, the hover fill').toEqual(
+        new Set([await hoverFill()]),
+      )
+    })
+
     test("a pinned cell hides what scrolls under it, in its row's fill, at rest and once chosen", async ({
       page,
     }) => {

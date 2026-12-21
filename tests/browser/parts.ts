@@ -100,7 +100,6 @@ export const parts = {
   slider: { fill: 'range' },
   // the track, and the fill over it, which is there only while the switch is on
   switch: { track: 'base', indicator: 'base::before' },
-  // a row and a cell of the body, not of the head, and the loading bar under the head
   // the row, its cell and the loading line under the head; a pinned head cell, a pinned body cell
   // and the end of the focus ring, which the first and the last pinned cell of a ringed row draw
   table: {
