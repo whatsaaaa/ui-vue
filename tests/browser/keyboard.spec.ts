@@ -29,13 +29,29 @@ function focusRing(page: Page) {
       if (getComputedStyle(parent).outlineStyle !== 'none') ringed = parent
       parent = parent.parentElement
     }
+    // Found by a set in the page, not by the element's place among the page's: counting the
+    // elements before it takes as long as the gallery is big, at each of its stops. It is read
+    // here, not by a call of its own: each call to the page is a stop's cost too.
+    const visited = ((window as { visitedByTab?: WeakSet<Element> }).visitedByTab ??= new WeakSet())
+    const again = visited.has(element)
+    visited.add(element)
     const style = getComputedStyle(ringed)
-    const probe = document.createElement('span')
-    probe.style.color = style.getPropertyValue('--ws-color-interactive')
-    document.body.append(probe)
-    const interactive = getComputedStyle(probe).color
-    probe.remove()
+    // A probe put in the body costs a style pass over the whole page, which at each of the
+    // gallery's thousand stops is most of the test's time; the same value is read once.
+    const variable = style.getPropertyValue('--ws-color-interactive')
+    const cache = ((window as { interactiveColors?: Map<string, string> }).interactiveColors ??=
+      new Map())
+    let interactive = cache.get(variable)
+    if (interactive === undefined) {
+      const probe = document.createElement('span')
+      probe.style.color = variable
+      document.body.append(probe)
+      interactive = getComputedStyle(probe).color
+      probe.remove()
+      cache.set(variable, interactive)
+    }
     return {
+      again,
       element: `${element.tagName.toLowerCase()} ${element.getAttribute('aria-label') ?? element.textContent?.trim().slice(0, 30) ?? ''}`,
       style: style.outlineStyle,
       width: parseFloat(style.outlineWidth),
@@ -46,26 +62,22 @@ function focusRing(page: Page) {
   })
 }
 
-/** How many stops the Tab key may make before the focus comes round: the gallery has some 860. */
-const MAX_STOPS = 1200
+/** How many stops the Tab key may make before the focus comes round: the gallery has some 1,100. */
+const MAX_STOPS = 1500
 
 test('every control the Tab key reaches shows the focus ring', async ({ page }) => {
   // a stop takes a reading of the page
   test.slow()
   await open(page)
-  const seen = new Set<string>()
+  let seen = 0
   let stops = 0
   // Tab through the whole page, until the focus comes round to where it started.
   for (; stops < MAX_STOPS; stops++) {
     await page.keyboard.press('Tab')
     const ring = await focusRing(page)
     if (!ring) continue
-    const id = await page.evaluate(() => {
-      const element = document.activeElement!
-      return [...document.querySelectorAll('*')].indexOf(element).toString()
-    })
-    if (seen.has(id)) break
-    seen.add(id)
+    if (ring.again) break
+    seen++
     expect(ring.style, `${ring.element} has a ring`).toBe('solid')
     expect(ring.width, `${ring.element} has a ring two pixels wide`).toBe(2)
     expect(ring.color, `${ring.element} has a ring in the interactive color`).toBe(ring.interactive)
@@ -74,7 +86,7 @@ test('every control the Tab key reaches shows the focus ring', async ({ page }) 
     )
   }
   // all of the gallery, and the eight stops of the Vue page
-  expect(seen.size).toBeGreaterThanOrEqual(playground(test.info()) === 'nuxt' ? 100 : 8)
+  expect(seen).toBeGreaterThanOrEqual(playground(test.info()) === 'nuxt' ? 100 : 8)
   expect(stops).toBeLessThan(MAX_STOPS)
 })
 
