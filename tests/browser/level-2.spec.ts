@@ -152,9 +152,9 @@ for (const theme of ['dark', 'light'] as const) {
 
     // The components whose section has a part that is chosen or current beside one at rest, which
     // a run of its own must find: a run that finds none passes whatever the paint. A calendar's
-    // day is marked by an attribute this pairing does not read, and a timeline's item has a
-    // line and an indicator that differ with its place, so a pair of them is unlike whatever the
-    // paint of its state: forced-colors.spec.ts checks those two.
+    // chosen day has aria-selected, but the days at rest have none, so nothing pairs with it, and
+    // a timeline's item has a line and an indicator that differ with its place, so a pair of them
+    // is unlike whatever the paint of its state: forced-colors.spec.ts checks those two.
     const paired = ['UInputTags', 'UListbox', 'UToggle', 'UTree']
     // On the gallery each component has its own run, on its section alone, as the keys tests do:
     // two screenshots of each pair, of which a section of many colors and sizes has dozens, would

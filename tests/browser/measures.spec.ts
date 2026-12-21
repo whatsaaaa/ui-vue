@@ -758,6 +758,19 @@ test("an avatar's nine sizes are 16 to 48 px, its initials in mono in the system
   }
 })
 
+test("a file upload's drop-area icon is the control's icon size, 20 px at lg and xl", async ({
+  page,
+}) => {
+  await open(page, sections({ gallery: ['file-upload'] }))
+  for (const size of ['lg', 'xl']) {
+    const field = page
+      .getByText(`size ${size}`, { exact: true })
+      .locator('xpath=ancestor::*[@data-slot="root"][1]')
+    const box = await field.locator('[data-slot=avatar] [data-slot=icon]').boundingBox()
+    expect.soft([box?.width, box?.height], size).toEqual([20, 20])
+  }
+})
+
 test('a chip is a dot of its size, and one with a count a pill at least 16 px tall and as wide', async ({
   page,
 }) => {
