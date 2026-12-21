@@ -60,7 +60,7 @@ pnpm exec playwright test tests/browser/spec.spec.ts --project=nuxt
 - A state the pointer or the keyboard draws, hover, active or focus, has no prop. `disabled` and `loading` are props of the component.
 - A field, a checkbox or a radio group in error has its `error` on the `UFormField` around it, which draws the error and gives the control its invalid edge. `required` on the `UFormField`, or on a checkbox or a radio group itself, draws the required mark.
 - The gallery marks each example with its id in `data-spec`, as the specs' gallery contract asks, and draws a list, a window, a popover, a tooltip or a menu open in place with `open` and `:portal="false"`, and its toasts open with `open` in a `UToaster` of their own with `:portal="false"`. An app needs none of it.
-- The gallery shows a hover it cannot draw with a pointer, the hover of a row, with `data-demo="hover"`. The theme's custom variant does not reach a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own, so `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell of a row of such a table the hover fill under that attribute. A real pointer needs nothing of it.
+- The gallery shows a hover it cannot draw with a pointer, the hover of a row, with `data-demo="hover"`. The gallery's custom hover variant does not reach a pinned cell, whose fill comes from the row's real `:hover` in a selector of its own, so `playgrounds/nuxt/app/assets/css/main.css` gives a pinned cell of a row of such a table the hover fill under that attribute. A real pointer needs nothing of it.
 
 ## Button
 
