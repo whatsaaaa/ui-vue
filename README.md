@@ -2,7 +2,7 @@
 
 # ui-vue
 
-[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and thirty-seven more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle) are restyled on its tiers.
+[Nuxt UI](https://ui.nuxt.com) themed with the [Whatsaaaa design system](https://github.com/whatsaaaa/design-system), for Vue and Nuxt. A trial: twenty-six core components (button, badge, alert, key cap, input, text area, number field, select and select menu, checkbox, checkbox group, radio group, switch, toggle group, slider, card, modal, slideover, popover, tooltip, dropdown menu, toast, table, tabs, stepper, breadcrumb, accordion) take the system's terminal look through Nuxt UI's central config, in both themes, held to its specs, and forty-three more (pin input, input tags, input menu, input date, input time, file upload, field group, progress bar, banner, separator, skeleton, empty state, drawer, page hero, page header, page section, page call to action, page card, page feature, page links, page anchors, context menu, listbox, command palette, tree, pricing plan, pricing table, blog post, changelog version, auth form, header, container, error page, navigation menu, pagination, link, toggle, avatar, avatar group, chip, user, timeline, calendar) are restyled on its tiers.
 
 | Folder             | What it is                                                                                                                   |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -125,9 +125,9 @@ The tables below, and what they say of where the fixes come from, are drawn from
 
 | Family         | Components | Level 3 today | Level 2 today | Level 1 today | Pass every level 1 check | Fail a level 1 check | Not in the gallery | Level 3 for 1.0.0 | Level 2 for 1.0.0 | Level 1 for 1.0.0 |
 | -------------- | ---------- | ------------- | ------------- | ------------- | ------------------------ | -------------------- | ------------------ | ----------------- | ----------------- | ----------------- |
-| Element        | 19         | 6             | 6             | 7             | 19                       | 0                    | 0                  | 6                 | 10                | 3                 |
+| Element        | 19         | 6             | 10            | 3             | 19                       | 0                    | 0                  | 6                 | 10                | 3                 |
 | Form           | 21         | 11            | 7             | 3             | 21                       | 0                    | 0                  | 11                | 7                 | 3                 |
-| Data           | 10         | 2             | 2             | 6             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
+| Data           | 10         | 2             | 4             | 4             | 10                       | 0                    | 0                  | 2                 | 4                 | 4                 |
 | Navigation     | 8          | 3             | 4             | 1             | 8                        | 0                    | 0                  | 3                 | 4                 | 1                 |
 | Overlay        | 8          | 6             | 2             | 0             | 8                        | 0                    | 0                  | 6                 | 2                 | 0                 |
 | Layout         | 9          | 0             | 3             | 6             | 8                        | 0                    | 1                  | 0                 | 3                 | 6                 |
@@ -140,7 +140,7 @@ The tables below, and what they say of where the fixes come from, are drawn from
 | Locale         | 1          | 0             | 0             | 1             | 1                        | 0                    | 0                  | 0                 | 0                 | 1                 |
 | Prose          | 47         | 0             | 0             | 47            | 46                       | 0                    | 1                  | 0                 | 0                 | 47                |
 | Internal parts | 5          | 0             | 0             | 5             | 0                        | 0                    | 5                  | 2                 | 1                 | 2                 |
-| **All**        | 186        | 28            | 37            | 121           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
+| **All**        | 186        | 28            | 43            | 115           | 179                      | 0                    | 7                  | 30                | 44                | 112               |
 
 A component that is not in the gallery is counted apart from the ones that pass or fail: one that draws nothing of its own is not checked, and an internal part is checked through the component that draws it.
 
@@ -151,14 +151,14 @@ A component that is not in the gallery is counted apart from the ones that pass 
 | Component                   | Family         | Today | For 1.0.0 | In the gallery       | Passes level 1                        |
 | --------------------------- | -------------- | ----- | --------- | -------------------- | ------------------------------------- |
 | `UAlert`                    | Element        | 3     | 3         | Gallery              | Yes                                   |
-| `UAvatar`                   | Element        | 1     | 2         | Others               | Yes                                   |
-| `UAvatarGroup`              | Element        | 1     | 2         | Others               | Yes                                   |
+| `UAvatar`                   | Element        | 2     | 2         | Gallery              | Yes                                   |
+| `UAvatarGroup`              | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UBadge`                    | Element        | 3     | 3         | Gallery              | Yes                                   |
 | `UBanner`                   | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UButton`                   | Element        | 3     | 3         | Gallery              | Yes                                   |
-| `UCalendar`                 | Element        | 1     | 2         | Others               | Yes                                   |
+| `UCalendar`                 | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UCard`                     | Element        | 3     | 3         | Gallery              | Yes                                   |
-| `UChip`                     | Element        | 1     | 2         | Others               | Yes                                   |
+| `UChip`                     | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UCollapsible`              | Element        | 1     | 1         | Others               | Yes                                   |
 | `UFieldGroup`               | Element        | 2     | 2         | Gallery              | Yes                                   |
 | `UIcon`                     | Element        | 1     | 1         | Others               | Yes                                   |
@@ -197,9 +197,9 @@ A component that is not in the gallery is counted apart from the ones that pass 
 | `UMarquee`                  | Data           | 1     | 1         | Others               | Yes                                   |
 | `UScrollArea`               | Data           | 1     | 1         | Others               | Yes                                   |
 | `UTable`                    | Data           | 3     | 3         | Gallery              | Yes                                   |
-| `UTimeline`                 | Data           | 1     | 2         | Others               | Yes                                   |
+| `UTimeline`                 | Data           | 2     | 2         | Gallery              | Yes                                   |
 | `UTree`                     | Data           | 2     | 2         | Gallery              | Yes                                   |
-| `UUser`                     | Data           | 1     | 2         | Others               | Yes                                   |
+| `UUser`                     | Data           | 2     | 2         | Gallery              | Yes                                   |
 | `UBreadcrumb`               | Navigation     | 3     | 3         | Gallery              | Yes                                   |
 | `UCommandPalette`           | Navigation     | 2     | 2         | Gallery              | Yes                                   |
 | `UFooterColumns`            | Navigation     | 1     | 1         | Others               | Yes                                   |

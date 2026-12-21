@@ -65,7 +65,7 @@ export const noPanelEdge =
  * panel and control: a subtle or soft panel, a neutral soft button, a subtle field, the item the
  * pointer is on. On such a fill the tag and an avatar without an image would lose their shape, so
  * there, and only there, they have a thin edge in the border color, inside their size: the tag's
- * is in badge.ts, the avatar's in index.css, as the package does not theme the avatar.
+ * is in badge.ts, the avatar's in index.css, which reads its image and its place in a timeline.
  *
  * So every fill of the themes says what it is, in the state its color is in, by one of the
  * utilities fills.css defines, which set --raised-edge-width, the width of that edge, for what the

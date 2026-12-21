@@ -40,7 +40,7 @@ const APP_WAIT = 30_000
 /**
  * Waits for the app, after the page loads or the gallery comes back: Nuxt UI's color mode control
  * is drawn by the app, on the gallery once all of it is hydrated. The gallery has every component
- * in every variant, some nine thousand elements, which take seconds while the tests run side by
+ * in every variant, some sixteen thousand elements, which take seconds while the tests run side by
  * side, and over fifteen on a machine busy with more than the tests. Each wait adds its time to
  * the test's, so a test that loads the gallery more than once has the time for each load.
  */

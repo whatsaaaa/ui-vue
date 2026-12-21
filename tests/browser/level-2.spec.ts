@@ -150,13 +150,32 @@ for (const theme of ['dark', 'light'] as const) {
   test.describe(`in forced colors, on a ${theme} system`, () => {
     test.use({ colorScheme: theme, forcedColors: 'active' })
 
-    for (const path of PAGES)
-      test(`an example that is checked, current or selected is painted unlike one at rest, on ${path}`, async ({
+    // The components whose section has a part that is chosen or current beside one at rest, which
+    // a run of its own must find: a run that finds none passes whatever the paint. A calendar's
+    // chosen day has aria-selected, but the days at rest have none, so nothing pairs with it, and
+    // a timeline's item has a line and an indicator that differ with its place, so a pair of them
+    // is unlike whatever the paint of its state: forced-colors.spec.ts checks those two.
+    const paired = ['UInputTags', 'UListbox', 'UToggle', 'UTree']
+    // On the gallery each component has its own run, on its section alone, as the keys tests do:
+    // two screenshots of each pair, of which a section of many colors and sizes has dozens, would
+    // make one run over all of them as long as the rest of the suite. The page of open lists has
+    // few, and is one run.
+    const runs = [
+      ...levelTwo.map((name) => ({
+        name,
+        title: `${name} on its own`,
+        url: sections({ gallery: [sectionOf(name).slice(1)] }),
+        ids: [sectionOf(name)],
+      })),
+      { name: '/open', title: 'on /open', url: '/open', ids: levelTwo.map(sectionOf) },
+    ]
+    for (const { name, title, url, ids } of runs)
+      test(`an example that is checked, current or selected is painted unlike one at rest, ${title}`, async ({
         page,
       }) => {
-        await openWithSystemColors(page, path)
-        const pairs = await statePairs(page, levelTwo.map(sectionOf))
-        if (path === '/') expect(pairs.length).toBeGreaterThan(0)
+        await openWithSystemColors(page, url)
+        const pairs = await statePairs(page, ids)
+        if (ids.length > 1 || paired.includes(name)) expect(pairs.length).toBeGreaterThan(0)
         const alikePairs: string[] = []
         for (const { name, on, off } of pairs) {
           const [one, other] = [on, off].map((mark) => page.locator(`[data-level-state="${mark}"]`))
@@ -241,6 +260,9 @@ function statePairs(page: Page, sections: string[]) {
  * of its own.
  */
 const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
+  UAvatar: 'none',
+  UAvatarGroup: 'none',
+  UChip: 'none',
   UContainer: 'none',
   UEmpty: 'none',
   UError: 'none',
@@ -254,6 +276,51 @@ const keys: Record<string, ((page: Page) => Promise<void>) | 'none'> = {
   UProgress: 'none',
   USeparator: 'none',
   USkeleton: 'none',
+  UTimeline: 'none',
+
+  async UCalendar(page) {
+    const calendar = page.getByTestId('calendar')
+    const day = (number: number) =>
+      calendar.locator('[data-slot=cellTrigger]:not([data-outside-view])', {
+        hasText: new RegExp(`^${number}$`),
+      })
+    await expect(day(10)).toHaveAttribute('data-selected')
+    await day(10).focus()
+    // the arrow keys move the focus a day or a week, and Enter chooses the day it is on
+    await page.keyboard.press('ArrowRight')
+    await expect(day(11)).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(day(18)).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(day(18)).toHaveAttribute('data-selected')
+    await expect(day(10)).not.toHaveAttribute('data-selected')
+    // the focus is the system's ring, two pixels of the interactive color, three out from the day
+    await expect(day(18)).toHaveCSS('outline-style', 'solid')
+    await expect(day(18)).toHaveCSS('outline-width', '2px')
+    await expect(day(18)).toHaveCSS('outline-offset', '3px')
+    await expect(day(18)).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
+  },
+
+  async UUser(page) {
+    // the user that is a link takes the focus, shows the system's ring around the whole user, and
+    // Enter follows it
+    const link = page.getByTestId('user-link')
+    const user = page.locator('#user [data-slot=root]').filter({ has: link })
+    await link.focus()
+    await expect(link).toBeFocused()
+    await expect(user).toHaveCSS('outline-style', 'solid')
+    await expect(user).toHaveCSS('outline-width', '2px')
+    await expect(user).toHaveCSS('outline-offset', '3px')
+    await expect(user).toHaveCSS(
+      'outline-color',
+      await resolveColor(page, 'var(--ws-color-interactive)'),
+    )
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/#user$/)
+  },
 
   async UAuthForm(page) {
     // Enter in a field sends the form

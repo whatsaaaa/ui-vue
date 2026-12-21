@@ -112,14 +112,14 @@ export function shownOn({ today, unshown }: ComponentLevels): 'gallery' | 'other
 export const components = {
   // element
   UAlert: { family: 'element', today: 3, target: 3 },
-  UAvatar: { family: 'element', today: 1, target: 2 },
-  UAvatarGroup: { family: 'element', today: 1, target: 2 },
+  UAvatar: { family: 'element', today: 2, target: 2 },
+  UAvatarGroup: { family: 'element', today: 2, target: 2 },
   UBadge: { family: 'element', today: 3, target: 3 },
   UBanner: { family: 'element', today: 2, target: 2 },
   UButton: { family: 'element', today: 3, target: 3 },
-  UCalendar: { family: 'element', today: 1, target: 2 },
+  UCalendar: { family: 'element', today: 2, target: 2 },
   UCard: { family: 'element', today: 3, target: 3 },
-  UChip: { family: 'element', today: 1, target: 2 },
+  UChip: { family: 'element', today: 2, target: 2 },
   UCollapsible: { family: 'element', today: 1, target: 1 },
   UFieldGroup: { family: 'element', today: 2, target: 2 },
   UIcon: { family: 'element', today: 1, target: 1 },
@@ -162,9 +162,9 @@ export const components = {
   UMarquee: { family: 'data', today: 1, target: 1 },
   UScrollArea: { family: 'data', today: 1, target: 1 },
   UTable: { family: 'data', today: 3, target: 3 },
-  UTimeline: { family: 'data', today: 1, target: 2 },
+  UTimeline: { family: 'data', today: 2, target: 2 },
   UTree: { family: 'data', today: 2, target: 2 },
-  UUser: { family: 'data', today: 1, target: 2 },
+  UUser: { family: 'data', today: 2, target: 2 },
 
   // navigation
   UBreadcrumb: { family: 'navigation', today: 3, target: 3 },

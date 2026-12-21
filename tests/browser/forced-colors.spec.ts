@@ -714,6 +714,121 @@ for (const colorScheme of ['dark', 'light'] as const) {
       expect(findings).toEqual([])
     })
 
+    test('an avatar has an edge, a group of them keeps its rims, a chip is a solid dot, a timeline marks the events done or under way and a calendar its chosen day, all in the system colors', async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'They are in the gallery')
+      await openWithSystemColors(
+        page,
+        sections({ gallery: ['avatar', 'avatar-group', 'chip', 'timeline', 'calendar'] }),
+      )
+      const findings = await page.evaluate(() => {
+        const findings: string[] = []
+        // Each reading puts a probe in the page, which restyles the whole of it: a calendar's
+        // thousands of days read each color once for its section, not once for each day.
+        const colors = new Map<string, string>()
+        const color = (near: Element, name: string) => {
+          const key = `${near.closest('[id]')?.id} ${name}`
+          let value = colors.get(key)
+          if (value === undefined) colors.set(key, (value = window.systemColor(near, name)))
+          return value
+        }
+
+        // every avatar, with an image or without, is a border in the text color: its fill is gone
+        const avatars = [...document.querySelectorAll<HTMLElement>('#avatar [data-slot=root]')]
+        if (avatars.length < 28) findings.push(`${avatars.length} avatars`)
+        for (const [index, avatar] of avatars.entries()) {
+          const style = getComputedStyle(avatar)
+          if (!window.hasBorder(avatar) || style.borderTopColor !== color(avatar, 'CanvasText'))
+            findings.push(`avatar ${index}: the edge is ${style.borderWidth} ${style.borderColor}`)
+        }
+
+        // the avatars of a group are cut out of each other by a rim in the page color, an outline
+        const rims = [...document.querySelectorAll<HTMLElement>('#avatar-group [data-slot=base]')]
+        if (rims.length < 30) findings.push(`${rims.length} avatars in groups`)
+        for (const [index, avatar] of rims.entries()) {
+          const style = getComputedStyle(avatar)
+          if (
+            style.outlineStyle !== 'solid' ||
+            parseFloat(style.outlineWidth) < 1 ||
+            style.outlineColor !== color(avatar, 'Canvas')
+          )
+            findings.push(
+              `grouped avatar ${index}: the rim is ${style.outlineWidth} ${style.outlineStyle} ${style.outlineColor}`,
+            )
+        }
+
+        // a chip is the text color, with its count in the page color
+        const dots = [...document.querySelectorAll<HTMLElement>('#chip [data-slot=base]')]
+        if (dots.length < 20) findings.push(`${dots.length} chips`)
+        for (const [index, dot] of dots.entries()) {
+          const style = getComputedStyle(dot)
+          if (style.backgroundColor !== color(dot, 'CanvasText'))
+            findings.push(`chip ${index}: the fill is ${style.backgroundColor}`)
+          if (dot.textContent && style.color !== color(dot, 'Canvas'))
+            findings.push(`chip ${index}: the count is ${style.color}`)
+        }
+
+        // an event done or under way has its indicator in the selection colors, and one to come
+        // the page's; the line behind a done event is the selection color, the others gray
+        const events = [...document.querySelectorAll<HTMLElement>('#timeline [data-slot=item]')]
+        if (events.length < 60) findings.push(`${events.length} events`)
+        const states = new Set(events.map((event) => event.dataset.state ?? 'inactive'))
+        if (states.size !== 3) findings.push(`states ${[...states].join(', ')}`)
+        for (const [index, event] of events.entries()) {
+          // an event to come has no state at all
+          const state = event.dataset.state ?? 'inactive'
+          const marked = state !== 'inactive'
+          const indicator = event.querySelector<HTMLElement>('[data-slot=indicator]')!
+          const filled = getComputedStyle(indicator).backgroundColor
+          if (marked !== (filled === color(indicator, 'Highlight')))
+            findings.push(`event ${index} (${state}): the indicator is ${filled}`)
+          const line = event.querySelector<HTMLElement>('[data-slot=separator]')
+          if (line) {
+            // in a reversed timeline the line runs from the event under way too
+            const reversed = event
+              .closest('figure')
+              ?.querySelector('figcaption')
+              ?.textContent?.startsWith('reversed')
+            const expected =
+              state === 'completed' || (state === 'active' && reversed) ? 'Highlight' : 'GrayText'
+            const drawn = getComputedStyle(line).backgroundColor
+            if (drawn !== color(line, expected))
+              findings.push(`event ${index} (${state}): the line is ${drawn}`)
+          }
+        }
+
+        // a chosen day is in the selection colors, edge too, and every other has the page's edge
+        const days = [
+          ...document.querySelectorAll<HTMLElement>('#calendar [data-slot=cellTrigger]'),
+        ]
+        if (days.length < 200) findings.push(`${days.length} days`)
+        let chosen = 0
+        for (const [index, day] of days.entries()) {
+          const style = getComputedStyle(day)
+          if (day.hasAttribute('data-selected')) {
+            chosen += 1
+            if (
+              style.backgroundColor !== color(day, 'Highlight') ||
+              style.color !== color(day, 'HighlightText') ||
+              style.borderTopColor !== color(day, 'Highlight')
+            )
+              findings.push(
+                `day ${index}: chosen, in ${style.backgroundColor} ${style.color} ${style.borderTopColor}`,
+              )
+          } else {
+            if (style.backgroundColor === color(day, 'Highlight'))
+              findings.push(`day ${index}: not chosen, in the selection color`)
+            if (style.borderTopColor !== color(day, 'Canvas'))
+              findings.push(`day ${index}: not chosen, its edge is ${style.borderTopColor}`)
+          }
+        }
+        if (chosen < 10) findings.push(`${chosen} chosen days`)
+        return findings
+      })
+      expect(findings).toEqual([])
+    })
+
     test("a page card's and a call to action's panels keep their edges in the text color, a highlighted card a wider one, and the current page link and anchor differ from the others", async ({
       page,
     }, testInfo) => {

@@ -26,12 +26,6 @@ const attendees = [
   'Ivana Stojanović',
   'Luka Pavlović',
 ]
-
-const history = [
-  { date: 'Mar 3', title: 'Registered', description: 'All three days', icon: 'i-lucide-ticket' },
-  { date: 'Mar 4', title: 'Paid', description: '€420.00 by card', icon: 'i-lucide-credit-card' },
-  { date: 'May 10', title: 'Checked in', description: 'Belgrade', icon: 'i-lucide-map-pin' },
-]
 </script>
 
 <template>
@@ -76,20 +70,5 @@ const history = [
     >
       <p class="border-b-thin border-border px-3 py-2 text-body-sm">{{ item }}</p>
     </UScrollArea>
-  </OthersSample>
-
-  <OthersSample name="UTimeline">
-    <UTimeline :items="history" :default-value="1" class="w-72" />
-  </OthersSample>
-
-  <OthersSample name="UUser">
-    <UUser name="Milica Jovanović" description="Belgrade" :avatar="{ alt: 'Milica Jovanović' }" />
-    <UUser
-      name="Nikola Petrović"
-      description="Novi Sad"
-      :avatar="{ alt: 'Nikola Petrović' }"
-      :chip="{ color: 'success' }"
-      size="lg"
-    />
   </OthersSample>
 </template>

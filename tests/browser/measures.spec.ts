@@ -720,3 +720,93 @@ for (const colorScheme of ['dark', 'light'] as const) {
     })
   })
 }
+
+/*
+ * The six data components at level 2. An avatar keeps Nuxt UI's nine sizes, which Nuxt UI reads from
+ * its size-N class to size the image it loads, with the system's smallest text styles for its
+ * initials; a chip with a count is a pill at least a pill's height; a calendar marks today by more
+ * than its color.
+ */
+test("an avatar's nine sizes are 16 to 48 px, its initials in mono in the system's text styles, its icon at the system's icon sizes", async ({
+  page,
+}) => {
+  await open(page, sections({ gallery: ['avatar'] }))
+  const sizes = ['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl']
+  const widths = [16, 20, 24, 28, 32, 36, 40, 44, 48]
+  // the initials' size in px by size: the caption style to sm, the small label at md, the label
+  // from lg to 2xl and the small body at 3xl
+  const types = [12, 12, 12, 12, 13, 14, 14, 14, 15]
+  for (const [index, size] of sizes.entries()) {
+    const avatar = page
+      .locator('#avatar figure', { has: page.getByText(size, { exact: true }) })
+      .first()
+      .locator('[data-slot=root]')
+    const box = await avatar.boundingBox()
+    expect.soft(box?.width, size).toBe(widths[index])
+    expect.soft(box?.height, size).toBe(widths[index])
+    const initials = avatar.locator('[data-slot=fallback]')
+    await expect.soft(initials, size).toHaveCSS('font-size', `${types[index]}px`)
+    await expect.soft(initials, size).toHaveCSS('font-family', /mono/i)
+    // the icon is one of the system's two sizes: 16 px up to xl, 20 px above
+    const icon = page
+      .locator('#avatar figure', { has: page.getByText(size, { exact: true }) })
+      .nth(1)
+      .locator('[data-slot=icon]')
+    const iconBox = await icon.boundingBox()
+    expect.soft(iconBox?.width, `${size} icon`).toBe(index <= 6 ? 16 : 20)
+    expect.soft(iconBox?.height, `${size} icon`).toBe(index <= 6 ? 16 : 20)
+  }
+})
+
+test("a file upload's drop-area icon is the control's icon size, 20 px at lg and xl", async ({
+  page,
+}) => {
+  await open(page, sections({ gallery: ['file-upload'] }))
+  for (const size of ['lg', 'xl']) {
+    const field = page
+      .getByText(`size ${size}`, { exact: true })
+      .locator('xpath=ancestor::*[@data-slot="root"][1]')
+    const box = await field.locator('[data-slot=avatar] [data-slot=icon]').boundingBox()
+    expect.soft([box?.width, box?.height], size).toEqual([20, 20])
+  }
+})
+
+test('a chip is a dot of its size, and one with a count a pill at least 16 px tall and as wide', async ({
+  page,
+}) => {
+  await open(page, sections({ gallery: ['chip'] }))
+  const dot = page.locator('#chip figure', { hasText: 'standalone' }).locator('[data-slot=base]')
+  const dotBox = await dot.boundingBox()
+  expect([dotBox?.width, dotBox?.height]).toEqual([8, 8])
+  const pill = (caption: string) =>
+    page.locator('#chip figure', { hasText: caption }).locator('[data-slot=base]')
+  for (const caption of ['a count', 'a count of two figures']) {
+    const box = await pill(caption).first().boundingBox()
+    expect(box?.height, caption).toBeGreaterThanOrEqual(16)
+    expect(box?.width, caption).toBeGreaterThanOrEqual(16)
+  }
+  // two figures are wider than one
+  const [one, two] = await Promise.all(
+    ['a count', 'a count of two figures'].map((caption) => pill(caption).first().boundingBox()),
+  )
+  expect(two!.width).toBeGreaterThan(one!.width)
+  // the page color cuts the chip out of what it marks, as an outline
+  await expect(pill('a count').first()).toHaveCSS('outline-width', '2px')
+  await expect(pill('a count').first()).toHaveCSS(
+    'outline-color',
+    await resolveColor(page, 'var(--ws-color-bg)'),
+  )
+})
+
+test('today in a calendar is underlined and semibold, in the interactive color, so that color is not its only mark', async ({
+  page,
+}) => {
+  // the clock is set before the page loads: Reka asks the browser for the date
+  await page.clock.install({ time: new Date(2021, 4, 20, 9, 0) })
+  await open(page, sections({ gallery: ['calendar'] }))
+  const today = page.getByTestId('calendar').locator('[data-slot=cellTrigger][data-today]')
+  await expect(today).toHaveText('20')
+  await expect(today).toHaveCSS('text-decoration-line', 'underline')
+  await expect(today).toHaveCSS('font-weight', '600')
+  await expect(today).toHaveCSS('color', await resolveColor(page, 'var(--ws-color-interactive)'))
+})

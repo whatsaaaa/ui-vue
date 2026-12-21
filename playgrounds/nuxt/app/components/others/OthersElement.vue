@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import { CalendarDate } from '@internationalized/date'
-
-const day = shallowRef(new CalendarDate(2027, 5, 10))
-
 const seats = [
   { label: 'Paid', value: 24, color: 'success' },
   { label: 'Held', value: 6, color: 'warning' },
@@ -11,36 +7,6 @@ const seats = [
 </script>
 
 <template>
-  <OthersSample name="UAvatar">
-    <UAvatar alt="Milica Jovanović" size="sm" />
-    <UAvatar alt="Nikola Petrović" />
-    <UAvatar alt="Jelena Marković" size="lg" />
-    <UAvatar icon="i-lucide-user" size="xl" />
-  </OthersSample>
-
-  <OthersSample name="UAvatarGroup">
-    <UAvatarGroup :max="3">
-      <UAvatar alt="Milica Jovanović" />
-      <UAvatar alt="Nikola Petrović" />
-      <UAvatar alt="Jelena Marković" />
-      <UAvatar alt="Stefan Ilić" />
-      <UAvatar alt="Ana Đorđević" />
-    </UAvatarGroup>
-  </OthersSample>
-
-  <OthersSample name="UCalendar">
-    <UCalendar v-model="day" />
-  </OthersSample>
-
-  <OthersSample name="UChip">
-    <UChip text="3" size="3xl">
-      <UButton icon="i-lucide-bell" color="neutral" variant="outline" aria-label="Notifications" />
-    </UChip>
-    <UChip color="success" inset>
-      <UAvatar alt="Milica Jovanović" />
-    </UChip>
-  </OthersSample>
-
   <OthersSample name="UCollapsible">
     <UCollapsible :default-open="true" class="w-64">
       <UButton
