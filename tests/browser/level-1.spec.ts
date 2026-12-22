@@ -292,11 +292,17 @@ const openings: Opening[] = [
   {
     name: 'UDashboardSearch',
     // the button is in the sidebar, which a narrow screen keeps behind its toggle: the search
-    // opens by its shortcut there
+    // opens by its shortcut there. Nuxt UI takes it for ⌘K where the user agent names a Mac, and
+    // marks the page ui-macos then, and for Ctrl+K elsewhere. The config's device names Windows
+    // on every system, so ControlOrMeta, which follows the system the test runs on, would press
+    // ⌘K on a Mac, which the page does not listen for
     open: async (page) => {
       const button = page.getByTestId('open-UDashboardSearch')
       if (await button.isVisible()) await button.click()
-      else await page.keyboard.press('ControlOrMeta+k')
+      else {
+        const mac = await page.locator('html.ui-macos').count()
+        await page.keyboard.press(mac ? 'Meta+k' : 'Control+k')
+      }
     },
     opened: DIALOG,
   },
