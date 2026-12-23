@@ -37,6 +37,10 @@
               </template>
             </UHeader>
           </GalleryPart>
+          <!-- the header's own border is the only line between it and the box's edge -->
+          <p class="px-(--ws-space-32) py-(--ws-space-24) text-body-sm">
+            The page, under the header.
+          </p>
         </OthersScreen>
       </GalleryItem>
     </GalleryRow>
