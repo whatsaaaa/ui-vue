@@ -102,7 +102,9 @@ export default {
     // line is CanvasText, as the line under every other row is there: forced colors would draw
     // it in the row's HighlightText, the page's color, and the line would vanish over that row.
     // Over a chosen row it stays HighlightText, which reads on the Highlight of both.
-    tr: 'data-[selected=true]:bg-(--ws-table-row-bg-selected)! data-[selected=true]:other-fill! data-[selected=true]:border-b-selection-border forced-colors:data-[selected=true]:bg-[Highlight]! forced-colors:data-[selected=true]:text-[HighlightText] forced-colors:data-[selected=true]:not-has-[+[data-selected=true]]:border-b-[CanvasText]',
+    // A primary or a neutral link in a chosen row takes the row's text color, as
+    // --button-link-text, which button.ts reads.
+    tr: 'data-[selected=true]:bg-(--ws-table-row-bg-selected)! data-[selected=true]:other-fill! data-[selected=true]:border-b-selection-border data-[selected=true]:[--button-link-text:var(--ws-table-row-text-rest)] forced-colors:data-[selected=true]:bg-[Highlight]! forced-colors:data-[selected=true]:text-[HighlightText] forced-colors:data-[selected=true]:not-has-[+[data-selected=true]]:border-b-[CanvasText]',
     th: `${cell} align-middle bg-(--ws-table-head-bg-rest) other-fill font-mono font-bold text-overline uppercase text-(--ws-table-head-text-rest) whitespace-nowrap in-[thead]:border-b-thin in-[thead]:border-border in-[tfoot]:border-t-thin in-[tfoot]:border-border`,
     td: `${cell} align-top font-sans text-body-sm text-(--ws-table-row-text-rest) ${chosenCell}`,
     separator: 'hidden',

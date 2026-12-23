@@ -17,7 +17,7 @@ Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
-| [button](#button)                 | `UButton`                    | Passes | None       |
+| [button](#button)                 | `UButton`                    | Passes | 1          |
 | [input](#input)                   | `UInput`, `UFormField`       | Passes | 1          |
 | [textarea](#textarea)             | `UTextarea`, `UFormField`    | Passes | 1          |
 | [number-field](#number-field)     | `UInputNumber`, `UFormField` | Passes | 4          |
@@ -78,7 +78,9 @@ Sizes: `size`, `xs` to `xl`. Icons: `icon` or `leading-icon`, and `trailing-icon
 
 **Parts:** `root` is `base`, `leading-icon` is `leadingIcon` and `trailing-icon` is `trailingIcon`.
 
-**Deviations:** none.
+**Deviations:**
+
+- A quiet button in a chosen row of a table is in the row's text color, `table.row.text.rest`, not in `button.quiet.text.rest`, the interactive color, which reads at 4.41:1 on the chosen row's fill, the selection color, in the light theme. Its underline still marks it as a link. A neutral link, outside the spec, takes the row's text color there too, where its secondary text color reads at 2.44:1 in the dark theme. Shows in the table's theme, `packages/ui-vue/src/theme/table.ts`, which gives a chosen row's links `--button-link-text`, and in the gallery's table, in its example of a chosen row with links.
 
 **Parity:** passes.
 
