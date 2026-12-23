@@ -108,30 +108,38 @@ const action: TableColumn<Registration> = {
 }
 const choosableWithAction = [...choosable, action]
 
-/*
- * The pinned examples' action is a neutral ghost button: a primary link reads at 4.41:1 on the
- * fill of a chosen row, and a neutral link at 2.43:1 in the dark theme, under the 4.5:1 that axe
- * asks, and the pinned example of a chosen row shows that fill.
- */
-const pinnedAction: TableColumn<Registration> = {
-  ...action,
+// a row's links, a neutral and a primary one, which the example's chosen row draws in its text
+// color
+const links: TableColumn<Registration> = {
+  id: 'actions',
+  header: 'Actions',
   cell: ({ row }) =>
-    h(UButton, {
-      color: 'neutral',
-      variant: 'ghost',
-      size: 'sm',
-      label: 'Edit',
-      'aria-label': `Edit ${row.original.name}`,
-    }),
+    h('div', { class: 'inline-flex gap-4' }, [
+      h(UButton, {
+        color: 'neutral',
+        variant: 'link',
+        size: 'sm',
+        label: 'View',
+        'aria-label': `View ${row.original.name}`,
+      }),
+      h(UButton, {
+        color: 'primary',
+        variant: 'link',
+        size: 'sm',
+        label: 'Edit',
+        'aria-label': `Edit ${row.original.name}`,
+      }),
+    ]),
 }
-const pinnedColumns = [...choosable, pinnedAction]
+const choosableWithLinks = [...choosable, links]
 
 /*
  * Pinned columns: the checkbox stays at the start and the action at the end while the columns
  * between them scroll under both. The focus example's first row shows the focus, whose ring runs
  * over the pinned cells too.
  */
-const pinnedFocused = [...choosableFocused, pinnedAction]
+const pinnedColumns = [...choosable, action]
+const pinnedFocused = [...choosableFocused, action]
 const pinning = { left: ['select'], right: ['action'] }
 
 const rows = data.slice(0, 3)
@@ -143,6 +151,7 @@ const selection = {
   focus: ref<Record<string, boolean>>({}),
   selected: ref<Record<string, boolean>>({ 0: true }),
   action: ref<Record<string, boolean>>({}),
+  links: ref<Record<string, boolean>>({ 0: true }),
   pinned: ref<Record<string, boolean>>({}),
   pinnedRest: ref<Record<string, boolean>>({}),
   pinnedHover: ref<Record<string, boolean>>({}),
@@ -217,6 +226,16 @@ const selection = {
         data-testid="table-action"
         :data="rows"
         :columns="choosableWithAction"
+        class="w-full"
+      />
+    </GalleryRow>
+
+    <GalleryRow label="selectable, with links: selected">
+      <UTable
+        v-model:row-selection="selection.links.value"
+        data-testid="table-links"
+        :data="rows"
+        :columns="choosableWithLinks"
         class="w-full"
       />
     </GalleryRow>

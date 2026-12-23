@@ -108,15 +108,21 @@ const ghostHover: ByColor = {
 /**
  * A link is the quiet button: no box, the regular weight, underlined as links in the system are,
  * the line thicker on hover.
+ *
+ * The primary and the neutral link take --button-link-text where what they are in sets it, as a
+ * chosen row of a table does, table.ts: the row's text color, which reads at 4.5:1 or more on the
+ * selection color, where the quiet button's interactive color reads at 4.41:1 in the light theme
+ * and the secondary text color at 2.44:1 in the dark one. The underline still marks the link.
  */
 const link: ByColor = {
   primary:
-    'text-(--ws-button-quiet-text-rest) hover:text-(--ws-button-quiet-text-rest) active:text-(--ws-button-quiet-text-rest)',
+    'text-(--button-link-text,var(--ws-button-quiet-text-rest)) hover:text-(--button-link-text,var(--ws-button-quiet-text-rest)) active:text-(--button-link-text,var(--ws-button-quiet-text-rest))',
   success: 'text-tip-text hover:text-tip-text active:text-tip-text',
   info: 'text-note-text hover:text-note-text active:text-note-text',
   warning: 'text-warning-text hover:text-warning-text active:text-warning-text',
   error: 'text-danger-text hover:text-danger-text active:text-danger-text',
-  neutral: 'text-text-secondary hover:text-text active:text-text',
+  neutral:
+    'text-(--button-link-text,var(--ws-color-text-secondary)) hover:text-text active:text-text',
 }
 
 /**

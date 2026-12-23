@@ -24,10 +24,12 @@ function contrastOf(page: Page, selector: string) {
       canvas.clearRect(0, 0, 1, 1)
       canvas.fillStyle = color
       canvas.fillRect(0, 0, 1, 1)
-      return canvas
-        .getImageData(0, 0, 1, 1)
-        .data.slice(0, 3)
-        .map((channel) => channel / 255)
+      // Array.from, not the pixels' own map: theirs is a Uint8ClampedArray, which rounds what map
+      // returns to a whole number, so a channel divided by 255 would be 0 or 1
+      return Array.from(
+        canvas.getImageData(0, 0, 1, 1).data.slice(0, 3),
+        (channel) => channel / 255,
+      )
     }
     const luminance = (color: string) => {
       const [r, g, b] = rgb(color).map((c) =>
@@ -678,6 +680,41 @@ for (const colorScheme of ['dark', 'light'] as const) {
         expect(contrasts, id).toHaveLength(1)
         for (const contrast of contrasts) expect(contrast, id).toBeGreaterThanOrEqual(4.5)
       }
+    })
+
+    // WCAG's 4.5:1 for text: a link in a chosen row is text on the selection color, as the row's
+    // own text is, which the table spec holds at 4.5:1 or more
+    test('a neutral and a primary link in a chosen row of a table read at 4.5:1 or more on its fill, under the pointer too, and keep their colors in a row that is not chosen', async ({
+      page,
+    }) => {
+      // no transition: what the pointer changes, it changes at once
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await open(page, sections({ gallery: ['table'] }))
+      const table = page.getByTestId('table-links')
+      const chosen = table.locator('tbody tr').first()
+      await expect(chosen).toHaveAttribute('data-selected', 'true')
+      for (const name of ['View Maya Collins', 'Edit Maya Collins']) {
+        const label = `[data-testid=table-links] [aria-label="${name}"] [data-slot=label]`
+        await page.mouse.move(0, 0)
+        const [rest] = await contrastOf(page, label)
+        expect(rest, `${name}, at rest`).toBeGreaterThanOrEqual(4.5)
+        await chosen.getByRole('button', { name }).hover()
+        const [hovered] = await contrastOf(page, label)
+        expect(hovered, `${name}, under the pointer`).toBeGreaterThanOrEqual(4.5)
+      }
+
+      // in a row that is not chosen, the neutral link's secondary text and the quiet button's color
+      await page.mouse.move(0, 0)
+      const other = table.locator('tbody tr').nth(1)
+      await expect(other).not.toHaveAttribute('data-selected', 'true')
+      await expect(other.getByRole('button', { name: 'View Daniel Brooks' })).toHaveCSS(
+        'color',
+        await resolveColor(page, 'var(--ws-color-text-secondary)'),
+      )
+      await expect(other.getByRole('button', { name: 'Edit Daniel Brooks' })).toHaveCSS(
+        'color',
+        await resolveColor(page, 'var(--ws-button-quiet-text-rest)'),
+      )
     })
 
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({
