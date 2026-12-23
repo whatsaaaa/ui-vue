@@ -15,15 +15,20 @@ function resolveLength(page: Page, value: string) {
 
 /**
  * The contrast of an element's text against what is behind it, by WCAG's formula: the colors are
- * drawn on a canvas to have them in sRGB, whatever space the stylesheet gives them in.
+ * drawn on a canvas to have them in sRGB, whatever space the stylesheet gives them in. What is
+ * behind it is every fill from the page down to the element's own, painted one over the other as
+ * the browser does, so that a fill that lets the one under it through, as a ghost button's under
+ * the pointer, is read over that one.
  */
 function contrastOf(page: Page, selector: string) {
   return page.locator(selector).evaluateAll((elements) => {
     const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!
-    const rgb = (color: string) => {
+    const rgb = (colors: string[]) => {
       canvas.clearRect(0, 0, 1, 1)
-      canvas.fillStyle = color
-      canvas.fillRect(0, 0, 1, 1)
+      for (const color of colors) {
+        canvas.fillStyle = color
+        canvas.fillRect(0, 0, 1, 1)
+      }
       // Array.from, not the pixels' own map: theirs is a Uint8ClampedArray, which rounds what map
       // returns to a whole number, so a channel divided by 255 would be 0 or 1
       return Array.from(
@@ -31,19 +36,19 @@ function contrastOf(page: Page, selector: string) {
         (channel) => channel / 255,
       )
     }
-    const luminance = (color: string) => {
-      const [r, g, b] = rgb(color).map((c) =>
+    const luminance = (colors: string[]) => {
+      const [r, g, b] = rgb(colors).map((c) =>
         c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4,
       )
       return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
     }
     return elements.map((element) => {
-      let behind: Element | null = element
-      while (behind && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)')
-        behind = behind.parentElement
+      const fills: string[] = []
+      for (let under: Element | null = element; under; under = under.parentElement)
+        fills.unshift(getComputedStyle(under).backgroundColor)
       const [lighter, darker] = [
-        luminance(getComputedStyle(element).color),
-        luminance(getComputedStyle(behind ?? document.body).backgroundColor),
+        luminance([getComputedStyle(element).color]),
+        luminance(fills),
       ].sort((a, b) => b - a)
       return (lighter! + 0.05) / (darker! + 0.05)
     })
@@ -683,38 +688,49 @@ for (const colorScheme of ['dark', 'light'] as const) {
     })
 
     // WCAG's 4.5:1 for text: a link in a chosen row is text on the selection color, as the row's
-    // own text is, which the table spec holds at 4.5:1 or more
-    test('a neutral and a primary link in a chosen row of a table read at 4.5:1 or more on its fill, under the pointer too, and keep their colors in a row that is not chosen', async ({
+    // own text is, which the table spec holds at 4.5:1 or more. So is the label of a primary
+    // outline or ghost button, which has no fill of its own, and under the pointer it is on the
+    // button's tint over that color.
+    test("a chosen row's ULink, its neutral, primary, info and error links, and its primary outline and ghost buttons read at 4.5:1 or more on its fill, under the pointer too, and keep their colors in a row that is not chosen", async ({
       page,
     }) => {
       // no transition: what the pointer changes, it changes at once
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await open(page, sections({ gallery: ['table'] }))
-      const table = page.getByTestId('table-links')
-      const chosen = table.locator('tbody tr').first()
-      await expect(chosen).toHaveAttribute('data-selected', 'true')
-      for (const name of ['View Maya Collins', 'Edit Maya Collins']) {
-        const label = `[data-testid=table-links] [aria-label="${name}"] [data-slot=label]`
+      // each control by its role and its name in the first row, chosen, and in the second, not
+      // chosen, with the color it keeps there
+      const controls = [
+        ['table-links', 'link', '', 'var(--ws-color-interactive)'],
+        ['table-links', 'button', 'View ', 'var(--ws-color-text-secondary)'],
+        ['table-links', 'button', 'Edit ', 'var(--ws-button-quiet-text-rest)'],
+        ['table-links', 'button', 'Remind ', 'var(--ws-color-note-text)'],
+        ['table-links', 'button', 'Cancel ', 'var(--ws-color-danger-text)'],
+        ['table-buttons', 'button', 'Edit ', 'var(--ws-color-interactive)'],
+        ['table-buttons', 'button', 'Message ', 'var(--ws-color-interactive)'],
+      ] as const
+      for (const [id, role, action, color] of controls) {
+        const rows = page.getByTestId(id).locator('tbody tr')
+        const chosen = rows.first()
+        await expect(chosen).toHaveAttribute('data-selected', 'true')
+        const name = `${action}Maya Collins`
+        const text =
+          role === 'link'
+            ? `[data-testid=${id}] tr[data-selected=true] a`
+            : `[data-testid=${id}] [aria-label="${name}"] [data-slot=label]`
         await page.mouse.move(0, 0)
-        const [rest] = await contrastOf(page, label)
-        expect(rest, `${name}, at rest`).toBeGreaterThanOrEqual(4.5)
-        await chosen.getByRole('button', { name }).hover()
-        const [hovered] = await contrastOf(page, label)
-        expect(hovered, `${name}, under the pointer`).toBeGreaterThanOrEqual(4.5)
-      }
+        const [rest] = await contrastOf(page, text)
+        expect(rest, `${id}, ${name}, at rest`).toBeGreaterThanOrEqual(4.5)
+        await chosen.getByRole(role, { name, exact: true }).hover()
+        const [hovered] = await contrastOf(page, text)
+        expect(hovered, `${id}, ${name}, under the pointer`).toBeGreaterThanOrEqual(4.5)
 
-      // in a row that is not chosen, the neutral link's secondary text and the quiet button's color
-      await page.mouse.move(0, 0)
-      const other = table.locator('tbody tr').nth(1)
-      await expect(other).not.toHaveAttribute('data-selected', 'true')
-      await expect(other.getByRole('button', { name: 'View Daniel Brooks' })).toHaveCSS(
-        'color',
-        await resolveColor(page, 'var(--ws-color-text-secondary)'),
-      )
-      await expect(other.getByRole('button', { name: 'Edit Daniel Brooks' })).toHaveCSS(
-        'color',
-        await resolveColor(page, 'var(--ws-button-quiet-text-rest)'),
-      )
+        await page.mouse.move(0, 0)
+        const other = rows.nth(1)
+        await expect(other).not.toHaveAttribute('data-selected', 'true')
+        await expect(
+          other.getByRole(role, { name: `${action}Daniel Brooks`, exact: true }),
+        ).toHaveCSS('color', await resolveColor(page, color))
+      }
     })
 
     test("every required mark is the system's red: a field's, a checkbox's and a radio group's", async ({

@@ -37,6 +37,7 @@ const statusColor = {
 const UBadge = resolveComponent('UBadge')
 const UButton = resolveComponent('UButton')
 const UCheckbox = resolveComponent('UCheckbox')
+const ULink = resolveComponent('ULink')
 
 const columns: TableColumn<Registration>[] = [
   { accessorKey: 'name', header: 'Full name' },
@@ -108,30 +109,69 @@ const action: TableColumn<Registration> = {
 }
 const choosableWithAction = [...choosable, action]
 
-// a row's links, a neutral and a primary one, which the example's chosen row draws in its text
-// color
+// a row's links, its name a link to the person's page and its actions links of four colors, which
+// the example's chosen row draws in its text color
+const linkedName: TableColumn<Registration> = {
+  accessorKey: 'name',
+  header: 'Full name',
+  cell: ({ row }) => h(ULink, { to: '#table', active: false }, () => row.original.name),
+}
 const links: TableColumn<Registration> = {
   id: 'actions',
   header: 'Actions',
   cell: ({ row }) =>
-    h('div', { class: 'inline-flex gap-4' }, [
-      h(UButton, {
-        color: 'neutral',
-        variant: 'link',
-        size: 'sm',
-        label: 'View',
-        'aria-label': `View ${row.original.name}`,
-      }),
-      h(UButton, {
-        color: 'primary',
-        variant: 'link',
-        size: 'sm',
-        label: 'Edit',
-        'aria-label': `Edit ${row.original.name}`,
-      }),
-    ]),
+    h(
+      'div',
+      { class: 'inline-flex gap-4' },
+      (
+        [
+          ['neutral', 'View'],
+          ['primary', 'Edit'],
+          ['info', 'Remind'],
+          ['error', 'Cancel'],
+        ] as const
+      ).map(([color, label]) =>
+        h(UButton, {
+          color,
+          variant: 'link',
+          size: 'sm',
+          label,
+          'aria-label': `${label} ${row.original.name}`,
+        }),
+      ),
+    ),
 }
-const choosableWithLinks = [...choosable, links]
+const choosableWithLinks = [...choosable.slice(0, 1), linkedName, ...columns.slice(1), links]
+
+// a row's buttons in the primary color with no fill of their own, an outline and a ghost one, which
+// the example's chosen row draws in its text color too. A button is taller than the cell's line,
+// which would grow to hold it: with a negative margin of half its height above and below it
+// takes no room in the line, so the row keeps the others' height, and sits on the line by its
+// label's baseline, as a link does.
+const buttons: TableColumn<Registration> = {
+  id: 'buttons',
+  header: 'Actions',
+  cell: ({ row }) =>
+    h(
+      'div',
+      { class: 'inline-flex gap-2 -my-[calc(var(--ws-control-height-sm)/2)]' },
+      (
+        [
+          ['outline', 'Edit'],
+          ['ghost', 'Message'],
+        ] as const
+      ).map(([variant, label]) =>
+        h(UButton, {
+          color: 'primary',
+          variant,
+          size: 'sm',
+          label,
+          'aria-label': `${label} ${row.original.name}`,
+        }),
+      ),
+    ),
+}
+const choosableWithButtons = [...choosable, buttons]
 
 /*
  * Pinned columns: the checkbox stays at the start and the action at the end while the columns
@@ -152,6 +192,7 @@ const selection = {
   selected: ref<Record<string, boolean>>({ 0: true }),
   action: ref<Record<string, boolean>>({}),
   links: ref<Record<string, boolean>>({ 0: true }),
+  buttons: ref<Record<string, boolean>>({ 0: true }),
   pinned: ref<Record<string, boolean>>({}),
   pinnedRest: ref<Record<string, boolean>>({}),
   pinnedHover: ref<Record<string, boolean>>({}),
@@ -236,6 +277,16 @@ const selection = {
         data-testid="table-links"
         :data="rows"
         :columns="choosableWithLinks"
+        class="w-full"
+      />
+    </GalleryRow>
+
+    <GalleryRow label="selectable, with buttons: selected">
+      <UTable
+        v-model:row-selection="selection.buttons.value"
+        data-testid="table-buttons"
+        :data="rows"
+        :columns="choosableWithButtons"
         class="w-full"
       />
     </GalleryRow>
