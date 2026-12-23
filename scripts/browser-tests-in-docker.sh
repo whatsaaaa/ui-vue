@@ -8,6 +8,12 @@
 # The container gets a copy of the repository and installs its own dependencies, because the
 # ones on the host are built for the host. It builds the package and the playgrounds, and serves
 # them on its own ports. The screenshots and the results of the run are copied back.
+#
+# The tests run in two workers, as in CI, on any machine. Playwright's default is half the
+# processors the container sees: four on a machine with four cores of two threads each, where
+# four loads of the gallery at once each take twice as long as one alone. That comes close to
+# the 30 seconds the tests wait for the app, and goes past them beside the screenshots' work.
+# A --workers argument takes the place of the two.
 set -eu
 
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
@@ -32,7 +38,7 @@ docker run --rm --ipc=host \
     pnpm install --frozen-lockfile
     pnpm build
     status=0
-    CI=1 pnpm test:browser:run "$@" || status=$?
+    CI=1 pnpm test:browser:run --workers=2 "$@" || status=$?
     cp -R tests/browser/__screenshots__/. /shots/ 2>/dev/null || true
     rm -rf /results/* && cp -R test-results/. /results/ 2>/dev/null || true
     exit $status
