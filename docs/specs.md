@@ -80,7 +80,7 @@ Sizes: `size`, `xs` to `xl`. Icons: `icon` or `leading-icon`, and `trailing-icon
 
 **Deviations:**
 
-- A quiet button in a chosen row of a table is in the row's text color, `table.row.text.rest`, not in `button.quiet.text.rest`, the interactive color, which reads at 4.41:1 on the chosen row's fill, the selection color, in the light theme. Its underline still marks it as a link. A neutral link, outside the spec, takes the row's text color there too, where its secondary text color reads at 2.44:1 in the dark theme. Shows in the table's theme, `packages/ui-vue/src/theme/table.ts`, which gives a chosen row's links `--button-link-text`, and in the gallery's table, in its example of a chosen row with links.
+- A quiet button in a chosen row of a table is in the row's text color, `table.row.text.rest`, not in `button.quiet.text.rest`, the interactive color, which reads at 4.41:1 on the chosen row's fill, the selection color, in the light theme. Its underline still marks it as a link. Outside the spec, a neutral, an info and an error link take the row's text color there too, where in the dark theme the secondary text color reads at 2.44:1, the note's text color at 3.75:1 and the danger's at 2.70:1, and so does the label of a primary outline or ghost button, which reads under 3.9:1 in both themes on its tint under the pointer. A success and a warning link keep their colors, which read at 4.5:1 or more there. Shows in the table's theme, `packages/ui-vue/src/theme/table.ts`, which gives a chosen row's links and buttons `--link-text`, and in the gallery's table, in its examples of a chosen row with links and with buttons.
 
 **Parity:** passes.
 

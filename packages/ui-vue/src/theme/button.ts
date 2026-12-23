@@ -59,8 +59,9 @@ const solidHover: ByColor = {
  * or --button-secondary-edge-width, which a pagination's current page sets: pagination.ts.
  */
 const outline: ByColor = {
+  // its label in --link-text where what it is in sets it, as the link's, below
   primary:
-    'ring-0 border-interactive text-interactive bg-transparent hover:bg-interactive/10 active:bg-interactive/10 hover:other-fill active:other-fill',
+    'ring-0 border-interactive text-(--link-text,var(--ws-color-interactive)) bg-transparent hover:bg-interactive/10 active:bg-interactive/10 hover:other-fill active:other-fill',
   success:
     'ring-0 border-tip text-tip-text bg-transparent hover:bg-tip/10 active:bg-tip/10 hover:other-fill active:other-fill',
   info: 'ring-0 border-note text-note-text bg-transparent hover:bg-note/10 active:bg-note/10 hover:other-fill active:other-fill',
@@ -92,6 +93,8 @@ const subtleEdge: ByColor = {
 
 const ghost: ByColor = {
   ...text,
+  // in --link-text where what it is in sets it, as the link, below
+  primary: 'text-(--link-text,var(--ws-color-interactive))',
   neutral: 'text-(--ws-button-ghost-text-rest)',
 }
 
@@ -109,20 +112,27 @@ const ghostHover: ByColor = {
  * A link is the quiet button: no box, the regular weight, underlined as links in the system are,
  * the line thicker on hover.
  *
- * The primary and the neutral link take --button-link-text where what they are in sets it, as a
- * chosen row of a table does, table.ts: the row's text color, which reads at 4.5:1 or more on the
- * selection color, where the quiet button's interactive color reads at 4.41:1 in the light theme
- * and the secondary text color at 2.44:1 in the dark one. The underline still marks the link.
+ * The primary, the neutral, the info and the error link take --link-text where what they are in
+ * sets it, as a chosen row of a table does, table.ts: the row's text color, which reads at 4.5:1
+ * or more on the selection color. There the quiet button's interactive color reads at 4.41:1 in
+ * the light theme, and in the dark one the secondary text color at 2.44:1, the note's text color
+ * at 3.75:1 and the danger's at 2.70:1. The success and the warning link read at 4.5:1 or more
+ * there in their own colors and keep them. The underline still marks the link.
+ *
+ * The primary outline and ghost buttons take --link-text too, above: their label is in the
+ * interactive color on no fill of their own, and under the pointer, on their tint of it over the
+ * selection color, it reads under 3.9:1 in both themes. The outline keeps its edge in the
+ * interactive color, which reads at 3:1 or more there.
  */
 const link: ByColor = {
   primary:
-    'text-(--button-link-text,var(--ws-button-quiet-text-rest)) hover:text-(--button-link-text,var(--ws-button-quiet-text-rest)) active:text-(--button-link-text,var(--ws-button-quiet-text-rest))',
+    'text-(--link-text,var(--ws-button-quiet-text-rest)) hover:text-(--link-text,var(--ws-button-quiet-text-rest)) active:text-(--link-text,var(--ws-button-quiet-text-rest))',
   success: 'text-tip-text hover:text-tip-text active:text-tip-text',
-  info: 'text-note-text hover:text-note-text active:text-note-text',
+  info: 'text-(--link-text,var(--ws-color-note-text)) hover:text-(--link-text,var(--ws-color-note-text)) active:text-(--link-text,var(--ws-color-note-text))',
   warning: 'text-warning-text hover:text-warning-text active:text-warning-text',
-  error: 'text-danger-text hover:text-danger-text active:text-danger-text',
-  neutral:
-    'text-(--button-link-text,var(--ws-color-text-secondary)) hover:text-text active:text-text',
+  error:
+    'text-(--link-text,var(--ws-color-danger-text)) hover:text-(--link-text,var(--ws-color-danger-text)) active:text-(--link-text,var(--ws-color-danger-text))',
+  neutral: 'text-(--link-text,var(--ws-color-text-secondary)) hover:text-text active:text-text',
 }
 
 /**
