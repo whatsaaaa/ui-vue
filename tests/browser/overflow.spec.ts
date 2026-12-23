@@ -49,6 +49,16 @@ for (const width of [320, 390]) {
         expect(await page.evaluate(measure)).toEqual({ scroll: 0, sticking: [] })
       })
 
+      // Below 64rem the window's content is not scrolled but cut off by the frame, and the page's
+      // own scroll stays 0. An example fixed at a width wider than the column ends inside the
+      // screen, so only the content being wider than its window shows it.
+      test('nothing in the window is wider than the window', async ({ page }, testInfo) => {
+        test.skip(playground(testInfo) !== 'nuxt', "The window is the gallery's")
+        await open(page)
+        const main = page.locator('.window__main')
+        expect(await main.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+      })
+
       test('an example wider than the page sticks out, though the window cuts it off', async ({
         page,
       }, testInfo) => {
