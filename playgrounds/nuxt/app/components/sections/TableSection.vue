@@ -114,7 +114,7 @@ const links: TableColumn<Registration> = {
   id: 'actions',
   header: 'Actions',
   cell: ({ row }) =>
-    h('div', { class: 'flex gap-4' }, [
+    h('div', { class: 'inline-flex gap-4' }, [
       h(UButton, {
         color: 'neutral',
         variant: 'link',
