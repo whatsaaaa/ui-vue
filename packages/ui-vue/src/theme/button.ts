@@ -5,7 +5,6 @@ import {
   forcedControlEdge,
   forcedIcon,
   solid,
-  text,
   tint,
   transition,
 } from './shared.ts'
@@ -59,16 +58,16 @@ const solidHover: ByColor = {
  * or --button-secondary-edge-width, which a pagination's current page sets: pagination.ts.
  */
 const outline: ByColor = {
-  // its label in --link-text where what it is in sets it, as the link's, below
+  // its label in --link-text where what it is in sets it, as the link's, below, but the neutral's
   primary:
     'ring-0 border-interactive text-(--link-text,var(--ws-color-interactive)) bg-transparent hover:bg-interactive/10 active:bg-interactive/10 hover:other-fill active:other-fill',
   success:
-    'ring-0 border-tip text-tip-text bg-transparent hover:bg-tip/10 active:bg-tip/10 hover:other-fill active:other-fill',
-  info: 'ring-0 border-note text-note-text bg-transparent hover:bg-note/10 active:bg-note/10 hover:other-fill active:other-fill',
+    'ring-0 border-tip text-(--link-text,var(--ws-color-tip-text)) bg-transparent hover:bg-tip/10 active:bg-tip/10 hover:other-fill active:other-fill',
+  info: 'ring-0 border-note text-(--link-text,var(--ws-color-note-text)) bg-transparent hover:bg-note/10 active:bg-note/10 hover:other-fill active:other-fill',
   warning:
-    'ring-0 border-warning text-warning-text bg-transparent hover:bg-warning/10 active:bg-warning/10 hover:other-fill active:other-fill',
+    'ring-0 border-warning text-(--link-text,var(--ws-color-warning-text)) bg-transparent hover:bg-warning/10 active:bg-warning/10 hover:other-fill active:other-fill',
   error:
-    'ring-0 border-(--ws-button-danger-border-rest) text-(--ws-button-danger-text-rest) bg-transparent hover:bg-(--ws-button-danger-bg-hover) active:bg-(--ws-button-danger-bg-active) hover:other-fill active:other-fill',
+    'ring-0 border-(--ws-button-danger-border-rest) text-(--link-text,var(--ws-button-danger-text-rest)) bg-transparent hover:bg-(--ws-button-danger-bg-hover) active:bg-(--ws-button-danger-bg-active) hover:other-fill active:other-fill',
   neutral:
     'ring-0 border-[length:var(--button-secondary-edge-width,var(--ws-control-border-width-rest))] border-(--ws-button-secondary-border-rest) text-(--ws-button-secondary-text-rest) bg-transparent hover:border-(--ws-button-secondary-border-hover) hover:bg-(--ws-button-secondary-bg-hover) hover:raised-fill active:border-(--ws-button-secondary-border-active) active:bg-(--ws-button-secondary-bg-active) active:raised-fill disabled:bg-transparent disabled:no-fill disabled:border-(--ws-button-secondary-border-rest) aria-disabled:bg-transparent aria-disabled:no-fill aria-disabled:border-(--ws-button-secondary-border-rest)',
 }
@@ -91,10 +90,13 @@ const subtleEdge: ByColor = {
   neutral: 'ring-0 border-border',
 }
 
+// in --link-text where what it is in sets it, as the link, below, but the neutral
 const ghost: ByColor = {
-  ...text,
-  // in --link-text where what it is in sets it, as the link, below
   primary: 'text-(--link-text,var(--ws-color-interactive))',
+  success: 'text-(--link-text,var(--ws-color-tip-text))',
+  info: 'text-(--link-text,var(--ws-color-note-text))',
+  warning: 'text-(--link-text,var(--ws-color-warning-text))',
+  error: 'text-(--link-text,var(--ws-color-danger-text))',
   neutral: 'text-(--ws-button-ghost-text-rest)',
 }
 
@@ -119,10 +121,13 @@ const ghostHover: ByColor = {
  * at 3.75:1 and the danger's at 2.70:1. The success and the warning link read at 4.5:1 or more
  * there in their own colors and keep them. The underline still marks the link.
  *
- * The primary outline and ghost buttons take --link-text too, above: their label is in the
- * interactive color on no fill of their own, and under the pointer, on their tint of it over the
- * selection color, it reads under 3.9:1 in both themes. The outline keeps its edge in the
- * interactive color, which reads at 3:1 or more there.
+ * The outline and ghost buttons of every color but neutral take --link-text too, above: their
+ * label is in their color on no fill of their own. There the primary's interactive color reads
+ * under 3.9:1 in both themes under the pointer, on the button's tint of it over the selection
+ * color. In the dark theme the note's text color reads at 3.75:1 and the danger's at 2.70:1, and
+ * under the pointer the tip's and the warning's at 3.90:1 and 4.03:1. The light theme's status
+ * text colors are already the text color, so there only the primary's changes. The outline keeps
+ * its edge in its color, and the hover tint is still of the color.
  */
 const link: ByColor = {
   primary:
