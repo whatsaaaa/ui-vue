@@ -1138,6 +1138,33 @@ for (const colorScheme of ['dark', 'light'] as const) {
         await withAction.evaluate((row) => window.systemColor(row, 'Highlight')),
       )
       expect(await paintedContrast(page, edit), 'Edit reads on the row').toBeGreaterThanOrEqual(4.5)
+
+      // a link in a chosen row, a ULink, which has no part and so keeps the colors the theme gives
+      // it there, as the row's text does: in the row's HighlightText, at rest and under the
+      // pointer, not in the theme's color for it on Highlight
+      const withLinks = page.getByTestId('table-links').locator('tbody tr').first()
+      const name = withLinks.getByRole('link', { name: 'Maya Collins', exact: true })
+      await withLinks.scrollIntoViewIfNeeded()
+      await expectDrawn(withLinks).toHaveAttribute('data-selected', 'true')
+      await expectDrawn(withLinks).toHaveCSS(
+        'background-color',
+        await withLinks.evaluate((row) => window.systemColor(row, 'Highlight')),
+      )
+      const highlightText = await name.evaluate((link) => window.systemColor(link, 'HighlightText'))
+      await page.mouse.move(0, 0)
+      await settle(page)
+      await expectDrawn(name).toHaveCSS('color', highlightText)
+      expect(
+        await paintedContrast(page, name),
+        'Maya Collins, a link, reads on the row',
+      ).toBeGreaterThanOrEqual(4.5)
+      await name.hover()
+      await settle(page)
+      await expectDrawn(name).toHaveCSS('color', highlightText)
+      expect(
+        await paintedContrast(page, name),
+        'Maya Collins, a link, reads on the row under the pointer',
+      ).toBeGreaterThanOrEqual(4.5)
     })
 
     test("a status in a chosen row of a table, a tag, is in the page's colors, and reads", async ({
