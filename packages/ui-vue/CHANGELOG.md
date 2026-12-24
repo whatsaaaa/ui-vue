@@ -1,5 +1,15 @@
 # @whatsaaaa/ui-vue
 
+## 1.0.2
+
+### Patch Changes
+
+- [#114](https://github.com/whatsaaaa/ui-vue/pull/114) [`a19f95c`](https://github.com/whatsaaaa/ui-vue/commit/a19f95c82cb441544042550082c5184a04e4426f) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - A `ULink`, a `UButton` link of the info or the error color, and the label of a primary outline or ghost `UButton` in a chosen row of a `UTable` are in the row's text color, `--ws-table-row-text-rest`, as the primary and the neutral link already were. On the chosen row's fill, the selection color, a `ULink` read at 4.41:1 in the light theme, an info link at 3.75:1 and an error link at 2.70:1 in the dark one, and a primary outline or ghost button at 4.41:1 in the light theme and under 3.9:1 in both on its tint under the pointer, under the 4.5:1 WCAG asks of text. The row's text color reads at 5.25:1 and 5.96:1 on the fill, and at 4.60:1 and 5.03:1 on a button's tint under the pointer. A link keeps its underline and an outline button its edge. A success and a warning link, and every link and button anywhere else, are unchanged.
+
+- [#117](https://github.com/whatsaaaa/ui-vue/pull/117) [`4191de3`](https://github.com/whatsaaaa/ui-vue/commit/4191de395b390d5584856b94ae363f6121d1e4d8) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - The label of an outline or ghost `UButton` of the success, info, warning or error color in a chosen row of a `UTable` is in the row's text color, `--ws-table-row-text-rest`, as a primary one's already was. On the chosen row's fill, the selection color, in the dark theme an info label read at 3.75:1 and an error label at 2.70:1, and on the button's tint under the pointer a success label read at 3.90:1 and a warning label at 4.03:1, under the 4.5:1 WCAG asks of text. The row's text color reads at 5.96:1 on the fill and at 4.98:1 or more on those tints. An outline button keeps its edge in its color, and its tint under the pointer is still of the color. In the light theme these labels were already in the text color, so they look as before, and these buttons anywhere else are unchanged.
+
+- [#116](https://github.com/whatsaaaa/ui-vue/pull/116) [`2d21b18`](https://github.com/whatsaaaa/ui-vue/commit/2d21b189f14146010b8abebdb7ec3783b5770e9a) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - In forced colors, a `ULink` in a chosen row of a `UTable` is in the row's `HighlightText`, as the row's text is, at rest and under the pointer. Forced colors leave a chosen row's cells to the theme, and a `ULink`, which is not a part of a component there, kept the theme's text color on the row's `Highlight`: in Chromium's emulated contrast themes it read at 1.58:1 on a light system and 1.75:1 on a dark one, under the 4.5:1 WCAG asks of text. A disabled `ULink` keeps `GrayText`, and the buttons in a chosen row keep the colors forced colors give them.
+
 ## 1.0.1
 
 ### Patch Changes
