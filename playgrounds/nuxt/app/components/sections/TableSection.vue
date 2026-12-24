@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableColumn } from '@nuxt/ui'
+import type { ButtonProps, TableColumn } from '@nuxt/ui'
 
 interface Registration {
   name: string
@@ -143,35 +143,54 @@ const links: TableColumn<Registration> = {
 }
 const choosableWithLinks = [...choosable.slice(0, 1), linkedName, ...columns.slice(1), links]
 
-// a row's buttons in the primary color with no fill of their own, an outline and a ghost one, which
-// the example's chosen row draws in its text color too. A button is taller than the cell's line,
-// which would grow to hold it: with a negative margin of half its height above and below it
-// takes no room in the line, so the row keeps the others' height, and sits on the line by its
-// label's baseline, as a link does.
-const buttons: TableColumn<Registration> = {
-  id: 'buttons',
-  header: 'Actions',
-  cell: ({ row }) =>
-    h(
-      'div',
-      { class: 'inline-flex gap-2 -my-[calc(var(--ws-control-height-sm)/2)]' },
-      (
-        [
-          ['outline', 'Edit'],
-          ['ghost', 'Message'],
-        ] as const
-      ).map(([variant, label]) =>
-        h(UButton, {
-          color: 'primary',
-          variant,
-          size: 'sm',
-          label,
-          'aria-label': `${label} ${row.original.name}`,
-        }),
+// a row's buttons with no fill of their own, outline and ghost ones, which the example's chosen row
+// draws in its text color too. A button is taller than the cell's line, which would grow to hold
+// it: with a negative margin of half its height above and below it takes no room in the line, so
+// the row keeps the others' height, and sits on the line by its label's baseline, as a link does.
+type RowButton = readonly [ButtonProps['color'], 'outline' | 'ghost', string]
+function rowButtons(buttons: readonly RowButton[]): TableColumn<Registration> {
+  return {
+    id: 'buttons',
+    header: 'Actions',
+    cell: ({ row }) =>
+      h(
+        'div',
+        { class: 'inline-flex gap-2 -my-[calc(var(--ws-control-height-sm)/2)]' },
+        buttons.map(([color, variant, label]) =>
+          h(UButton, {
+            color,
+            variant,
+            size: 'sm',
+            label,
+            'aria-label': `${label} ${row.original.name}`,
+          }),
+        ),
       ),
-    ),
+  }
 }
-const choosableWithButtons = [...choosable, buttons]
+const choosableWithButtons = [
+  ...choosable,
+  rowButtons([
+    ['primary', 'outline', 'Edit'],
+    ['primary', 'ghost', 'Message'],
+  ]),
+]
+
+// a row's buttons of the four statuses, all outline or all ghost
+const statusActions = [
+  ['success', 'Confirm'],
+  ['info', 'Remind'],
+  ['warning', 'Hold'],
+  ['error', 'Cancel'],
+] as const
+const choosableWithStatusOutlines = [
+  ...choosable,
+  rowButtons(statusActions.map(([color, label]) => [color, 'outline', label] as const)),
+]
+const choosableWithStatusGhosts = [
+  ...choosable,
+  rowButtons(statusActions.map(([color, label]) => [color, 'ghost', label] as const)),
+]
 
 /*
  * Pinned columns: the checkbox stays at the start and the action at the end while the columns
@@ -193,6 +212,8 @@ const selection = {
   action: ref<Record<string, boolean>>({}),
   links: ref<Record<string, boolean>>({ 0: true }),
   buttons: ref<Record<string, boolean>>({ 0: true }),
+  statusOutlines: ref<Record<string, boolean>>({ 0: true }),
+  statusGhosts: ref<Record<string, boolean>>({ 0: true }),
   pinned: ref<Record<string, boolean>>({}),
   pinnedRest: ref<Record<string, boolean>>({}),
   pinnedHover: ref<Record<string, boolean>>({}),
@@ -287,6 +308,26 @@ const selection = {
         data-testid="table-buttons"
         :data="rows"
         :columns="choosableWithButtons"
+        class="w-full"
+      />
+    </GalleryRow>
+
+    <GalleryRow label="selectable, with status outline buttons: selected">
+      <UTable
+        v-model:row-selection="selection.statusOutlines.value"
+        data-testid="table-status-outline"
+        :data="rows"
+        :columns="choosableWithStatusOutlines"
+        class="w-full"
+      />
+    </GalleryRow>
+
+    <GalleryRow label="selectable, with status ghost buttons: selected">
+      <UTable
+        v-model:row-selection="selection.statusGhosts.value"
+        data-testid="table-status-ghost"
+        :data="rows"
+        :columns="choosableWithStatusGhosts"
         class="w-full"
       />
     </GalleryRow>

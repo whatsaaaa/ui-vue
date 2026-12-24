@@ -688,10 +688,10 @@ for (const colorScheme of ['dark', 'light'] as const) {
     })
 
     // WCAG's 4.5:1 for text: a link in a chosen row is text on the selection color, as the row's
-    // own text is, which the table spec holds at 4.5:1 or more. So is the label of a primary
-    // outline or ghost button, which has no fill of its own, and under the pointer it is on the
-    // button's tint over that color.
-    test("a chosen row's ULink, its neutral, primary, info and error links, and its primary outline and ghost buttons read at 4.5:1 or more on its fill, under the pointer too, and keep their colors in a row that is not chosen", async ({
+    // own text is, which the table spec holds at 4.5:1 or more. So is the label of an outline or
+    // ghost button of the primary color or a status, which has no fill of its own, and under the
+    // pointer it is on the button's tint over that color.
+    test("a chosen row's ULink, its neutral, primary, info and error links, and its outline and ghost buttons of the primary and the status colors read at 4.5:1 or more on its fill, under the pointer too, and keep their colors in a row that is not chosen", async ({
       page,
     }) => {
       // no transition: what the pointer changes, it changes at once
@@ -707,6 +707,14 @@ for (const colorScheme of ['dark', 'light'] as const) {
         ['table-links', 'button', 'Cancel ', 'var(--ws-color-danger-text)'],
         ['table-buttons', 'button', 'Edit ', 'var(--ws-color-interactive)'],
         ['table-buttons', 'button', 'Message ', 'var(--ws-color-interactive)'],
+        ['table-status-outline', 'button', 'Confirm ', 'var(--ws-color-tip-text)'],
+        ['table-status-outline', 'button', 'Remind ', 'var(--ws-color-note-text)'],
+        ['table-status-outline', 'button', 'Hold ', 'var(--ws-color-warning-text)'],
+        ['table-status-outline', 'button', 'Cancel ', 'var(--ws-button-danger-text-rest)'],
+        ['table-status-ghost', 'button', 'Confirm ', 'var(--ws-color-tip-text)'],
+        ['table-status-ghost', 'button', 'Remind ', 'var(--ws-color-note-text)'],
+        ['table-status-ghost', 'button', 'Hold ', 'var(--ws-color-warning-text)'],
+        ['table-status-ghost', 'button', 'Cancel ', 'var(--ws-color-danger-text)'],
       ] as const
       for (const [id, role, action, color] of controls) {
         const rows = page.getByTestId(id).locator('tbody tr')
