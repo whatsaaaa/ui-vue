@@ -1,4 +1,11 @@
-import { message, messageVariants, statusLabel } from './alert.ts'
+import {
+  message,
+  messageVariants,
+  statusIcon,
+  statusIconLabel,
+  statusIconShape,
+  statusLabel,
+} from './alert.ts'
 import { type ByColor, byColor, focusRing, overlayPanel } from './shared.ts'
 
 /*
@@ -17,8 +24,8 @@ import { type ByColor, byColor, focusRing, overlayPanel } from './shared.ts'
  *
  * The bar is a fill, drawn before the toast's content, which forced colors take away with every
  * fill: there the title and the icon are in the text color, and the kind stays in the icon each
- * status kind draws of its own and in the title, which says it. Nuxt UI draws an icon only where
- * the app passes one: each status kind's is the spec's, as the gallery passes it.
+ * status kind draws of its own and in the title, which says it. Each status kind's icon is the
+ * spec's, from the system's masks, unless the app passes one, as an alert's is.
  *
  * Nuxt UI's toaster, which stacks the toasts at the edge of the screen, draws how they come and
  * go: the package leaves its theme as it is, docs/specs.md says so.
@@ -37,7 +44,7 @@ const bar: ByColor = {
 export default {
   slots: {
     // the bar inside the edge, along the whole start, clipped by the corners as the content is
-    root: `${overlayPanel} text-text gap-x-(--ws-space-8) gap-y-0 px-(--ws-overlay-toast-padding-inline) py-(--ws-overlay-toast-padding-block) rounded-(--ws-overlay-toast-radius) before:absolute before:inset-y-0 before:start-0 before:w-(--ws-border-width-thick) before:content-['']`,
+    root: `${overlayPanel} text-text gap-x-(--ws-space-8) gap-y-0 px-(--ws-overlay-toast-padding-inline) py-(--ws-overlay-toast-padding-block) rounded-(--ws-overlay-toast-radius) before:absolute before:inset-y-0 before:start-0 before:w-(--ws-border-width-thick) before:content-[''] ${statusIconShape}`,
     ...message,
     // no bar of the time left, which the spec leaves out: a toast waits while the reader is on it
     progress: 'hidden',
@@ -50,5 +57,7 @@ export default {
     ...byColor(bar, {}, 'root'),
     ...byColor(statusLabel, {}, 'title'),
     ...byColor(statusLabel, {}, 'icon'),
+    ...byColor(statusIcon, {}, 'root'),
+    ...byColor(statusIconLabel, {}, 'root'),
   ],
 }

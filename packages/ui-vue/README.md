@@ -7,10 +7,10 @@
 ## Install
 
 ```sh
-pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.10.0' '@nuxt/ui@~4.13.0' tailwindcss
+pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.11.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
-The versions are the package's peer ranges: a release works with one minor of Nuxt UI, `~4.13.0`, and the design system's range `^1.10.0`, its minors and patches up to the next major. Breaking is a change that needs an app to change: a component dropped below its level, a removed export, a new major of the design system or a new minor of Nuxt UI as the peer, or a higher Node version.
+The versions are the package's peer ranges: a release works with one minor of Nuxt UI, `~4.13.0`, and the design system's range `^1.11.0`, its minors and patches up to the next major. Breaking is a change that needs an app to change: a component dropped below its level, a removed export, a new major of the design system or a new minor of Nuxt UI as the peer, or a higher Node version.
 
 The package brings three things:
 

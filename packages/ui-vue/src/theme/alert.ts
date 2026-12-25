@@ -19,9 +19,9 @@ import { type ByColor, byColor, forcedIcon } from './shared.ts'
  * and its bar the fill's color. An outline in a status color is that color's edge and title.
  *
  * The bar and the outlined alert's edge are borders, not Nuxt UI's ring, so that forced colors
- * keep them; there the icon, which says the kind with the title, is in the text color. Nuxt UI
- * draws an icon only where the app passes one: each status kind's is the spec's, as the gallery
- * passes it.
+ * keep them; there the icon, which says the kind with the title, is in the text color. Each
+ * status kind draws the spec's icon of its own, from the system's masks, unless the app passes
+ * one: see statusIcon.
  */
 
 /**
@@ -87,6 +87,53 @@ const outlineLabel: ByColor = {
 }
 
 /**
+ * Each status kind's own icon, the one its spec names, from the system's masks: Lucide's
+ * circle-check, info, triangle-alert and octagon-alert. Nuxt UI draws an alert's or a toast's icon
+ * from `icon` alone, whatever its color, so the root draws this one after its content, moved first
+ * to where Nuxt UI puts the icon, and only while the wrapper is its first element: an icon, an
+ * avatar or a leading slot the app passes is drawn in its place. Primary and neutral have no
+ * status, and no icon of their own.
+ */
+export const statusIcon: ByColor = {
+  primary: '',
+  success:
+    "has-[>[data-slot=wrapper]:first-child]:after:content-[''] after:mask-(--ws-icon-circle-check)",
+  info: "has-[>[data-slot=wrapper]:first-child]:after:content-[''] after:mask-(--ws-icon-note)",
+  warning:
+    "has-[>[data-slot=wrapper]:first-child]:after:content-[''] after:mask-(--ws-icon-warning)",
+  error:
+    "has-[>[data-slot=wrapper]:first-child]:after:content-[''] after:mask-(--ws-icon-octagon-alert)",
+  neutral: '',
+}
+
+/**
+ * Where the status icon is drawn and how large, as the icon is, and in forced colors in the text
+ * color, as a mask's fill would be the page's there. Every after: class gives the root an ::after,
+ * empty and in the flex row with its gap, so it has none but where statusIcon draws one.
+ */
+export const statusIconShape = `after:content-none after:order-first after:shrink-0 after:size-icon after:mt-[calc((var(--ws-text-label-font-size)*var(--ws-text-label-line-height)-var(--ws-size-icon))/2)] after:mask-center after:mask-no-repeat after:mask-size-(--ws-size-icon) forced-colors:after:bg-[CanvasText]`
+
+/** The status icon on a tint, and a toast's: in its label color, the title's. */
+export const statusIconLabel: ByColor = {
+  primary: '',
+  success: 'after:bg-(--ws-status-success-text-rest)',
+  info: 'after:bg-(--ws-status-info-text-rest)',
+  warning: 'after:bg-(--ws-status-warning-text-rest)',
+  error: 'after:bg-(--ws-status-danger-text-rest)',
+  neutral: '',
+}
+
+/** The status icon of an outlined alert: its status's text color, the title's. */
+const outlineIconLabel: ByColor = {
+  primary: '',
+  success: 'after:bg-tip-text',
+  info: 'after:bg-note-text',
+  warning: 'after:bg-warning-text',
+  error: 'after:bg-danger-text',
+  neutral: '',
+}
+
+/**
  * What an alert and a toast say, and how, as Nuxt UI names their slots alike: an icon on the
  * title's first line, the title in the mono label face, a sentence under it in the body face, the
  * buttons for what to do and a close button, the ghost button of a modal's. A toast is an alert on
@@ -118,21 +165,23 @@ export const messageVariants = {
 export default {
   slots: {
     // the bar is a border at the inline start, with the corners on its side square
-    root: 'gap-x-(--ws-space-8) gap-y-0 px-(--ws-space-16) py-(--ws-space-14) rounded-s-none rounded-e-lg border-s-thick border-solid text-text',
+    root: `gap-x-(--ws-space-8) gap-y-0 px-(--ws-space-16) py-(--ws-space-14) rounded-s-none rounded-e-lg border-s-thick border-solid text-text ${statusIconShape}`,
     ...message,
   },
   variants: messageVariants,
   compoundVariants: [
     // no ring, which Nuxt UI draws as the edge of the outlined and the subtle alert
     { class: { root: 'ring-0 [box-shadow:none]' } },
+    ...byColor(statusIcon, {}, 'root'),
     ...byColor(tint, { variant: ['soft', 'subtle'] }, 'root'),
     ...byColor(statusLabel, { variant: ['soft', 'subtle'] }, 'title'),
     ...byColor(statusLabel, { variant: ['soft', 'subtle'] }, 'icon'),
+    ...byColor(statusIconLabel, { variant: ['soft', 'subtle'] }, 'root'),
     ...byColor(solid, { variant: 'solid' }, 'root'),
     {
       variant: 'solid',
       class: {
-        root: 'other-fill',
+        root: 'other-fill after:bg-bg',
         title: 'text-bg',
         description: 'text-bg',
         icon: 'text-bg',
@@ -142,6 +191,7 @@ export default {
     ...byColor(edge, { variant: 'outline' }, 'root'),
     ...byColor(outlineLabel, { variant: 'outline' }, 'title'),
     ...byColor(outlineLabel, { variant: 'outline' }, 'icon'),
+    ...byColor(outlineIconLabel, { variant: 'outline' }, 'root'),
     // the outlined alert's edge, on every side, round at every corner
     { variant: 'outline', class: { root: 'bg-transparent text-text border-thin rounded-lg' } },
   ],

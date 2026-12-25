@@ -477,6 +477,16 @@ for (const colorScheme of ['dark', 'light'] as const) {
         if (new Set(images.values()).size !== images.size)
           findings.push(`the status kinds share an icon: ${[...images.keys()].join(', ')}`)
 
+        // a status alert passed no icon draws its kind's own after its content, a mask, in the
+        // text color too, on a solid fill and in an outline as well
+        for (const example of ['success', 'info', 'warning', 'error', 'solid', 'outline']) {
+          const alert = document.querySelector(`#alert [data-own-icon="${example}"]`)!
+          const icon = getComputedStyle(alert, '::after')
+          if (icon.content === 'none') findings.push(`alert ${example} without an icon: none`)
+          else if (icon.backgroundColor !== system(alert, 'CanvasText'))
+            findings.push(`alert ${example} without an icon: the icon is ${icon.backgroundColor}`)
+        }
+
         // the current step's circle in the selection colors, kept as they are, under its
         // semibold title
         const current = document.querySelector(
@@ -1659,6 +1669,14 @@ for (const colorScheme of ['dark', 'light'] as const) {
         }
         if (new Set(images.values()).size !== images.size)
           findings.push(`the status kinds share an icon: ${[...images.keys()].join(', ')}`)
+        // a status toast passed no icon draws its kind's own after its content, in the text color
+        for (const color of ['success', 'info', 'warning', 'error']) {
+          const toast = document.querySelector(`#toast [data-own-icon="${color}"]`)!
+          const icon = getComputedStyle(toast, '::after')
+          if (icon.content === 'none') findings.push(`toast ${color} without an icon: none`)
+          else if (icon.backgroundColor !== system(toast, 'CanvasText'))
+            findings.push(`toast ${color} without an icon: the icon is ${icon.backgroundColor}`)
+        }
         return findings
       })
       expect(findings).toEqual([])
