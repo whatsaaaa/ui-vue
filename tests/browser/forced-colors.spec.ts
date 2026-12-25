@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { edges, icons, openWithSystemColors, settle } from './forced.ts'
+import { edges, icons, openWithSystemColors, painted, settle } from './forced.ts'
 import { expectDrawn, playground, sections, waitForNoFindings } from './pages.ts'
 
 /*
@@ -452,6 +452,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         'The alerts, steppers and key caps are in the gallery',
       )
       await openWithSystemColors(page, sections({ gallery: ['alert', 'stepper', 'kbd'] }))
+      await painted(page.locator('#alert'))
       await settle(page)
       const findings = await page.evaluate(() => {
         const findings: string[] = []
@@ -1618,6 +1619,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
         'The popovers, tooltips and toasts are in the gallery',
       )
       await openWithSystemColors(page, sections({ gallery: ['tooltip', 'toast', 'popover'] }))
+      await painted(page.locator('#toast'))
       await settle(page)
       const findings = await page.evaluate(() => {
         const findings: string[] = []

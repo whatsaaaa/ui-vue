@@ -119,13 +119,10 @@ export async function edges(within: Locator): Promise<Finding[]> {
 }
 
 /**
- * Every icon is painted in a color other than the one behind it. An icon drawn as a mask is its
- * background; one drawn as an image, as an icon in several colors is, has the image and no fill
- * behind it; one drawn as an SVG, on Vue, is its text color, with nothing behind it, and its
- * strokes and fills are each a system color, since forced colors leave an SVG's own color as it is.
+ * Waits until every icon within has its drawing. Nuxt UI adds an icon's style to the page as the
+ * icon is first drawn, a moment after it: until then its mask is none, and every icon reads alike.
  */
-export async function icons(within: Locator): Promise<Finding[]> {
-  // Nuxt UI adds an icon's style to the page as the icon is first drawn, a moment after it
+export async function painted(within: Locator): Promise<void> {
   await expect
     .poll(() =>
       within.evaluate(
@@ -141,6 +138,16 @@ export async function icons(within: Locator): Promise<Finding[]> {
       ),
     )
     .toBe(0)
+}
+
+/**
+ * Every icon is painted in a color other than the one behind it. An icon drawn as a mask is its
+ * background; one drawn as an image, as an icon in several colors is, has the image and no fill
+ * behind it; one drawn as an SVG, on Vue, is its text color, with nothing behind it, and its
+ * strokes and fills are each a system color, since forced colors leave an SVG's own color as it is.
+ */
+export async function icons(within: Locator): Promise<Finding[]> {
+  await painted(within)
   await settle(within.page())
   return within.evaluate((root) => {
     const findings: Finding[] = []
