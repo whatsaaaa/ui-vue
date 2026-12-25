@@ -100,6 +100,7 @@ const dismiss = { 'aria-label': 'Dismiss' } as ToastProps['close']
             :title="example.title"
             :duration="0"
             :open="true"
+            :close="dismiss"
           />
         </UToaster>
       </GalleryOpen>

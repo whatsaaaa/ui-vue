@@ -73,8 +73,6 @@ for (const [component, state] of [
   ['alert', 'rest'],
   ['toast', 'open'],
 ] as const) {
-  // The task's goal: draw the alert's status icons from the system where the spec names them,
-  // and the toast's, as it takes the alert's theme.
   test(`a status ${component} passed no icon draws the one its spec names for its kind, from the system, where and as one it is passed`, async ({
     page,
   }) => {
@@ -140,8 +138,6 @@ test('an alert or a toast passed an icon, an avatar or a leading slot draws that
     expect({ example, own, passed }).toEqual({ example, own: false, passed: true })
 })
 
-// The task's goal: the error icon and the tick are Lucide's octagon-alert and check, from the
-// system, where its specs name them.
 test("a field's error icon and a done step's tick are the system's icons their specs name", async ({
   page,
 }) => {
