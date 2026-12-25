@@ -8,8 +8,9 @@
  *
  * Nuxt UI's button around the circle, the trigger, draws nothing of its own: the circle is the
  * indicator in it, and the focus ring is drawn around the whole step, its circle and its title.
- * The tick is the system's, drawn as a mask before the number, which a done step pushes out of its
- * circle: Nuxt UI draws a step's icon only where the app passes one for it, whatever its state.
+ * The tick is the system's check, the icon the spec names, drawn as a mask before the number, which
+ * a done step pushes out of its circle: Nuxt UI draws a step's icon only where the app passes one
+ * for it, whatever its state.
  *
  * In forced colors the circle's edge is a border, the current step's circle is in the selection
  * colors, kept as they are, an icon in it too, and a done step's tick is in the color of a

@@ -18,10 +18,10 @@
 An app adds the package next to Nuxt UI, and with it the design system and Tailwind, which the package reads:
 
 ```sh
-pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.10.0' '@nuxt/ui@~4.13.0' tailwindcss
+pnpm add @whatsaaaa/ui-vue '@whatsaaaa/design-system@^1.11.0' '@nuxt/ui@~4.13.0' tailwindcss
 ```
 
-The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. A release works with the design system's range too, `^1.10.0`: any minor and patch from 1.10.0 up to the next major.
+The versions are the package's peer ranges. A release works with one minor of Nuxt UI, the one its tests passed on: a theme leans on Nuxt UI's own classes, which change in a minor, so a new minor of Nuxt UI comes with a new minor of the package. A release works with the design system's range too, `^1.11.0`: any minor and patch from 1.11.0 up to the next major.
 
 On Nuxt, the config takes the theme and the head script, and names the app's stylesheet:
 
@@ -67,6 +67,8 @@ A `dark` or `light` class, like `data-theme`, also keeps a part of a page in one
 
 A select menu's search draws the search icon by default. An app that passes its own `searchInput`, for example to give it a placeholder naming what it searches, passes `icon: 'i-lucide-search'` with it: Nuxt UI takes a passed `searchInput` in place of the default.
 
+An alert or a toast in a status color draws the icon the design system's specs name for its kind by default, from the system's icons: `circle-check` for success, `info`, `triangle-alert` for warning and `octagon-alert` for error. An `icon`, an `avatar` or a `#leading` slot the app passes is drawn in its place. A neutral or primary one has no status, and draws only the icon the app passes.
+
 Fifteen things Nuxt UI leaves to the app, which the gallery does and a page has to do too:
 
 - **A card's title is a heading.** Nuxt UI draws the title in a `div` unless the `as` prop names another element for it, so name a heading, at the level the page's outline puts the card at: `<UCard title="Harbour Conf" :as="{ title: 'h3' }">`. A heading passed in the `#title` slot still works, and is what the gallery does: `<template #title><h3>Harbour Conf</h3></template>`. The theme draws it as the card's title either way.
@@ -78,7 +80,7 @@ Fifteen things Nuxt UI leaves to the app, which the gallery does and a page has 
 - **A slider is named on itself.** A `UFormField`'s label does not name it: Nuxt UI gives the field's id to the slider's root, not to its thumb, the element a screen reader reads as the slider. Name it with `aria-label` or `aria-labelledby` on the `USlider`, which Nuxt UI passes to the thumb: `<USlider v-model="volume" aria-label="Volume" />`.
 - **A progress bar is named on itself.** An `aria-label` on a `UProgress` does not name it: Nuxt UI puts it on the bar's root, which has no role, and Reka UI names the element with the role progressbar by its percent, and an indeterminate bar not at all. Name it with `:get-value-label`, which Reka UI puts on that element, its percent staying its value in `aria-valuenow`: `<UProgress :model-value="null" :get-value-label="() => 'Loading the program'" />`.
 - **A progress bar's status is given in text too.** A status is never color alone, and in forced colors every fill is the selection color: a bar turned `color="error"` when an upload fails says so in words beside it as well, as the gallery names each color under its bar.
-- **An alert's and a toast's icon and close button are the app's.** Nuxt UI draws their icon only from `icon`, whatever their color, so pass each status its own, as the design system's alert and toast specs name them: `circle-check` for success, `info`, `triangle-alert` for warning and `octagon-alert` for error. Their close button is named Close: name it Dismiss, `<UAlert color="error" icon="i-lucide-octagon-alert" title="The payment failed" :close="{ 'aria-label': 'Dismiss' }" />`, and `toast.add({ color: 'error', icon: 'i-lucide-octagon-alert', title: 'Payment failed', close: { 'aria-label': 'Dismiss' } })`; Nuxt UI's type of the prop leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `AlertSection.vue` and `ToastSection.vue`.
+- **An alert's and a toast's close button is named Dismiss.** Nuxt UI names it Close, where the design system's alert and toast specs name it Dismiss: `<UAlert color="error" title="The payment failed" :close="{ 'aria-label': 'Dismiss' }" />`, and `toast.add({ color: 'error', title: 'Payment failed', close: { 'aria-label': 'Dismiss' } })`; Nuxt UI's type of the prop leaves out a button's attributes, so in TypeScript the object takes a cast to it, as in the gallery's `AlertSection.vue` and `ToastSection.vue`.
 - **A control a tooltip names is named on itself too.** Reka UI ties a tooltip to its trigger as its description, never as its name, so a button with an icon alone takes the tooltip's words as its own name as well: `<UTooltip text="Copy link"><UButton icon="i-lucide-copy" aria-label="Copy link" /></UTooltip>`.
 - **A stepper is named, and a done step says so.** Nuxt UI's steps are a group named progress: name it for what they are the steps of, `<UStepper :items="steps" aria-label="Registration steps" />`. The tick is a done step's only mark, so add the words, hidden on screen, after its title in the `#title` slot, as the gallery's `StepperSection.vue` does: `<span class="sr-only">, done</span>`.
 - **A breadcrumb's current part says it is current.** Nuxt UI sets `aria-current="page"` on the last part only where its link is active, which a part with no `to` never is: give it `active: true`, `{ label: 'conditions', active: true }`, as the gallery's `BreadcrumbSection.vue` does. The line under it and its text color follow `active`, so a path whose last part is a link to its own page needs nothing more.
@@ -345,7 +347,7 @@ A component that is not in the gallery is counted apart from the ones that pass 
 
 - Every component of Nuxt UI is at the level `packages/ui-vue/levels.ts` records for it, none below its target and none failing a level 1 check at it.
 - The Nuxt UI range is `~4.13.0`: one minor, the one the tests pass on. A new minor of Nuxt UI comes with a new minor of the package.
-- The design system range is `^1.10.0`: its minors and patches, never a new major.
+- The design system range is `^1.11.0`: its minors and patches, never a new major.
 - Breaking is what makes an app that follows the install above need a change: dropping a component's level, renaming or removing an export, a prop of a theme or a CSS custom property, raising the peer ranges past what is named here (a new major of the design system, a new minor of Nuxt UI), or raising the Node version. Raising a component's level, which changes how it looks, is a minor. A fix is a patch.
 
 ## Working on it

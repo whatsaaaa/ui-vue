@@ -11,21 +11,21 @@ Each spec has a section of its own, whose anchor is the spec's name: [button](#b
 
 ## Parity
 
-The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
+The parity test holds the gallery's examples of each spec to the spec's values, part by part, in both themes and in forced colors, with the design system's helper, `@whatsaaaa/design-system/testing`. It checks what a part draws: its colors, measures and type. A spec's keys, its accessibility rules and the Lucide names of its icons are left to the implementation: ui-vue's other browser tests, such as `tests/browser/keyboard.spec.ts` and `tests/browser/icons.spec.ts`, check some of them, and the deviations below were found by reading the theme and Nuxt UI against the rest and checking them in the built gallery.
 
-Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt/ui` 4.13.1. All 27 specs are stable in that release, and the gallery passes each of them:
+Last checked on 2026-12-25, against `@whatsaaaa/design-system` 1.11.0 and `@nuxt/ui` 4.13.1. All 27 specs are stable in that release, and the gallery passes each of them:
 
 | Spec                              | Nuxt UI component            | Parity | Deviations |
 | --------------------------------- | ---------------------------- | ------ | ---------- |
 | [button](#button)                 | `UButton`                    | Passes | 1          |
-| [input](#input)                   | `UInput`, `UFormField`       | Passes | 1          |
-| [textarea](#textarea)             | `UTextarea`, `UFormField`    | Passes | 1          |
-| [number-field](#number-field)     | `UInputNumber`, `UFormField` | Passes | 4          |
+| [input](#input)                   | `UInput`, `UFormField`       | Passes | None       |
+| [textarea](#textarea)             | `UTextarea`, `UFormField`    | Passes | None       |
+| [number-field](#number-field)     | `UInputNumber`, `UFormField` | Passes | 3          |
 | [select](#select)                 | `USelect`                    | Passes | None       |
 | [select-menu](#select-menu)       | `USelectMenu`                | Passes | None       |
-| [checkbox](#checkbox)             | `UCheckbox`                  | Passes | 1          |
-| [checkbox-group](#checkbox-group) | `UCheckboxGroup`             | Passes | 4          |
-| [radio-group](#radio-group)       | `URadioGroup`                | Passes | 1          |
+| [checkbox](#checkbox)             | `UCheckbox`                  | Passes | None       |
+| [checkbox-group](#checkbox-group) | `UCheckboxGroup`             | Passes | 3          |
+| [radio-group](#radio-group)       | `URadioGroup`                | Passes | None       |
 | [switch](#switch)                 | `USwitch`                    | Passes | 2          |
 | [toggle-group](#toggle-group)     | `UToggleGroup`               | Passes | 2          |
 | [slider](#slider)                 | `USlider`                    | Passes | 2          |
@@ -35,7 +35,7 @@ Last checked on 2026-12-21, against `@whatsaaaa/design-system` 1.10.0 and `@nuxt
 | [tooltip](#tooltip)               | `UTooltip`                   | Passes | 1          |
 | [dropdown-menu](#dropdown-menu)   | `UDropdownMenu`              | Passes | 6          |
 | [badge](#badge)                   | `UBadge`                     | Passes | None       |
-| [alert](#alert)                   | `UAlert`                     | Passes | 3          |
+| [alert](#alert)                   | `UAlert`                     | Passes | 2          |
 | [toast](#toast)                   | `UToast`, `UToaster`         | Passes | 5          |
 | [kbd](#kbd)                       | `UKbd`                       | Passes | 1          |
 | [card](#card)                     | `UCard`                      | Passes | 1          |
@@ -96,9 +96,7 @@ Sizes: `size` on the `UFormField`, or on the `UInput`. Icons: `icon` or `leading
 
 **Parts:** `root` is `base`, `placeholder` is `base::placeholder`, `leading-icon` is `leadingIcon`, `trailing-icon` is `trailingIcon`, `required` is `label::after` and `error-icon` is `error::before`. `label`, `help` and `error` are the form field's slots of those names.
 
-**Deviations:**
-
-- The error icon is the design system's own danger glyph, `--ws-icon-danger`, drawn as a mask before the error, where the spec names Lucide's `octagon-alert`. Both are an octagon with an exclamation mark, at the icon size and in the error icon's color, which the parity test checks; the glyph is not Lucide's. Shows in the form field's theme, `packages/ui-vue/src/theme/form-field.ts`, and in the part map, `'error-icon': 'error::before'`.
+**Deviations:** none.
 
 **Parity:** passes.
 
@@ -114,9 +112,7 @@ Sizes: `size` on the `UFormField`, or on the `UTextarea`. Its height is its rows
 
 **Parts:** `root` is `base`, `placeholder` is `base::placeholder`, `required` is `label::after` and `error-icon` is `error::before`, as the input's. `label`, `help` and `error` are the form field's slots of those names.
 
-**Deviations:**
-
-- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
+**Deviations:** none.
 
 **Parity:** passes.
 
@@ -137,7 +133,6 @@ Sizes: `size` on the `UFormField`, or on the `UInputNumber`. The range is `min`,
 - The step buttons' names do not say which field they step unless the app names them. Nuxt UI names them Decrement and Increment, where the spec's names say what each does to which field, such as Decrease Tickets and Increase Tickets. An app passes the names, `:decrement="{ 'aria-label': 'Decrease Tickets' }"` and `:increment="{ 'aria-label': 'Increase Tickets' }"`, as the gallery does; Nuxt UI's type of those props leaves out a button's attributes, so TypeScript takes them only with a cast. Shows in the README, under the things Nuxt UI leaves to the app.
 - A step button at its limit is disabled natively, `disabled`, not by `aria-disabled="true"`. Reka UI, which Nuxt UI's number field is built on, sets `disabled` on it, where the spec's is `aria-disabled`, so that a press keeps the focus in the field. The theme lets a press on a disabled step button through to the input under it, so a click there does nothing and puts the focus in the field, or keeps it there, as the spec asks; the button is still announced as disabled, and in forced colors it is gray, as the system draws a native disabled button. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
 - A touch on a step button puts the focus in the field, where the spec's leaves it where it is, so that the system's keyboard does not open. On a step, Reka UI's number field focuses its input, by its `focusOnChange`, whatever the pointer; a click needs it, to put the focus in the field. At a limit, where there is no step, the theme lets the touch through the disabled button to the input under it, as it does a click, and the input takes the focus. Shows in the number field's theme, `packages/ui-vue/src/theme/input-number.ts`.
-- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
 
 **Parity:** passes.
 
@@ -185,9 +180,7 @@ Sizes: `size`. Checked is `:model-value="true"`, indeterminate `model-value="ind
 
 **Parts:** `control` is `base`, `required` is `label::after` and `error-icon` is `error::before`, the error of the `UFormField` around it. `root`, `indicator`, `icon`, `label`, `description` and `error` are the slots of those names.
 
-**Deviations:**
-
-- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s: the error is the form field's.
+**Deviations:** none.
 
 **Parity:** passes.
 
@@ -208,7 +201,6 @@ Sizes: `size`. The legend is `legend`, the options `items`, each with its `label
 - The boxes are one stop of the Tab key, and the arrow keys move between them, unless the app passes `:roving-focus="false"`, as the gallery does: Reka UI's checkbox group, which Nuxt UI's is built on, keeps a roving focus among its boxes by default, where the spec's boxes are each a stop and take no arrow keys. Nuxt UI's checkbox group does not name the prop, and passes it on as an attribute to Reka UI's `CheckboxGroupRoot`, its root, which takes it. Shows in the README, under the things Nuxt UI leaves to the app.
 - A box of a group in error has no `aria-invalid`, where the spec's has it true. Nuxt UI sets `aria-invalid` and the error's `aria-describedby` on the group's fieldset, as the spec asks, but not on its boxes. Not recorded elsewhere in this repository yet.
 - An option's description is not its box's description: Nuxt UI draws it under the label with no id, and gives the box no `aria-describedby`, where the spec's box is described by it. Not recorded elsewhere in this repository yet.
-- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
 
 **Parity:** passes.
 
@@ -224,9 +216,7 @@ Sizes: `size`. The legend is `legend`, the options `items`, and `required` draws
 
 **Parts:** `required` is `legend::after`, `control` is `base`, `dot` is `indicator::after` and `error-icon` is `error::before`. `root`, `legend`, `item`, `indicator`, `label`, `description` and `error` are the slots of those names.
 
-**Deviations:**
-
-- The error icon is the design system's danger glyph, not Lucide's `octagon-alert`, as the [input](#input)'s.
+**Deviations:** none.
 
 **Parity:** passes.
 
@@ -419,13 +409,12 @@ Sizes: `size`, `xs` to `xl`. Icons: `icon` or `leading-icon`, and `trailing-icon
 | neutral | `color="neutral"`, or Nuxt UI's default |
 | outline | `color="neutral" variant="outline"`     |
 
-One size. The icon is `icon`, the title `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary alert draws as the neutral kind, in every variant. Subtle draws as soft. An alert on a solid fill, which the spec leaves out, keeps working, its fill the status's text color under the page color, as a solid badge's; so does an outline in a status color, and the actions at the end, `orientation="horizontal"`. An alert that appears after the page has loaded takes the role the spec names from the app, `role="alert"` or `role="status"`, which Nuxt UI passes to it.
+One size. A status kind draws the icon the spec names for it, `circle-check`, `info`, `triangle-alert` or `octagon-alert`, from the design system's masks, unless the app passes `icon`, `avatar` or a `#leading` slot, which is drawn in its place; a neutral or outlined alert has the icon the app passes. The title is `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary alert draws as the neutral kind, in every variant. Subtle draws as soft. An alert on a solid fill, which the spec leaves out, keeps working, its fill the status's text color under the page color, as a solid badge's; so does an outline in a status color, and the actions at the end, `orientation="horizontal"`. An alert that appears after the page has loaded takes the role the spec names from the app, `role="alert"` or `role="status"`, which Nuxt UI passes to it.
 
-**Parts:** every part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button.
+**Parts:** every part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button. A status kind's icon of its own is `root::after`, which the parity test does not read: the gallery's examples are passed the spec's icons, and `tests/browser/icons.spec.ts` holds the icon of its own to the one passed, in its drawing, size, place and color.
 
 **Deviations:**
 
-- A status kind draws its icon only where the app passes it: Nuxt UI draws an alert's icon from `icon` alone, whatever its color, where the spec's status kinds each have their own, Lucide's `circle-check`, `info`, `triangle-alert` and `octagon-alert`. The gallery passes them. Shows in the README, under the things Nuxt UI leaves to the app.
 - The close button is named Close unless the app names it, where the spec's is named Dismiss: the gallery passes `:close="{ 'aria-label': 'Dismiss' }"`. Shows in the README, under the things Nuxt UI leaves to the app.
 - Once the alert is dismissed, the focus is not moved to what came after it. Nuxt UI's close button emits `update:open` and leaves the alert, and the focus, to the app; an app that takes the alert out of the page with it puts the focus where the spec says. Not recorded elsewhere in this repository yet.
 
@@ -443,13 +432,13 @@ One size. The icon is `icon`, the title `title`, the description `description`, 
 | danger  | `color="error"`                         |
 | neutral | `color="neutral"`, or Nuxt UI's default |
 
-One size, the toaster's column, 24rem wide at most. The icon is `icon`, the title `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary toast draws as the neutral kind. The buttons at the end, `orientation="horizontal"`, keep working. Nuxt UI's bar of the time left, `progress`, is not drawn, as the spec draws none. The gallery holds its toasts open, with `open` and `:duration="0"`.
+One size, the toaster's column, 24rem wide at most. A status kind draws the icon the spec names for it from the design system's masks unless the app passes `icon`, `avatar` or a `#leading` slot, as an alert's. The title is `title`, the description `description`, the buttons `actions`, under the description with Nuxt UI's default `orientation="vertical"`, and the close button `close`. Nuxt UI's default color, primary, has no kind in the spec, as the success kind is in the interactive color's hue: a primary toast draws as the neutral kind. The buttons at the end, `orientation="horizontal"`, keep working. Nuxt UI's bar of the time left, `progress`, is not drawn, as the spec draws none. The gallery holds its toasts open, with `open` and `:duration="0"`.
 
-**Parts:** `bar` is `root::before`, a fill the theme draws inside the edge, along the toast's start. Every other part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button, as the alert's.
+**Parts:** `bar` is `root::before`, a fill the theme draws inside the edge, along the toast's start. Every other part is the slot of its name. The close button is Nuxt UI's link button, which the theme draws through the `close` slot as the spec's square ghost button, as the alert's. A status kind's icon of its own is `root::after`, held to the one passed as the alert's is.
 
 **Deviations:**
 
-- A status kind draws its icon only where the app passes it, and the close button is named Close unless the app names it Dismiss, as an alert's: the gallery passes both. Shows in the README, under the things Nuxt UI leaves to the app.
+- The close button is named Close unless the app names it Dismiss, as an alert's: the gallery passes the name. Shows in the README, under the things Nuxt UI leaves to the app.
 - Every toast is read out as an alert, where the spec's success, info and neutral toasts are a status: Reka UI reads each one out from an element with the role `alert`, at once for a toast of Nuxt UI's default `type`, `foreground`, and once the screen reader has finished what it is reading for one of `type: 'background'`, which an app passes a toast that is not urgent. Not recorded elsewhere in this repository yet.
 - A toast takes the focus itself, where the spec's takes none: Reka UI gives it `tabindex="0"`, as a stop of the Tab key before its buttons. Not recorded elsewhere in this repository yet.
 - Once a toast the focus was in goes, the focus moves to the list of toasts, where the spec's moves it to the control that had it before or to the next toast: Reka UI focuses its viewport. Not recorded elsewhere in this repository yet.
@@ -548,7 +537,7 @@ One size and one look: Nuxt UI's sizes and colors all draw the spec's. Steps in 
 - The current step has `aria-current` true, where the spec's has `aria-current` step. Reka UI sets it on the step. Not recorded elsewhere in this repository yet.
 - A step that cannot be gone to is a disabled button, where the spec's is text: Reka UI disables the button of every step past the next one, in a stepper that is `linear`, its default. Not recorded elsewhere in this repository yet.
 - Only the circle is a button, named by the title, where the spec's step is a button whole: a press on the title does not go to the step. Reka UI puts the title outside the button. Not recorded elsewhere in this repository yet.
-- The tick is the design system's own, `--ws-icon-check`, drawn as a mask before the number, which the theme moves out of the circle, where the spec names Lucide's `check`: Nuxt UI draws a step's icon only where the app passes one, whatever its state. A done step does not say so in its name unless the app adds the words, hidden on screen after its title, in the `#title` slot, as the gallery does. Shows in the stepper's theme, `packages/ui-vue/src/theme/stepper.ts`, and in the README, under the things Nuxt UI leaves to the app.
+- A done step does not say so in its name unless the app adds the words, hidden on screen after its title, in the `#title` slot, as the gallery does: its tick, the system's `--ws-icon-check`, is drawn as a mask before the number, which the theme moves out of the circle, as Nuxt UI draws a step's icon only where the app passes one, whatever its state. Shows in the stepper's theme, `packages/ui-vue/src/theme/stepper.ts`, and in the README, under the things Nuxt UI leaves to the app.
 
 **Parity:** passes.
 
