@@ -133,10 +133,10 @@ const ghostHover: ByColor = {
  * theme, and the note's at 2.74:1 and the warning's at 1.62:1 in the light one, where the
  * warning's reads at 2.05:1 on the page as well. They keep their colors. WCAG asks 3:1 of an edge
  * only where the edge is what identifies the control, and here the label names the button at
- * 4.5:1 or more, as a ghost button's label does with no edge drawn. In a chosen row the edge is
- * also the one part of the button left in its status's color, which the row's text color would
- * take away. The note's and the warning's fill colors would reach 3:1 there in the light theme,
- * but in the dark one every red of the system is the danger's color, so none would hold the
+ * 4.5:1 or more, as a ghost button's label does with no edge drawn. At rest in a chosen row the
+ * edge is also the one part of the button left in its status's color, which the row's text color
+ * would take away. The note's and the warning's fill colors would reach 3:1 there in the light
+ * theme, but in the dark one every red of the system is the danger's color, so none would hold the
  * danger's edge.
  */
 const link: ByColor = {
