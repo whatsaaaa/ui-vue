@@ -224,6 +224,61 @@ async function paintedContrast(page: Page, text: Locator): Promise<number> {
 }
 
 /**
+ * The line under a link as the browser paints it: the rows of pixels it covers across most of the
+ * link, and the median contrast, by WCAG's formula, of its pixels with what is under them. The
+ * line is what changes between a screenshot of the link and one without its line; it lies a fifth
+ * of the type under the baseline, which can be under the link's box.
+ */
+async function paintedLine(link: Locator): Promise<{ rows: number; contrast: number }> {
+  const page = link.page()
+  const box = (await link.boundingBox())!
+  const clip = { x: box.x, y: box.y, width: box.width, height: box.height + 8 }
+  const lined = await page.screenshot({ clip, scale: 'css' })
+  await link.evaluate((link: HTMLElement) => (link.style.textDecorationLine = 'none'))
+  const bare = await page.screenshot({ clip, scale: 'css' })
+  await link.evaluate((link: HTMLElement) => link.style.removeProperty('text-decoration-line'))
+  return page.evaluate(
+    async (pngs) => {
+      const [lined, bare] = await Promise.all(
+        pngs.map(async (png) => {
+          const bytes = Uint8Array.from(atob(png), (character) => character.charCodeAt(0))
+          const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }))
+          const canvas = new OffscreenCanvas(image.width, image.height).getContext('2d')!
+          canvas.drawImage(image, 0, 0)
+          return canvas.getImageData(0, 0, image.width, image.height)
+        }),
+      )
+      const { width, height } = lined!
+      const linear = (channel: number) =>
+        channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+      const luminance = (data: Uint8ClampedArray, at: number) => {
+        const [r, g, b] = [data[at]!, data[at + 1]!, data[at + 2]!].map((c) => linear(c / 255))
+        return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+      }
+      let rows = 0
+      const contrasts: number[] = []
+      for (let y = 0; y < height; y++) {
+        const changed: number[] = []
+        for (let x = 0; x < width; x++) {
+          const at = (y * width + x) * 4
+          if ([0, 1, 2].some((channel) => lined!.data[at + channel] !== bare!.data[at + channel]))
+            changed.push(at)
+        }
+        if (changed.length <= width / 2) continue
+        rows++
+        for (const at of changed) {
+          const [one, other] = [luminance(lined!.data, at), luminance(bare!.data, at)]
+          contrasts.push((Math.max(one, other) + 0.05) / (Math.min(one, other) + 0.05))
+        }
+      }
+      contrasts.sort((one, other) => one - other)
+      return { rows, contrast: contrasts[Math.floor(contrasts.length / 2)] ?? 1 }
+    },
+    [lined.toString('base64'), bare.toString('base64')],
+  )
+}
+
+/**
  * The colors the browser paints at points of a part of the page, each from the part's top left
  * corner: the pixels of its screenshot, as rgb(r, g, b).
  */
@@ -1176,6 +1231,50 @@ for (const colorScheme of ['dark', 'light'] as const) {
         await paintedContrast(page, name),
         'Maya Collins, a link, reads on the row under the pointer',
       ).toBeGreaterThanOrEqual(4.5)
+    })
+
+    test("the link to the page it is on, in a chosen row of a table, keeps its line twice as thick as another link's, and it shows on the row", async ({
+      page,
+    }, testInfo) => {
+      test.skip(playground(testInfo) !== 'nuxt', 'The tables and the links are in the gallery')
+      await openWithSystemColors(page, sections({ gallery: ['table', 'link'] }))
+      // The gallery's link to the page it is on, the link example named current, put in the
+      // chosen row of the table with links as its city, Lisbon, beside the row's link to Maya
+      // Collins: the gallery has no such link in a row. The example's text-body is the gallery's
+      // size for it, which the row's text does not have.
+      const row = page.getByTestId('table-links').locator('tbody tr').first()
+      await row.evaluate((row: HTMLTableRowElement) => {
+        const example = [...document.querySelectorAll('#link figure')].find(
+          (figure) => figure.querySelector('figcaption')?.textContent?.trim() === 'current',
+        )!
+        const current = example.querySelector('a')!.cloneNode(true) as HTMLElement
+        current.classList.remove('text-body')
+        current.textContent = 'Lisbon'
+        const city = [...row.cells].find((cell) => cell.textContent.trim() === 'Lisbon')!
+        city.replaceChildren(current)
+      })
+      const current = row.getByRole('link', { name: 'Lisbon', exact: true })
+      const other = row.getByRole('link', { name: 'Maya Collins', exact: true })
+      await row.scrollIntoViewIfNeeded()
+      await expectDrawn(row).toHaveAttribute('data-selected', 'true')
+      await expectDrawn(row).toHaveCSS(
+        'background-color',
+        await row.evaluate((row) => window.systemColor(row, 'Highlight')),
+      )
+      await page.mouse.move(0, 0)
+      await settle(page)
+      // its line in the row's HighlightText, as its words are, not in link.ts's Highlight, which
+      // is the row's color; twice as thick as the other link's, which is its mark there
+      const highlightText = await row.evaluate((row) => window.systemColor(row, 'HighlightText'))
+      await expectDrawn(current).toHaveCSS('text-decoration-color', highlightText)
+      await expectDrawn(current).toHaveCSS('text-decoration-thickness', '2px')
+      await expectDrawn(other).toHaveCSS('text-decoration-thickness', '1px')
+      // painted on the row: at the WCAG's 3:1 for what shows a control's state, and twice as many
+      // rows of pixels as the other's
+      const [line, otherLine] = [await paintedLine(current), await paintedLine(other)]
+      expect(line.contrast, "Lisbon's line shows on the row").toBeGreaterThanOrEqual(3)
+      expect(otherLine.contrast, "Maya Collins's line shows on the row").toBeGreaterThanOrEqual(3)
+      expect(line.rows, "Lisbon's line, against Maya Collins's").toBe(2 * otherLine.rows)
     })
 
     test("a status in a chosen row of a table, a tag, is in the page's colors, and reads", async ({

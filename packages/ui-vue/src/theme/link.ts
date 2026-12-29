@@ -10,7 +10,8 @@ import { focusRing, transition } from './shared.ts'
  * The link to the page it is on marks where you are, as the system does: its words in the text
  * color over a line of the brand color, twice as thick. In forced colors the line takes the
  * selection color, and stays twice as thick, so that the link differs from the others without
- * its color too.
+ * its color too. In a chosen row of a table, which is Highlight there, the line is the row's
+ * HighlightText instead, table.ts says more.
  *
  * A disabled link is faint and has no line, as a disabled quiet button: gray in forced colors.
  */

@@ -60,12 +60,14 @@ const cell =
  *
  * A ULink has no data-slot, so it is no part and keeps the colors link.ts gives it, which are
  * not the system's and can read near 1:1 on Highlight: it is in HighlightText as the text is, by
- * a rule more specific than link.ts's, at rest and under the pointer. A ULink is an a, or a button
- * where it links nowhere. A disabled one keeps link.ts's GrayText, as a disabled link does
- * everywhere in forced colors.
+ * a rule more specific than link.ts's, at rest and under the pointer. So is its line: link.ts
+ * draws the line of the link to the page it is on in Highlight, which on the row's Highlight
+ * does not show. In HighlightText that link still differs from the others by its line, twice as
+ * thick. A ULink is an a, or a button where it links nowhere. A disabled one keeps link.ts's
+ * GrayText, as a disabled link does everywhere in forced colors.
  */
 const chosenCell =
-  'forced-colors:in-data-[selected=true]:text-[HighlightText] forced-colors:in-data-[selected=true]:forced-color-adjust-none forced-colors:in-data-[selected=true]:[:where(&_[data-slot])]:forced-color-adjust-auto forced-colors:in-data-[selected=true]:[:where(&_.iconify:not(svg,:is(&_[data-slot]_*)))]:bg-[HighlightText] forced-colors:in-data-[selected=true]:[&_:is(a,button):not([data-slot],[aria-disabled=true],:disabled,:is(&_[data-slot]_*))]:text-[HighlightText]'
+  'forced-colors:in-data-[selected=true]:text-[HighlightText] forced-colors:in-data-[selected=true]:forced-color-adjust-none forced-colors:in-data-[selected=true]:[:where(&_[data-slot])]:forced-color-adjust-auto forced-colors:in-data-[selected=true]:[:where(&_.iconify:not(svg,:is(&_[data-slot]_*)))]:bg-[HighlightText] forced-colors:in-data-[selected=true]:[&_:is(a,button):not([data-slot],[aria-disabled=true],:disabled,:is(&_[data-slot]_*))]:text-[HighlightText] forced-colors:in-data-[selected=true]:[&_:is(a,button):not([data-slot],[aria-disabled=true],:disabled,:is(&_[data-slot]_*))]:decoration-[HighlightText]'
 
 /**
  * The ring of a row over a pinned cell. The cell's fill, which hides what scrolls under it, lies
