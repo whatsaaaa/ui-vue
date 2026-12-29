@@ -1,5 +1,11 @@
 # @whatsaaaa/ui-vue
 
+## 1.1.1
+
+### Patch Changes
+
+- [#121](https://github.com/whatsaaaa/ui-vue/pull/121) [`b8dd33d`](https://github.com/whatsaaaa/ui-vue/commit/b8dd33d9d58a6ff65def627793684b2c980d4d33) Thanks [@whatsaaaa](https://github.com/whatsaaaa)! - In forced colors, the line under a `ULink` to the page it is on is in a chosen `UTable` row's `HighlightText`, as its words are, and stays twice as thick as another link's, which marks it there. The link's theme draws that line in `Highlight`, the chosen row's own color, so in such a row it did not show: in Chromium's emulated contrast themes it read at 1.57:1 on a light system and 1.46:1 on a dark one.
+
 ## 1.1.0
 
 ### Minor Changes
